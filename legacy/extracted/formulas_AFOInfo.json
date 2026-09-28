@@ -1,0 +1,47 @@
+[
+  {
+    "addr": "D1",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "F2",
+    "f": "General!$B$28",
+    "cached": "0"
+  },
+  {
+    "addr": "D10",
+    "f": "IF($B$5<>\"yes\",\"*From engineering design. (Enter zero if no effluent to be applied).\",\"Quantity you wish to use from off site.\")",
+    "cached": "*From engineering design. (Enter zero if no effluent to be applied)."
+  },
+  {
+    "addr": "B11",
+    "f": "B10*12*27154",
+    "cached": "0"
+  },
+  {
+    "addr": "A12",
+    "f": "IF(AND($B$5=\"No\",$B$11=0),\"\",\"For effluent, do you want application rates shown in gallons or acre inches? :\")",
+    "cached": "For effluent, do you want application rates shown in gallons or acre inches? :"
+  },
+  {
+    "addr": "D13",
+    "f": "IF($B$5<>\"yes\",\"*From engineering design\",\"Quantity you wish to use from off site.\")",
+    "cached": "*From engineering design"
+  },
+  {
+    "addr": "G13",
+    "f": "B13/(100-AnalysisInfo!B18)/0.01",
+    "cached": "0"
+  },
+  {
+    "addr": "A14",
+    "f": "IF(B5=\"No\",\"Is this the first Year of the AFO-CAFO Operation? :\",\"Do You have a waste analysis? :\")",
+    "cached": "Do You have a waste analysis? :"
+  },
+  {
+    "addr": "F14",
+    "f": "IF(OR($B$5=\"\",$B$14=\"\"),0,IF(AND($B$5=\"Yes\",$B$14=\"No\"),1,IF(AND($B$5=\"Yes\",$B$14=\"Yes\"),2,IF(AND(B5=\"No\",B14=\"No\"),3,4))))",
+    "cached": "0"
+  }
+]

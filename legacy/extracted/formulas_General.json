@@ -1,0 +1,22 @@
+[
+  {
+    "addr": "B6",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "D6",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "H8",
+    "f": "IF($B$27=\"\",\"\",VLOOKUP(B27,F3:G258,2,FALSE))",
+    "cached": null
+  },
+  {
+    "addr": "A31",
+    "f": "IF($B$30=\"Yes\",\"Permit # :\",\"\")",
+    "cached": null
+  }
+]

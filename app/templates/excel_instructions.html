@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Original Excel instructions{% endblock %}
+{% block bodyclass %}welcome-body{% endblock %}
+{% block chrome %}{% endblock %}
+{% block content %}
+<section class="xl-sheet instr-sheet">
+  <div class="instr-nav">
+    <a class="xl-btn" href="/plan/instructions">How to use this site</a>
+    <a class="xl-btn" href="/">Go To Welcome</a>
+    <a class="xl-btn" href="#flowchart">Go To Flow Chart</a>
+    <a class="xl-btn" href="#nup">Go To NUP Requirements</a>
+  </div>
+
+  <h1>Original Excel instructions</h1>
+
+  <p class="archive-note">Transcribed word for word from the Instructions sheet of
+  <strong>590_Organic_NM_Plan_ver_5_Rev8-1-14.xlsm</strong>, kept as a reference to the source workbook.
+  It describes the spreadsheet, so it mentions macros, yellow cells and Excel’s Save As — none of which
+  apply to this website. For site instructions see <a href="/plan/instructions">How to use this site</a>.
+  The contact details below date from 2014 and have not been verified.</p>
+
+  <p>This program will develop a plan that will meet the requirements for Nutrient Management for all types of livestock which will meet the USDA-NRCS Nutrient Managment (590) Standard. This program incorporates the animal manure spreadsheet for liquids, solids, biosolids as well as both poultry — producer and non-producers — spreadsheets and the Phosphorus Index spreadsheet currently used in Texas. There are many enhancements in this program that have not been in previous versions e.g. CAKE for poultry and the ability to input plant analysis and actual yield information as well as automation.</p>
+
+  <h2>WELCOME Page:</h2>
+  <p>From this page, you can go anywhere in the workbook for viewing. You should use the Macros when actually entering data in the program so that the program will automatically take you to your next entry sheet. At any time, you can go back to the welcome menu by using the <strong>Welcome</strong> macro. The <strong>Next Entry</strong> macro will take you to your next screen based on your previous entries. A basic schematic of the screens can be found to the right of these instructions (the Flow Chart below). It is recommended that you use the <strong>EXIT</strong> macro to leave the program as it automatically saves the workbook in its existing condition prior to exiting. The EXIT macro uses the <strong>SAVE AS</strong> function of Excel so you can rename the file as you save it so you do not overwrite the Original file. When you use the <strong>CLEAR ALL</strong> macro, it gives you one last chance to escape without erasing all entries. If you answer the question with “YES” all of your data entries will be lost. <strong>BE SURE YOU WANT TO DO THIS</strong> before you say YES. If you do not indicate “YES”, no data will be erased.</p>
+  <p>You will only be able to enter data in the <span class="yellow-swatch">YELLOW</span> cells as all others are protected. Most YELLOW cells are required entries as not entering the requested data may give you unexpected results in the Tables or at other locations.</p>
+
+  <h2>GENERAL Page:</h2>
+  <p>This is where you provide the basic information. Cells B20 through B25 are not automatically erased as this will generally be the same each time you use the program. You can erase or overtype this information as needed.</p>
+  <p>Whenever dropdown boxes are available, they <strong>MUST</strong> be used. This insures that the spelling and verbiage is correct so lookups can be done on these answers. The dropdown box answers provide the critical links for the program to operate correctly. <strong>BE SURE</strong> to answer these questions correctly.</p>
+  <p>Do not skip any Yellow cell unless it is totally not applicable to your operation. At various locations in the entry screen, cells may be blacked out or a vacant column may exist. These darkened cells or blank columns are a result of your previous answers and the information in these cells are not needed for your operation.</p>
+
+  <h2>BUFFERS Page:</h2>
+  <p>Enter your fields with total acreage along with the areas that will not have waste applied to them. The program will then calculate the application acreage and will use that in its calculations.</p>
+
+  <h2>LITTERInfo / BIRDInfo / BioInfo / AFOInfo / AnalysisInfo:</h2>
+  <p>Enter the requested data.</p>
+
+  <h2>PI_REPORT Page:</h2>
+  <p>No direct entry can be made to this page. From this page, either go to WEST TX or EAST TX PI Sheets to calculate the Phosphorus Index for each field. Enter the soil test dates on these pages as well as selecting the crops to be grown in each field. From both the WEST TX and EAST TX Sheets you can go the RUNOFF Sheet to calculate the proper Curve Number and Runoff parameter. Post your calculations back to the PI Report for all fields. This eliminates having a separate printout for every field. You will not necessarily have to print the PI_Report out separately as it will be printed out as part of the Tables when you print them. The crop information on the PI_Report will automatically be entered into the Crop Information Sheet.</p>
+
+  <h2>CROPINFOSOLIDS:</h2>
+  <p>Enter the data for the fields. If poultry, indicate in the second column whether the field will receive <strong>CAKE</strong> or <strong>LITTER</strong>. If poultry has not been indicated previously, this column will be blanked out for all other types of waste applications. In the column immediately to the right of the crop, indicate whether effluent and/or solids will be applied. This column will be blank for poultry plans.</p>
+  <p>If you do not agree with the crop removal rates used in this program, obtain plant analyses and input that data. The program will accept that data; however, an annotation will be made in the plan that plant analyses were used and documentation may be requested to support the numbers used.</p>
+
+  <h2>AVAILABLE WATER CAPACITY (AWC):</h2>
+  <p>Enter the information from the Soil Data Mart, a NASIS report or from the Soil Survey of the county for the top 24". Use the format given in the example at the top of the page.</p>
+
+  <h2>ADJUSTMENT PAGES FOR SOLIDS AND EFFLUENT:</h2>
+  <p><strong>You must use</strong> these pages to <strong>SET</strong> the <strong>PLANNED</strong> amount to be applied. You can set the rates anywhere between 0 and 100% for the field. It further allows users to select Annual rates or Biennial rates. Be sure to use these sheets especially where there are more acres available than needed to apply the waste product. The amount of supplemental nutrients needed will be calculated based on <strong>ACTUAL</strong> waste <strong>planned</strong> rather than the <strong>MAXIMUM</strong> that could be applied. As long as you get a “YES” answer in the appropriate blocks on the sheets, you can reduce the application rates for the various fields. By doing this, you can lower the amount of waste that will be applied to fields with higher phosphorus levels so as to keep them below the desired levels. This will help to extend their application life and reduce the likelihood of their being subject to regulation and limitations by TCEQ.</p>
+
+  <h2>EXECUTIVE SUMMARY:</h2>
+  <p>There is a section on the first page of each NMP plan narrative where you can summarize the plan and give detailed instructions as to implementation. This section is a little over a half of a page.</p>
+
+  <h2>VARIOUS NUTRIENT MANAGEMENT — WASTE MANAGEMENT PLANS:</h2>
+  <p>A <strong>Cover</strong> page will be printed out for each plan with your basic information from the General Page. The appropriate <strong>Tables</strong> and the <strong>PI_Report</strong> can also be printed out as desired. The program knows which tables are associated with each of the various plans and the tables will be sequentially numbered. You will have the option to print specific tables if desired. No direct entry other than the Executive Summary is permitted on the various NMP pages or on the Tables page.</p>
+  <p><strong>EFFLUENT NMP:</strong> This will be the NMP plan when only effluent is being applied.</p>
+  <p><strong>SOLIDS NMP:</strong> This will be the NMP plan when only solids are being applied for situations where the solids are being produced on-site or where the solids are being produced by another person.</p>
+  <p><strong>EFFLUENT AND SOLIDS NMP:</strong> When both solids and effluent are being applied, this will be the NMP plan. You will need to use this format for poultry operations who have both solids and effluent, e.g. egg operations.</p>
+  <p><strong>NP_SOLIDS NMP:</strong> This will be the NMP plan for people who receive solids. These producers do not actually have an animal waste operation and the solids are being produced off-site by another person.</p>
+  <p><strong>NP_EFF NMP:</strong> This will be the NMP plan for people who receive effluent. These producers do not actually have an animal waste operation and the effluent is being produced off-site by another person.</p>
+  <p><strong>NP_BOTH NMP:</strong> This will be the NMP plan for people who receive both solids and effluent. These producers do not actually have an animal waste operation and both types of waste are being produced off-site by another person.</p>
+  <p><strong>BIOSOLIDS NMP:</strong> This will be the NMP plan when biosolids are being applied. The tables that are printed out are the same as you get for other types of solids application.</p>
+  <p><strong>EGG PRODUCER NMP:</strong> This plan will be used for egg producers. All entries will be entered on the AFOInfo and AnalysisInfo similar to other AFO-CAFO operations and the results will be on the Tables sheet.</p>
+  <p><strong>CHICKEN PRODUCER NMP:</strong> This will be the NMP plan for litter and/or cake application for producers who actually have chickens as part of their operation.</p>
+  <p><strong>NON-CHICKEN PRODUCER NMP:</strong> This will be the NMP plan for people who accept litter or cake. These producers do not actually have chickens as part of their operation.</p>
+
+  <h2>ACTUAL APPLICATION SHEET:</h2>
+  <p>The ActualAppl sheet provides a place to document the actual application per field as compared to the amount planned. You enter the amount of material put on the field and it will calculate the P<sub>2</sub>O<sub>5</sub> applied to the field. You also should document the actual yield obtained in each field on this sheet. This sheet can be saved or printed out for supporting documentation that the amount applied was under the maximum allowed.</p>
+
+  <h2>OTHER SHEETS:</h2>
+  <p>No data can be entered on these sheets. These include <strong>Birds</strong>, <strong>Manure</strong>, <strong>“S” Database</strong>, and <strong>Runoff</strong>. You can get to these for viewing by using the macro buttons on the Welcome Page to go the specific sheet.</p>
+  <p>The “S” Database provide the crop requirement and crop removal information and is the basis for most of the calculations. There are several columns in this database have been calculated based on the requirements in <strong>Appendix 5</strong> of the Texas USDA-NRCS Nutrient Management (590) Standard. Tables 2 and 2a of the Tables sheet are the same as Appendix 5 of the Texas Standard. The columns are calculated based on the entries that you have made in the various screens. Some of the columns use the 30 year average rainfall for the specified county, Phosphorus Index Rating, the Soil Test P level of the field, field distance from the nearest named stream, if applicable, and whether the site is in a TMDL designated area.</p>
+
+  <p>For assistance or errors relative to this program, you can contact:</p>
+  <div class="instr-contacts">
+    <div>
+      <strong>Rick Leopold</strong><br>
+      Zone Conservation Agronomist<br>
+      USDA-NRCS<br>
+      1716 Briarcrest Drive, Suite 510<br>
+      Bryan, TX 77802<br>
+      Office: (979) 846-0757 ext. 107
+    </div>
+    <div>
+      <strong>William H. Durham</strong><br>
+      State Conservation Agronomist<br>
+      USDA-NRCS<br>
+      101 South Main<br>
+      Temple, TX 76501-7602<br>
+      Office: (254) 742-9885<br>
+      cell: (254) 231-1258
+    </div>
+  </div>
+
+  <h2 id="flowchart">Flow Chart</h2>
+  <p class="note">In Excel this schematic sat to the right of the instructions (column I). Boxes are the workbook sheets the Next Entry path uses.</p>
+  <div class="flow">
+    <div class="flow-row"><span class="flow-box">Welcome Begin Here</span></div>
+    <div class="flow-row"><span class="flow-box">General</span><span class="flow-box">Buffers</span></div>
+    <div class="flow-row">
+      <span class="flow-box">LitterInfo</span>
+      <span class="flow-box">BirdInfo</span>
+      <span class="flow-box">AFOInfo</span>
+      <span class="flow-box">AnalysisInfo</span>
+      <span class="flow-box">BioInfo</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">EastTX</span>
+      <span class="flow-box">WestTX</span>
+      <span class="flow-box">Runoff</span>
+      <span class="flow-box">PI_Report</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">Crop Info</span>
+      <span class="flow-box">AWC</span>
+      <span class="flow-box">AdjEff</span>
+      <span class="flow-box">AdjSolids</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">Chicken Producer Dry NMP</span>
+      <span class="flow-box">Non Chicken Producer Dry NMP</span>
+      <span class="flow-box">Producer Effluent NMP</span>
+      <span class="flow-box">Producer Solids NMP</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">Producer Effluent &amp; Solids NMP</span>
+      <span class="flow-box">Egg Producer Effluent &amp; Solids NMP</span>
+      <span class="flow-box">BioSolids NMP</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">Non Producer Solids NMP</span>
+      <span class="flow-box">Non Producer Effluent NMP</span>
+      <span class="flow-box">Non Producer Effluent &amp; Solids NMP</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-box">Tables</span>
+      <span class="flow-box">Cover Sheet</span>
+      <span class="flow-box">ActualAppl</span>
+      <span class="flow-box">Instructions</span>
+    </div>
+  </div>
+  <p class="xl-back"><a class="xl-btn" href="/">Go To Welcome</a></p>
+
+  <h2 id="nup">NUP Table of Contents</h2>
+  <p class="note">In Excel this list sat farther to the right (column AA). Checkmarks are the sections a Nutrient Utilization Plan file is expected to contain.</p>
+  <ul class="nup">
+    <li>Executive summary</li>
+    <li>Section 1 —
+      <ul>
+        <li>Detailed Location map</li>
+        <li>Topographic Location Map</li>
+        <li>Plan Map</li>
+        <li>Application Area Map</li>
+      </ul>
+    </li>
+    <li>Section 2 —
+      <ul>
+        <li>Soil Map</li>
+        <li>Soil legend</li>
+        <li>Additional Soil Information
+          <ul>
+            <li>Soil and Water Features Table</li>
+            <li>Physical and Chemical Properties of the Soils Table</li>
+            <li>Engineering Index Properties Table</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>Section 3 —
+      <ul>
+        <li>P-Index Worksheet(s)</li>
+      </ul>
+    </li>
+    <li>Section 4 —
+      <ul>
+        <li>Entry Yr1 sheet</li>
+        <li>Year 1 Option_Cake and/or Options_Cleanout Sheet(s)</li>
+        <li>Year 1 Waste Plan</li>
+      </ul>
+    </li>
+    <li>Section 5 —
+      <ul>
+        <li>Entry Yr2 sheet</li>
+        <li>Year 2 Option_Cake and/or Options_Cleanout Sheet(s)</li>
+        <li>Year 2 Waste Plan</li>
+      </ul>
+    </li>
+    <li>Section 6 —
+      <ul>
+        <li>Estimated Crop Removal Years 1 &amp; 2</li>
+      </ul>
+    </li>
+    <li>Section 7 —
+      <ul>
+        <li>County Rainfall Data</li>
+      </ul>
+    </li>
+    <li>Section 8 — Appendices
+      <ul>
+        <li>Soil analyses, manure and/or effluent analyses, or other supporting documentation.</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="xl-back"><a class="xl-btn" href="/">Go To Welcome</a></p>
+</section>
+{% endblock %}
+{% block footer %}
+<p class="footer">Text, flow-chart boxes, and NUP outline are taken from the hidden Instructions sheet drawings in the .xlsm file.</p>
+{% endblock %}
+

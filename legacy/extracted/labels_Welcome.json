@@ -1,0 +1,54 @@
+[
+  {
+    "addr": "G13",
+    "v": "590 Organic Nutrient Management Plan"
+  },
+  {
+    "addr": "H15",
+    "v": "V 5.0"
+  },
+  {
+    "addr": "J15",
+    "v": "Last Revised on 08/1/2014"
+  },
+  {
+    "addr": "J16",
+    "v": "If you need to link your S_Crops file to this sheet"
+  },
+  {
+    "addr": "J17",
+    "v": "go to top of \"Fixes\" sheet and follow instructions"
+  },
+  {
+    "addr": "A50",
+    "v": "Shortcuts to Individual Sheets   "
+  },
+  {
+    "addr": "C58",
+    "v": "P Index"
+  },
+  {
+    "addr": "L58",
+    "v": "Crops & Rates"
+  },
+  {
+    "addr": "H61",
+    "v": "Tables"
+  },
+  {
+    "addr": "B69",
+    "v": "Poultry"
+  },
+  {
+    "addr": "F69",
+    "v": "Other Livestock"
+  },
+  {
+    "addr": "J69",
+    "v": "BioSolids"
+  },
+  {
+    "addr": "M69",
+    "v": "Non Producers"
+  }
+]

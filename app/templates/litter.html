@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Litter Information{% endblock %}
+{% block content %}
+<h1>Litter Information</h1>
+<p class="lede">Enter the data as requested. Use each dropdown so later lookups match the 590 tables.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post">
+  <div class="row">
+    <div>
+      <label>Date of Litter Analysis</label>
+      <input name="litter_analysis_date" value="{{ plan.litter_analysis_date }}" />
+      <p class="note">Leave blank if this is a new operation.</p>
+    </div>
+    <div>
+      <label>Source of Litter <span class="req-hint">(must use dropdown box)</span></label>
+      <select name="litter_source">
+        <option value=""></option>
+        {% for s in litter_sources %}
+          <option value="{{ s }}" {% if plan.litter_source == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <label>Is this a new oper. with no litter or cake to test?</label>
+  <select name="new_litter_operation" id="new_litter_operation">
+    <option value=""></option>
+    <option value="Yes" {% if plan.new_litter_operation == 'Yes' %}selected{% endif %}>Yes</option>
+    <option value="No" {% if plan.new_litter_operation == 'No' %}selected{% endif %}>No</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Nitrogen % From Analysis</label>
+      <input name="litter_n" value="{{ plan.litter_n }}" />
+      <p class="note">Leave blank if no litter applied. If this is a new operation with nothing to test, Excel treats N, P, and K as n/a.</p>
+    </div>
+    <div>
+      <label>Phosphorus % From Analysis</label>
+      <input name="litter_p" value="{{ plan.litter_p }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Potassium % From Analysis</label>
+      <input name="litter_k" value="{{ plan.litter_k }}" />
+    </div>
+    <div>
+      <label>Dry Matter % From Analysis</label>
+      <input name="litter_dry_matter" id="litter_dry_matter" value="{{ plan.litter_dry_matter }}" />
+      <p class="note">Use 75% if not reported on analysis.</p>
+    </div>
+  </div>
+  <label>Calculated Moisture %</label>
+  <input class="calc" id="litter_moisture" value="{{ litter_moisture }}" readonly />
+
+  <label>Tons of Litter Used for Feed</label>
+  <input name="litter_feed_tons" value="{{ plan.litter_feed_tons }}" />
+  <p class="note">Use 0 if none.</p>
+
+  <label>Is this Farm a part of a Poultry Operation? <span class="req-hint">(must use dropdown box)</span></label>
+  <select name="poultry_operation" required>
+    <option value=""></option>
+    <option value="Yes" {% if plan.poultry_operation == 'Yes' %}selected{% endif %}>Yes</option>
+    <option value="No" {% if plan.poultry_operation == 'No' %}selected{% endif %}>No</option>
+  </select>
+
+  <h2 class="form-head">Cake Information</h2>
+  <div class="row">
+    <div>
+      <label>Date of CAKE Analysis</label>
+      <input name="cake_analysis_date" value="{{ plan.cake_analysis_date }}" />
+    </div>
+    <div>
+      <label>Is Cake being applied to any field? <span class="req-hint">(must use dropdown box)</span></label>
+      <select name="cake_applied">
+        <option value=""></option>
+        <option value="Yes" {% if plan.cake_applied == 'Yes' %}selected{% endif %}>Yes</option>
+        <option value="No" {% if plan.cake_applied == 'No' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Nitrogen % From Analysis</label>
+      <input name="cake_n" value="{{ plan.cake_n }}" />
+    </div>
+    <div>
+      <label>Phosphorus % From Analysis</label>
+      <input name="cake_p" value="{{ plan.cake_p }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Potassium % From Analysis</label>
+      <input name="cake_k" value="{{ plan.cake_k }}" />
+    </div>
+    <div>
+      <label>Dry Matter % From Analysis</label>
+      <input name="cake_dry_matter" id="cake_dry_matter" value="{{ plan.cake_dry_matter }}" />
+      <p class="note">Use 55% if not reported on analysis. If cake is not applied, Excel fills 55.</p>
+    </div>
+  </div>
+  <label>Calculated Moisture %</label>
+  <input class="calc" id="cake_moisture" value="{{ cake_moisture }}" readonly />
+  <label>Tons of Litter Used for Feed</label>
+  <input name="cake_feed_tons" value="{{ plan.cake_feed_tons }}" />
+
+  <div class="actions">
+    <button type="submit">Next Entry</button>
+    <a class="btn ghost" href="/plan/buffers">Back to Application Areas</a>
+  </div>
+</form>
+<script>
+  function moisture(fromId, toId) {
+    var raw = document.getElementById(fromId).value;
+    var n = parseFloat(raw);
+    document.getElementById(toId).value = raw === '' || isNaN(n) ? '' : (100 - n);
+  }
+  document.getElementById('litter_dry_matter').addEventListener('input', function () { moisture('litter_dry_matter', 'litter_moisture'); });
+  document.getElementById('cake_dry_matter').addEventListener('input', function () { moisture('cake_dry_matter', 'cake_moisture'); });
+</script>
+{% endblock %}

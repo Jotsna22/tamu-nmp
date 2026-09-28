@@ -1,0 +1,82 @@
+[
+  {
+    "addr": "A2",
+    "v": "Bird Information Sheet"
+  },
+  {
+    "addr": "A3",
+    "v": "This spreadsheet is used when a landowner produces chickens or other birds."
+  },
+  {
+    "addr": "D3",
+    "v": "Incinerator"
+  },
+  {
+    "addr": "A4",
+    "v": "Data are automatically placed into the correct locations on all sheets."
+  },
+  {
+    "addr": "D4",
+    "v": "Freezers"
+  },
+  {
+    "addr": "A5",
+    "v": "Market Bird Weight:"
+  },
+  {
+    "addr": "D5",
+    "v": "Composter"
+  },
+  {
+    "addr": "A6",
+    "v": "Weeks per Batch:"
+  },
+  {
+    "addr": "D6",
+    "v": "Rendering"
+  },
+  {
+    "addr": "A7",
+    "v": "Number Batches per yr.:"
+  },
+  {
+    "addr": "D7",
+    "v": "Gators"
+  },
+  {
+    "addr": "A8",
+    "v": "Number Winter Batches:"
+  },
+  {
+    "addr": "A9",
+    "v": "Number Summer Batches:"
+  },
+  {
+    "addr": "A10",
+    "v": "Number Days/yr Birds in Houses:"
+  },
+  {
+    "addr": "A11",
+    "v": "Average Mortality %:"
+  },
+  {
+    "addr": "A12",
+    "v": "Number of Houses:"
+  },
+  {
+    "addr": "A13",
+    "v": "Average Size of Houses:"
+  },
+  {
+    "addr": "A14",
+    "v": "Number Birds per House per Batch - Winter:"
+  },
+  {
+    "addr": "A15",
+    "v": "Number Birds per House per Batch - Summer:"
+  },
+  {
+    "addr": "A16",
+    "v": "Dead Bird Disposal Method:"
+  }
+]

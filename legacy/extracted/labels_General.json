@@ -1,0 +1,1602 @@
+[
+  {
+    "addr": "A2",
+    "v": "GENERAL DATA"
+  },
+  {
+    "addr": "F2",
+    "v": "County"
+  },
+  {
+    "addr": "H2",
+    "v": "Biosolids"
+  },
+  {
+    "addr": "A3",
+    "v": "Data on all Entry Sheets are automatically placed into the correct place on all other sheets.                           Values on the \"S\" Sheet come from the Nutrient Management Standard (590)."
+  },
+  {
+    "addr": "H3",
+    "v": "Dry Poultry"
+  },
+  {
+    "addr": "F4",
+    "v": "Anderson"
+  },
+  {
+    "addr": "G4",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "H4",
+    "v": "Egg Operation"
+  },
+  {
+    "addr": "F5",
+    "v": "Andrews"
+  },
+  {
+    "addr": "G5",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "H5",
+    "v": "Other AFO-CAFO Waste Plan"
+  },
+  {
+    "addr": "A6",
+    "v": "Date :"
+  },
+  {
+    "addr": "F6",
+    "v": "Angelina"
+  },
+  {
+    "addr": "G6",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A7",
+    "v": "Farm Name :"
+  },
+  {
+    "addr": "F7",
+    "v": "Aransas"
+  },
+  {
+    "addr": "G7",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A8",
+    "v": "Farm 911 Street Address:"
+  },
+  {
+    "addr": "F8",
+    "v": "Archer"
+  },
+  {
+    "addr": "G8",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A9",
+    "v": "Farm City, State"
+  },
+  {
+    "addr": "F9",
+    "v": "Atascosa"
+  },
+  {
+    "addr": "G9",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A10",
+    "v": "Farm Phone Number(s):"
+  },
+  {
+    "addr": "F10",
+    "v": "Austin"
+  },
+  {
+    "addr": "G10",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "H10",
+    "v": "Yes"
+  },
+  {
+    "addr": "A11",
+    "v": "Owner:"
+  },
+  {
+    "addr": "F11",
+    "v": "Bailey"
+  },
+  {
+    "addr": "G11",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "H11",
+    "v": "No"
+  },
+  {
+    "addr": "A12",
+    "v": "Owner Address:"
+  },
+  {
+    "addr": "F12",
+    "v": "Bandera"
+  },
+  {
+    "addr": "G12",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A13",
+    "v": "Owner Address:"
+  },
+  {
+    "addr": "F13",
+    "v": "Bastrop"
+  },
+  {
+    "addr": "G13",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A14",
+    "v": "Owner Phone Number (s):"
+  },
+  {
+    "addr": "F14",
+    "v": "Baylor"
+  },
+  {
+    "addr": "G14",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A15",
+    "v": "Operator:"
+  },
+  {
+    "addr": "C15",
+    "v": " (If No separate operator, leave next 4 lines blank)"
+  },
+  {
+    "addr": "F15",
+    "v": "Bee"
+  },
+  {
+    "addr": "G15",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A16",
+    "v": "Operator Address:"
+  },
+  {
+    "addr": "F16",
+    "v": "Bell"
+  },
+  {
+    "addr": "G16",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A17",
+    "v": "Operator Address:"
+  },
+  {
+    "addr": "F17",
+    "v": "Bexar"
+  },
+  {
+    "addr": "G17",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A18",
+    "v": "Operator Phone Number (s):"
+  },
+  {
+    "addr": "F18",
+    "v": "Blanco"
+  },
+  {
+    "addr": "G18",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A19",
+    "v": "Planner's Name :"
+  },
+  {
+    "addr": "F19",
+    "v": "Borden"
+  },
+  {
+    "addr": "G19",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "A20",
+    "v": "Your Position :"
+  },
+  {
+    "addr": "F20",
+    "v": "Bosque"
+  },
+  {
+    "addr": "G20",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A21",
+    "v": "Certificate Number :"
+  },
+  {
+    "addr": "A22",
+    "v": "Expiration Date :"
+  },
+  {
+    "addr": "A23",
+    "v": "Your Employer :"
+  },
+  {
+    "addr": "F23",
+    "v": "Bowie"
+  },
+  {
+    "addr": "G23",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A24",
+    "v": "Your Mailing Address :"
+  },
+  {
+    "addr": "F24",
+    "v": "Brazoria"
+  },
+  {
+    "addr": "G24",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A25",
+    "v": "Your Town, ST, Zip :"
+  },
+  {
+    "addr": "F25",
+    "v": "Brazos"
+  },
+  {
+    "addr": "G25",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A26",
+    "v": "Phone Number :"
+  },
+  {
+    "addr": "F26",
+    "v": "Brewster"
+  },
+  {
+    "addr": "G26",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "A27",
+    "v": "County in which the Land is located :"
+  },
+  {
+    "addr": "D27",
+    "v": "    (must use the drop down menu)"
+  },
+  {
+    "addr": "F27",
+    "v": "Briscoe"
+  },
+  {
+    "addr": "G27",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "A28",
+    "v": "Type of Nutrient Plan :"
+  },
+  {
+    "addr": "D28",
+    "v": "    (must use the drop down menu)"
+  },
+  {
+    "addr": "F28",
+    "v": "Brooks"
+  },
+  {
+    "addr": "G28",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A29",
+    "v": "Is this plan in a TMDL watershed for nutrients?                        Yes or No :  "
+  },
+  {
+    "addr": "D29",
+    "v": "TMDL watershed - Watershed that has been designated by TCEQ a TMDL area as being impaired due to agricultural non-point source nutrients or organics."
+  },
+  {
+    "addr": "F29",
+    "v": "Brown"
+  },
+  {
+    "addr": "G29",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "A30",
+    "v": "Is any field PERMITTED by TCEQ?                                             Yes or No :"
+  },
+  {
+    "addr": "F30",
+    "v": "Burleson"
+  },
+  {
+    "addr": "G30",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F31",
+    "v": "Burnet"
+  },
+  {
+    "addr": "G31",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F32",
+    "v": "Caldwell"
+  },
+  {
+    "addr": "G32",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F33",
+    "v": "Calhoun"
+  },
+  {
+    "addr": "G33",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F34",
+    "v": "Callahan"
+  },
+  {
+    "addr": "G34",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F35",
+    "v": "Cameron"
+  },
+  {
+    "addr": "G35",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F36",
+    "v": "Camp"
+  },
+  {
+    "addr": "G36",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F37",
+    "v": "Carson"
+  },
+  {
+    "addr": "G37",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F38",
+    "v": "Cass"
+  },
+  {
+    "addr": "G38",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F39",
+    "v": "Castro"
+  },
+  {
+    "addr": "G39",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F40",
+    "v": "Chambers"
+  },
+  {
+    "addr": "G40",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F41",
+    "v": "Cherokee"
+  },
+  {
+    "addr": "G41",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F42",
+    "v": "Childress"
+  },
+  {
+    "addr": "G42",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F43",
+    "v": "Clay"
+  },
+  {
+    "addr": "G43",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F44",
+    "v": "Cochran"
+  },
+  {
+    "addr": "G44",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F45",
+    "v": "Coke"
+  },
+  {
+    "addr": "G45",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F46",
+    "v": "Coleman"
+  },
+  {
+    "addr": "G46",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F47",
+    "v": "Collin"
+  },
+  {
+    "addr": "G47",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F48",
+    "v": "Collingsworth"
+  },
+  {
+    "addr": "G48",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F49",
+    "v": "Colorado"
+  },
+  {
+    "addr": "G49",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F50",
+    "v": "Comal"
+  },
+  {
+    "addr": "G50",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F51",
+    "v": "Comanche"
+  },
+  {
+    "addr": "G51",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F52",
+    "v": "Concho"
+  },
+  {
+    "addr": "G52",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F53",
+    "v": "Cooke "
+  },
+  {
+    "addr": "G53",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F54",
+    "v": "Coryell"
+  },
+  {
+    "addr": "G54",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F55",
+    "v": "Cottle"
+  },
+  {
+    "addr": "G55",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F56",
+    "v": "Crane"
+  },
+  {
+    "addr": "G56",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F57",
+    "v": "Crockett"
+  },
+  {
+    "addr": "G57",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F58",
+    "v": "Crosby"
+  },
+  {
+    "addr": "G58",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F59",
+    "v": "Culberson"
+  },
+  {
+    "addr": "G59",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F60",
+    "v": "Dallam"
+  },
+  {
+    "addr": "G60",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F61",
+    "v": "Dallas"
+  },
+  {
+    "addr": "G61",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F62",
+    "v": "Dawson"
+  },
+  {
+    "addr": "G62",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F63",
+    "v": "Deaf Smith"
+  },
+  {
+    "addr": "G63",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F64",
+    "v": "Delta"
+  },
+  {
+    "addr": "G64",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F65",
+    "v": "Denton"
+  },
+  {
+    "addr": "G65",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F66",
+    "v": "Dewitt"
+  },
+  {
+    "addr": "G66",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F67",
+    "v": "Dickens"
+  },
+  {
+    "addr": "G67",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F68",
+    "v": "Dimmit"
+  },
+  {
+    "addr": "G68",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F69",
+    "v": "Donley"
+  },
+  {
+    "addr": "G69",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F70",
+    "v": "Duval"
+  },
+  {
+    "addr": "G70",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F71",
+    "v": "Eastland"
+  },
+  {
+    "addr": "G71",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F72",
+    "v": "Ector"
+  },
+  {
+    "addr": "G72",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F73",
+    "v": "Edwards"
+  },
+  {
+    "addr": "G73",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F74",
+    "v": "El Paso"
+  },
+  {
+    "addr": "G74",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F75",
+    "v": "Ellis"
+  },
+  {
+    "addr": "G75",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F76",
+    "v": "Erath"
+  },
+  {
+    "addr": "G76",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F77",
+    "v": "Falls"
+  },
+  {
+    "addr": "G77",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F78",
+    "v": "Fannin"
+  },
+  {
+    "addr": "G78",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F79",
+    "v": "Fayette"
+  },
+  {
+    "addr": "G79",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F80",
+    "v": "Fisher"
+  },
+  {
+    "addr": "G80",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F81",
+    "v": "Floyd"
+  },
+  {
+    "addr": "G81",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F82",
+    "v": "Foard"
+  },
+  {
+    "addr": "G82",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F83",
+    "v": "Fort Bend"
+  },
+  {
+    "addr": "G83",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F84",
+    "v": "Franklin"
+  },
+  {
+    "addr": "G84",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F85",
+    "v": "Freestone"
+  },
+  {
+    "addr": "G85",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F86",
+    "v": "Frio"
+  },
+  {
+    "addr": "G86",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F87",
+    "v": "Gaines"
+  },
+  {
+    "addr": "G87",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F88",
+    "v": "Galveston"
+  },
+  {
+    "addr": "G88",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F89",
+    "v": "Garza"
+  },
+  {
+    "addr": "G89",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F90",
+    "v": "Gillespie"
+  },
+  {
+    "addr": "G90",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F91",
+    "v": "Glasscock"
+  },
+  {
+    "addr": "G91",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F92",
+    "v": "Goliad"
+  },
+  {
+    "addr": "G92",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F93",
+    "v": "Gonzales"
+  },
+  {
+    "addr": "G93",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F94",
+    "v": "Gray"
+  },
+  {
+    "addr": "G94",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F95",
+    "v": "Grayson"
+  },
+  {
+    "addr": "G95",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F96",
+    "v": "Gregg"
+  },
+  {
+    "addr": "G96",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F97",
+    "v": "Grimes"
+  },
+  {
+    "addr": "G97",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F98",
+    "v": "Guadalupe"
+  },
+  {
+    "addr": "G98",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F99",
+    "v": "Hale"
+  },
+  {
+    "addr": "G99",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F100",
+    "v": "Hall"
+  },
+  {
+    "addr": "G100",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F101",
+    "v": "Hamilton"
+  },
+  {
+    "addr": "G101",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F102",
+    "v": "Hansford"
+  },
+  {
+    "addr": "G102",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F103",
+    "v": "Hardeman"
+  },
+  {
+    "addr": "G103",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F104",
+    "v": "Hardin"
+  },
+  {
+    "addr": "G104",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F105",
+    "v": "Harris"
+  },
+  {
+    "addr": "G105",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F106",
+    "v": "Harrison"
+  },
+  {
+    "addr": "G106",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F107",
+    "v": "Hartley"
+  },
+  {
+    "addr": "G107",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F108",
+    "v": "Haskell"
+  },
+  {
+    "addr": "G108",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F109",
+    "v": "Hays"
+  },
+  {
+    "addr": "G109",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F110",
+    "v": "Hemphill"
+  },
+  {
+    "addr": "G110",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F111",
+    "v": "Henderson"
+  },
+  {
+    "addr": "G111",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F112",
+    "v": "Hidalgo"
+  },
+  {
+    "addr": "G112",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F113",
+    "v": "Hill"
+  },
+  {
+    "addr": "G113",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F114",
+    "v": "Hockley"
+  },
+  {
+    "addr": "G114",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F115",
+    "v": "Hood"
+  },
+  {
+    "addr": "G115",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F116",
+    "v": "Hopkins"
+  },
+  {
+    "addr": "G116",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F117",
+    "v": "Houston"
+  },
+  {
+    "addr": "G117",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F118",
+    "v": "Howard"
+  },
+  {
+    "addr": "G118",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F119",
+    "v": "Hudspeth"
+  },
+  {
+    "addr": "G119",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F120",
+    "v": "Hunt"
+  },
+  {
+    "addr": "G120",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F121",
+    "v": "Hutchinson"
+  },
+  {
+    "addr": "G121",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F122",
+    "v": "Irion"
+  },
+  {
+    "addr": "G122",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F123",
+    "v": "Jack"
+  },
+  {
+    "addr": "G123",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F124",
+    "v": "Jackson"
+  },
+  {
+    "addr": "G124",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F125",
+    "v": "Jasper"
+  },
+  {
+    "addr": "G125",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F126",
+    "v": "Jeff Davis"
+  },
+  {
+    "addr": "G126",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F127",
+    "v": "Jefferson"
+  },
+  {
+    "addr": "G127",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F128",
+    "v": "Jim Hogg"
+  },
+  {
+    "addr": "G128",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F129",
+    "v": "Jim Wells"
+  },
+  {
+    "addr": "G129",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F130",
+    "v": "Johnson"
+  },
+  {
+    "addr": "G130",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F131",
+    "v": "Jones"
+  },
+  {
+    "addr": "G131",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F132",
+    "v": "Karnes"
+  },
+  {
+    "addr": "G132",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F133",
+    "v": "Kaufman"
+  },
+  {
+    "addr": "G133",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F134",
+    "v": "Kendall"
+  },
+  {
+    "addr": "G134",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F135",
+    "v": "Kenedy"
+  },
+  {
+    "addr": "G135",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F136",
+    "v": "Kent"
+  },
+  {
+    "addr": "G136",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F137",
+    "v": "Kerr"
+  },
+  {
+    "addr": "G137",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F138",
+    "v": "Kimble"
+  },
+  {
+    "addr": "G138",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F139",
+    "v": "King"
+  },
+  {
+    "addr": "G139",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F140",
+    "v": "Kinney"
+  },
+  {
+    "addr": "G140",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F141",
+    "v": "Kleberg"
+  },
+  {
+    "addr": "G141",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F142",
+    "v": "Knox"
+  },
+  {
+    "addr": "G142",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F143",
+    "v": "Lamar"
+  },
+  {
+    "addr": "G143",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F144",
+    "v": "Lamb"
+  },
+  {
+    "addr": "G144",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F145",
+    "v": "Lampasas"
+  },
+  {
+    "addr": "G145",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F146",
+    "v": "LaSalle"
+  },
+  {
+    "addr": "G146",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F147",
+    "v": "Lavaca"
+  },
+  {
+    "addr": "G147",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F148",
+    "v": "Lee"
+  },
+  {
+    "addr": "G148",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F149",
+    "v": "Leon"
+  },
+  {
+    "addr": "G149",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F150",
+    "v": "Liberty"
+  },
+  {
+    "addr": "G150",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F151",
+    "v": "Limestone "
+  },
+  {
+    "addr": "G151",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F152",
+    "v": "Lipscomb"
+  },
+  {
+    "addr": "G152",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F153",
+    "v": "Live Oak"
+  },
+  {
+    "addr": "G153",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F154",
+    "v": "Llano"
+  },
+  {
+    "addr": "G154",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F155",
+    "v": "Loving"
+  },
+  {
+    "addr": "G155",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F156",
+    "v": "Lubbock"
+  },
+  {
+    "addr": "G156",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F157",
+    "v": "Lynn"
+  },
+  {
+    "addr": "G157",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F158",
+    "v": "Madison"
+  },
+  {
+    "addr": "G158",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F159",
+    "v": "Marion"
+  },
+  {
+    "addr": "G159",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F160",
+    "v": "Martin"
+  },
+  {
+    "addr": "G160",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F161",
+    "v": "Mason"
+  },
+  {
+    "addr": "G161",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F162",
+    "v": "Matagorda"
+  },
+  {
+    "addr": "G162",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F163",
+    "v": "Maverick"
+  },
+  {
+    "addr": "G163",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F164",
+    "v": "McCulloch"
+  },
+  {
+    "addr": "G164",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F165",
+    "v": "McLennan"
+  },
+  {
+    "addr": "G165",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F166",
+    "v": "McMullen"
+  },
+  {
+    "addr": "G166",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F167",
+    "v": "Medina"
+  },
+  {
+    "addr": "G167",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F168",
+    "v": "Menard"
+  },
+  {
+    "addr": "G168",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F169",
+    "v": "Midland"
+  },
+  {
+    "addr": "G169",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F170",
+    "v": "Milam"
+  },
+  {
+    "addr": "G170",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F171",
+    "v": "Mills"
+  },
+  {
+    "addr": "G171",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F172",
+    "v": "Mitchell"
+  },
+  {
+    "addr": "G172",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F173",
+    "v": "Montague"
+  },
+  {
+    "addr": "G173",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F174",
+    "v": "Montgomery"
+  },
+  {
+    "addr": "G174",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F175",
+    "v": "Moore"
+  },
+  {
+    "addr": "G175",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F176",
+    "v": "Morris"
+  },
+  {
+    "addr": "G176",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F177",
+    "v": "Motley"
+  },
+  {
+    "addr": "G177",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F178",
+    "v": "Nacogdoches"
+  },
+  {
+    "addr": "G178",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F179",
+    "v": "Navarro"
+  },
+  {
+    "addr": "G179",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F180",
+    "v": "Newton"
+  },
+  {
+    "addr": "G180",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F181",
+    "v": "Nolan"
+  },
+  {
+    "addr": "G181",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F182",
+    "v": "Nueces"
+  },
+  {
+    "addr": "G182",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F183",
+    "v": "Ochiltree"
+  },
+  {
+    "addr": "G183",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F184",
+    "v": "Oldham"
+  },
+  {
+    "addr": "G184",
+    "v": "<25.0 inches"
+  },
+  {
+    "addr": "F185",
+    "v": "Orange"
+  },
+  {
+    "addr": "G185",
+    "v": ">25.0 inches"
+  },
+  {
+    "addr": "F186",
+    "v": "Palo Pinto"
+  },
+  {
+    "addr": "G186",
+    "v": ">25.0 inches"
+  }
+]

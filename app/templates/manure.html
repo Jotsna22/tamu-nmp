@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Nutrient conversions{% endblock %}
+{% block content %}
+<h1>Manure nutrient conversions</h1>
+<p class="lede">These are the Manure sheet formulas, not VBA. Use them to check a lab analysis against the workbook before the remaining rate tables are ported.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div class="grid-3">
+  <form method="post" class="card">
+    <h2>Effluent (Manure!F9:F11)</h2>
+    <p>lb per acre-inch. N is × 80% availability.</p>
+    <input type="hidden" name="kind" value="effluent" />
+    <label>N %</label><input name="n" value="{{ plan.effluent_n or plan.litter_n }}" />
+    <label>P %</label><input name="p" value="{{ plan.effluent_p or plan.litter_p }}" />
+    <label>K %</label><input name="k" value="{{ plan.effluent_k or plan.litter_k }}" />
+    <div class="actions"><button type="submit">Convert liquid</button></div>
+    {% if liquid %}
+      <p><strong>{{ "%.2f"|format(liquid.n) }}</strong> lb N<br>
+         <strong>{{ "%.2f"|format(liquid.p2o5) }}</strong> lb P<sub>2</sub>O<sub>5</sub><br>
+         <strong>{{ "%.2f"|format(liquid.k2o) }}</strong> lb K<sub>2</sub>O<br>
+         <span class="note">{{ liquid.units }}</span></p>
+    {% endif %}
+  </form>
+
+  <form method="post" class="card">
+    <h2>Solids (Manure!F27:F29)</h2>
+    <p>lb per wet ton. Dry mass = 2000 × (1 − moisture/100).</p>
+    <input type="hidden" name="kind" value="solids" />
+    <label>N %</label><input name="n" value="{{ plan.solids_n or plan.litter_n or plan.biosolid_n }}" />
+    <label>P %</label><input name="p" value="{{ plan.solids_p or plan.litter_p or plan.biosolid_p }}" />
+    <label>K %</label><input name="k" value="{{ plan.solids_k or plan.litter_k or plan.biosolid_k }}" />
+    <label>Moisture %</label><input name="moisture" value="{{ plan.solids_moisture or plan.biosolid_moisture }}" />
+    <div class="actions"><button type="submit">Convert solids</button></div>
+    {% if solid %}
+      <p><strong>{{ "%.2f"|format(solid.n) }}</strong> lb N<br>
+         <strong>{{ "%.2f"|format(solid.p2o5) }}</strong> lb P<sub>2</sub>O<sub>5</sub><br>
+         <strong>{{ "%.2f"|format(solid.k2o) }}</strong> lb K<sub>2</sub>O<br>
+         <span class="note">{{ solid.units }}</span></p>
+    {% endif %}
+  </form>
+
+  <form method="post" class="card">
+    <h2>Acre-feet → gallons</h2>
+    <p>AFOInfo!B11 = acre-feet × 12 × 27,154.</p>
+    <input type="hidden" name="kind" value="gallons" />
+    <label>Acre-feet</label><input name="acre_feet" value="{{ plan.effluent_acre_feet }}" />
+    <div class="actions"><button type="submit">Convert volume</button></div>
+    {% if gallons is not none and kind == 'gallons' %}
+      <p class="stat">{{ "%.0f"|format(gallons) }}<span>gallons</span></p>
+    {% endif %}
+  </form>
+</div>
+
+<div class="actions">
+  <a class="btn" href="/plan/summary">View plan summary</a>
+  <a class="btn ghost" href="/plan/pi">Back to P Index</a>
+</div>
+{% endblock %}

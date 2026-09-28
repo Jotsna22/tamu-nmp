@@ -1,0 +1,12 @@
+[
+  {
+    "addr": "D5",
+    "f": "IF(B5<>\"Other\",\"\",\"If Other, explain:\")",
+    "cached": null
+  },
+  {
+    "addr": "F6",
+    "f": "General!$B$28",
+    "cached": "0"
+  }
+]

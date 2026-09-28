@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Biosolids Information{% endblock %}
+{% block content %}
+<h1>Biosolids Information</h1>
+<p class="lede">Must have analysis. No book values will be used.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post">
+  <div class="row">
+    <div>
+      <label>Plan Year</label>
+      <input name="plan_year" value="{{ plan.plan_year }}" />
+    </div>
+    <div>
+      <label>Biosolid Type</label>
+      <select name="biosolid_type" id="biosolid_type" required>
+        <option value=""></option>
+        {% for t in biosolid_types %}
+          <option value="{{ t }}" {% if plan.biosolid_type == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div id="biosolid_other_row" {% if plan.biosolid_type != 'Other' %}hidden{% endif %}>
+    <label>If Other, explain</label>
+    <input name="biosolid_other" value="{{ plan.biosolid_other }}" />
+  </div>
+  <label>Analysis Date</label>
+  <input name="biosolid_analysis_date" value="{{ plan.biosolid_analysis_date }}" />
+  <div class="row">
+    <div>
+      <label>Nitrogen % From Biosolids Analysis</label>
+      <input name="biosolid_n" value="{{ plan.biosolid_n }}" />
+    </div>
+    <div>
+      <label>Phosphorus % From Biosolids Analysis</label>
+      <input name="biosolid_p" value="{{ plan.biosolid_p }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Potassium % From Biosolids Analysis</label>
+      <input name="biosolid_k" value="{{ plan.biosolid_k }}" />
+    </div>
+    <div>
+      <label>Moisture % From Biosolids Analysis</label>
+      <input name="biosolid_moisture" value="{{ plan.biosolid_moisture }}" />
+      <p class="note">Use zero if application rate is based on dry tons.</p>
+    </div>
+  </div>
+  <label>Does this site generate biosolids?</label>
+  <select name="site_generates_biosolids" id="site_generates_biosolids">
+    <option value=""></option>
+    <option value="Yes" {% if plan.site_generates_biosolids == 'Yes' %}selected{% endif %}>Yes</option>
+    <option value="No" {% if plan.site_generates_biosolids == 'No' %}selected{% endif %}>No</option>
+  </select>
+  <p class="note">Answer No if this site is used for offsite application only.</p>
+  <div id="biosolid_tons_row" {% if plan.site_generates_biosolids != 'Yes' %}hidden{% endif %}>
+    <label>If that answer is Yes, how many dry tons/year?</label>
+    <input name="biosolid_dry_tons" value="{{ plan.biosolid_dry_tons }}" />
+  </div>
+
+  <div class="actions">
+    <button type="submit">Next Entry</button>
+    <a class="btn ghost" href="/plan/buffers">Back to Application Areas</a>
+  </div>
+</form>
+<script>
+  document.getElementById('biosolid_type').addEventListener('change', function (e) {
+    document.getElementById('biosolid_other_row').hidden = e.target.value !== 'Other';
+  });
+  document.getElementById('site_generates_biosolids').addEventListener('change', function (e) {
+    document.getElementById('biosolid_tons_row').hidden = e.target.value !== 'Yes';
+  });
+</script>
+{% endblock %}

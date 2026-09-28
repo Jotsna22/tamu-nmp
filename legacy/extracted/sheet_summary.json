@@ -1,0 +1,1928 @@
+[
+  {
+    "sheet": "Instructions",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 0,
+    "value_count": 0,
+    "sample_formulas": []
+  },
+  {
+    "sheet": "Fixes",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 0,
+    "value_count": 207,
+    "sample_formulas": []
+  },
+  {
+    "sheet": "Welcome",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 0,
+    "value_count": 13,
+    "sample_formulas": []
+  },
+  {
+    "sheet": "General",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 4,
+    "value_count": 544,
+    "sample_formulas": [
+      {
+        "addr": "B6",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "D6",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "H8",
+        "f": "IF($B$27=\"\",\"\",VLOOKUP(B27,F3:G258,2,FALSE))",
+        "cached": null
+      },
+      {
+        "addr": "A31",
+        "f": "IF($B$30=\"Yes\",\"Permit # :\",\"\")",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Buffers",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 740,
+    "value_count": 22,
+    "sample_formulas": [
+      {
+        "addr": "H3",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "I3",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B31=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "C4",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "I4",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "I6",
+        "f": "IF($L$6=\">25.0 inches\",\"This Column Intentionally Left Blank\",\"Is the closest edge of the application area < 1 mile from a named stream, or has the operation been ordered to use this criteria by TCEQ?\")",
+        "cached": "Is the closest edge of the application area < 1 mile from a named stream, or has the operation been ordered to use this criteria by TCEQ?"
+      },
+      {
+        "addr": "L6",
+        "f": "General!$H$8",
+        "cached": null
+      },
+      {
+        "addr": "G7",
+        "f": "IF(B7=\"\",\"\",SUM(C7:F7))",
+        "cached": null
+      },
+      {
+        "addr": "H7",
+        "f": "IF(B7=\"\",\"\",B7-G7)",
+        "cached": null
+      },
+      {
+        "addr": "N7",
+        "f": "IF(OR(B7=\"\",$A6=$A8),\"\",B7)",
+        "cached": null
+      },
+      {
+        "addr": "O7",
+        "f": "IF(OR(C7=\"\",$A6=$A8),\"\",C7)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "LitterInfo",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 25,
+    "value_count": 35,
+    "sample_formulas": [
+      {
+        "addr": "C1",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "E2",
+        "f": "General!$B$28",
+        "cached": "0"
+      },
+      {
+        "addr": "F4",
+        "f": "IF(S!A3=\"\",\"\",S!A3)",
+        "cached": "Breeder"
+      },
+      {
+        "addr": "F5",
+        "f": "IF(S!A4=\"\",\"\",S!A4)",
+        "cached": "Broiler"
+      },
+      {
+        "addr": "C6",
+        "f": "IF($B$13=\"Yes\",\"      (must use dropdown box)\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F6",
+        "f": "IF(S!A5=\"\",\"\",S!A5)",
+        "cached": "Brooder Turkey"
+      },
+      {
+        "addr": "E7",
+        "f": "IF($B$6=\"Yes\",\"n/a\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F7",
+        "f": "IF(S!A6=\"\",\"\",S!A6)",
+        "cached": "Light Breeder"
+      },
+      {
+        "addr": "E8",
+        "f": "IF($B$6=\"Yes\",\"n/a\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F8",
+        "f": "IF(S!A7=\"\",\"\",S!A7)",
+        "cached": "Heavy Broiler"
+      }
+    ]
+  },
+  {
+    "sheet": "BirdInfo",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 2,
+    "value_count": 20,
+    "sample_formulas": [
+      {
+        "addr": "D9",
+        "f": "General!$B$28",
+        "cached": "0"
+      },
+      {
+        "addr": "B10",
+        "f": "(B6*7)*B7",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "BioInfo",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 2,
+    "value_count": 15,
+    "sample_formulas": [
+      {
+        "addr": "D5",
+        "f": "IF(B5<>\"Other\",\"\",\"If Other, explain:\")",
+        "cached": null
+      },
+      {
+        "addr": "F6",
+        "f": "General!$B$28",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "AnalysisInfo",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 13,
+    "value_count": 49,
+    "sample_formulas": [
+      {
+        "addr": "D1",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "F2",
+        "f": "General!$B$28",
+        "cached": "0"
+      },
+      {
+        "addr": "F3",
+        "f": "IF(AFOInfo!$B$5=\"Yes\",CONCATENATE($B$4,\" \",\"NP\"),$B$4)",
+        "cached": "0"
+      },
+      {
+        "addr": "E6",
+        "f": "IF(B7<>\"Other Effluent\",\"\",\"If Other, explain:\")",
+        "cached": null
+      },
+      {
+        "addr": "E7",
+        "f": "IF($B$7=\"Other Effluent\",\"Must Have Actual Analysis\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F8",
+        "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F9",
+        "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "F10",
+        "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+        "cached": null
+      },
+      {
+        "addr": "E13",
+        "f": "IF(B14<>\"Other Solids\",\"\",\"If Other, explain:\")",
+        "cached": null
+      },
+      {
+        "addr": "E14",
+        "f": "IF($B$14=\"Other Solids\",\"Must Have Actual Analysis\",\"\")",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "AFOInfo",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 9,
+    "value_count": 21,
+    "sample_formulas": [
+      {
+        "addr": "D1",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "F2",
+        "f": "General!$B$28",
+        "cached": "0"
+      },
+      {
+        "addr": "D10",
+        "f": "IF($B$5<>\"yes\",\"*From engineering design. (Enter zero if no effluent to be applied).\",\"Quantity you wish to use from off site.\")",
+        "cached": "*From engineering design. (Enter zero if no effluent to be applied)."
+      },
+      {
+        "addr": "B11",
+        "f": "B10*12*27154",
+        "cached": "0"
+      },
+      {
+        "addr": "A12",
+        "f": "IF(AND($B$5=\"No\",$B$11=0),\"\",\"For effluent, do you want application rates shown in gallons or acre inches? :\")",
+        "cached": "For effluent, do you want application rates shown in gallons or acre inches? :"
+      },
+      {
+        "addr": "D13",
+        "f": "IF($B$5<>\"yes\",\"*From engineering design\",\"Quantity you wish to use from off site.\")",
+        "cached": "*From engineering design"
+      },
+      {
+        "addr": "G13",
+        "f": "B13/(100-AnalysisInfo!B18)/0.01",
+        "cached": "0"
+      },
+      {
+        "addr": "A14",
+        "f": "IF(B5=\"No\",\"Is this the first Year of the AFO-CAFO Operation? :\",\"Do You have a waste analysis? :\")",
+        "cached": "Do You have a waste analysis? :"
+      },
+      {
+        "addr": "F14",
+        "f": "IF(OR($B$5=\"\",$B$14=\"\"),0,IF(AND($B$5=\"Yes\",$B$14=\"No\"),1,IF(AND($B$5=\"Yes\",$B$14=\"Yes\"),2,IF(AND(B5=\"No\",B14=\"No\"),3,4))))",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "AdjSolids",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 4189,
+    "value_count": 113,
+    "sample_formulas": [
+      {
+        "addr": "Y5",
+        "f": "IF(OR(AFOInfo!$B$5=\"Yes\",LitterInfo!$B$13=\"No\",BioInfo!$B$5<>\"\"),1,0)",
+        "cached": "0"
+      },
+      {
+        "addr": "V8",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "W8",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!H35=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "AH8",
+        "f": "IF($W$8=\"\",\"\",$W$8)",
+        "cached": null
+      },
+      {
+        "addr": "A9",
+        "f": "A56",
+        "cached": null
+      },
+      {
+        "addr": "C9",
+        "f": "$C$56",
+        "cached": "\"Wet tons\" of solids produced Annually"
+      },
+      {
+        "addr": "X9",
+        "f": "X56",
+        "cached": "Will the planned rates use all of the Solids?"
+      },
+      {
+        "addr": "Y9",
+        "f": "Y56",
+        "cached": null
+      },
+      {
+        "addr": "X10",
+        "f": "$X$57",
+        "cached": "Tons to be used off-site at planned rates"
+      },
+      {
+        "addr": "Y10",
+        "f": "Y57",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "AdjEff",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 2918,
+    "value_count": 97,
+    "sample_formulas": [
+      {
+        "addr": "AA4",
+        "f": "IF(AFOInfo!B12=\"acre inches\",IF(OR($P$52=\"\",$P$52=0),\"\",IF(P55=\"NO\",\"No\",IF($P52>($A$10-0.1),\"YES\",\"NO\"))))",
+        "cached": "0"
+      },
+      {
+        "addr": "AB4",
+        "f": "IF(AFOInfo!B12=\"gallons\",IF(OR($P$52=\"\",$P$52=0),\"\",IF(R55=\"NO\",\"No\",IF($P52>($A$9-0.1),\"YES\",\"NO\"))))",
+        "cached": "0"
+      },
+      {
+        "addr": "AA5",
+        "f": "IF($AA$4=\"Yes\",\"\",IF(P55=\"NO\",$A$10-$P$98,IF(AA4=\"NO\",$A$10-$P$52,\"\")))",
+        "cached": "#VALUE!"
+      },
+      {
+        "addr": "AB5",
+        "f": "IF($AA$4=\"Yes\",\"\",IF(R55=\"NO\",$A$9-$P$98,IF(AB4=\"NO\",$A$9-$P$52,\"\")))",
+        "cached": null
+      },
+      {
+        "addr": "M8",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "N8",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!D35=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "Y8",
+        "f": "IF($N$8=\"\",\"\",$N$8)",
+        "cached": null
+      },
+      {
+        "addr": "A9",
+        "f": "IF(B52=\"\",\"\",AFOInfo!$B$11)",
+        "cached": null
+      },
+      {
+        "addr": "P9",
+        "f": "IF(OR(AND($P$11=\"Planned Effluent                 per field                    (acre inches)\",($P$52+$P$98)>=$A$10),(AND($P$11=\"Planned Effluent             per field     (gallons)\",($P$52+$P$98)>=$A$9))),\"Yes\",\"No\")",
+        "cached": "No"
+      },
+      {
+        "addr": "A10",
+        "f": "IF($B$52=\"\",\"\",AFOInfo!$B$10*12)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "NP_SolidsPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 29,
+    "value_count": 40,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",General!$B$27,\"\")",
+        "cached": null
+      },
+      {
+        "addr": "D41",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",AFOInfo!$B$4,\"\")",
+        "cached": null
+      },
+      {
+        "addr": "C48",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      }
+    ]
+  },
+  {
+    "sheet": "DryPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 42,
+    "value_count": 53,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AH1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AI1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",General!$B$27,\"\")",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "NP_EFFPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 29,
+    "value_count": 40,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "G1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",General!$B$27,\"\")",
+        "cached": null
+      },
+      {
+        "addr": "D41",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",AFOInfo!$B$4,\"\")",
+        "cached": null
+      },
+      {
+        "addr": "C48",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      }
+    ]
+  },
+  {
+    "sheet": "WetPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 42,
+    "value_count": 53,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "G1",
+        "cached": null
+      },
+      {
+        "addr": "AH1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AI1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(OR(General!$B$28=\"Other AFO-CAFO Waste Plan\",General!$B$28=\"egg operation\"),General!$B$27,\"\")",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "WetDryPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 46,
+    "value_count": 56,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AH1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AI1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AQ1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AR1",
+        "f": "$G$1",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "ActualAppl",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 966,
+    "value_count": 17,
+    "sample_formulas": [
+      {
+        "addr": "K3",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "L3",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7))",
+        "cached": null
+      },
+      {
+        "addr": "F4",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "M4",
+        "f": "IF(M9=\"\",\"\",NOW())",
+        "cached": null
+      },
+      {
+        "addr": "H5",
+        "f": "IF(AFOInfo!$B$12=\"\",\"\",IF(AFOInfo!$B$12=\"gallons\",\"Max Effluent Gallons         / Acre\",\"Max. Effluent to be Applied     (ac in/ac)\"))",
+        "cached": null
+      },
+      {
+        "addr": "I5",
+        "f": "IF(AFOInfo!$B$12=\"\",\"\",IF(AFOInfo!$B$12=\"gallons\",\"Max Effluent Gallons                / Field\",\"Max. Effluent to be Applied    (/ Field)\"))",
+        "cached": null
+      },
+      {
+        "addr": "A9",
+        "f": "IF(Tables!$L5<>\"\",Tables!$L5,ChickenPlan!$BH7)",
+        "cached": null
+      },
+      {
+        "addr": "B9",
+        "f": "IF(Tables!$M5<>\"\",Tables!$M5,ChickenPlan!$BI7)",
+        "cached": null
+      },
+      {
+        "addr": "C9",
+        "f": "IF(Tables!$N5<>\"\",Tables!$N5,ChickenPlan!$BJ7)",
+        "cached": null
+      },
+      {
+        "addr": "D9",
+        "f": "IF($A9=\"\",\"\",IF($C9=\"\",\"\",IF(AdjSolids!$K12=\"\",AdjEff!$F12,AdjSolids!$K12)))",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Birds",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 32,
+    "value_count": 62,
+    "sample_formulas": [
+      {
+        "addr": "I6",
+        "f": "General!B7",
+        "cached": "0"
+      },
+      {
+        "addr": "D8",
+        "f": "(BirdInfo!B5)",
+        "cached": "0"
+      },
+      {
+        "addr": "G10",
+        "f": "(D8)",
+        "cached": "0"
+      },
+      {
+        "addr": "J10",
+        "f": "(D10+G10)/2",
+        "cached": "6.5000000000000002E-2"
+      },
+      {
+        "addr": "C12",
+        "f": "(BirdInfo!B6)",
+        "cached": "0"
+      },
+      {
+        "addr": "C14",
+        "f": "(BirdInfo!B7)",
+        "cached": "0"
+      },
+      {
+        "addr": "C16",
+        "f": "(BirdInfo!B11)",
+        "cached": "0"
+      },
+      {
+        "addr": "C18",
+        "f": "(BirdInfo!B12)",
+        "cached": "0"
+      },
+      {
+        "addr": "C20",
+        "f": "(BirdInfo!B8)",
+        "cached": "0"
+      },
+      {
+        "addr": "G20",
+        "f": "(BirdInfo!B14)",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "Manure",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 47,
+    "value_count": 111,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "K2",
+        "f": "General!$B$7",
+        "cached": "0"
+      },
+      {
+        "addr": "B9",
+        "f": "AnalysisInfo!B8",
+        "cached": "0"
+      },
+      {
+        "addr": "F9",
+        "f": "IF(B9=\"N/A\",\"N/A\",((B9/100*(62.43/7.48)*27154)/27.154)*80%)",
+        "cached": "0"
+      },
+      {
+        "addr": "B10",
+        "f": "AnalysisInfo!B9",
+        "cached": "0"
+      },
+      {
+        "addr": "F10",
+        "f": "IF(B10=\"N/A\",\"N/A\",(B10/100*(62.43/7.48)*27154)*2.29)/27.154",
+        "cached": "0"
+      },
+      {
+        "addr": "B11",
+        "f": "AnalysisInfo!B10",
+        "cached": "0"
+      },
+      {
+        "addr": "F11",
+        "f": "IF(B11=\"N/A\",\"N/A\",(B11/100*(62.43/7.48)*27154)*1.2)/27.154",
+        "cached": "0"
+      },
+      {
+        "addr": "K20",
+        "f": "General!$B$7",
+        "cached": "0"
+      },
+      {
+        "addr": "B27",
+        "f": "AnalysisInfo!B15",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "BiosolidPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 22,
+    "value_count": 32,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "M1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "N1",
+        "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+        "cached": null
+      },
+      {
+        "addr": "U1",
+        "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "C34",
+        "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+        "cached": null
+      },
+      {
+        "addr": "R38",
+        "f": "IF(General!$B$28=\"Biosolids\",General!$B$19,\"\")",
+        "cached": null
+      },
+      {
+        "addr": "V38",
+        "f": "IF(General!$B$28=\"Biosolids\",NOW(),\"\")",
+        "cached": null
+      },
+      {
+        "addr": "D48",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      }
+    ]
+  },
+  {
+    "sheet": "Cover",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 27,
+    "value_count": 7,
+    "sample_formulas": [
+      {
+        "addr": "B4",
+        "f": "IF(General!$B$7=\"\",\"Name\",General!$B$7)",
+        "cached": "Name"
+      },
+      {
+        "addr": "B5",
+        "f": "IF(General!$B8=\"\",\"\",General!$B8)",
+        "cached": null
+      },
+      {
+        "addr": "B6",
+        "f": "IF(General!$B9=\"\",\"\",General!$B9)",
+        "cached": null
+      },
+      {
+        "addr": "B7",
+        "f": "IF(General!$B10=\"\",\"\",General!$B10)",
+        "cached": null
+      },
+      {
+        "addr": "B9",
+        "f": "IF(General!$B$31=\"\",\"\",\"TCEQ Permit Number:\")",
+        "cached": null
+      },
+      {
+        "addr": "B10",
+        "f": "IF(General!$B$31=\"\",\"\",General!$B$31)",
+        "cached": null
+      },
+      {
+        "addr": "B13",
+        "f": "IF(General!$B11=\"\",\"\",General!$B11)",
+        "cached": null
+      },
+      {
+        "addr": "B14",
+        "f": "IF(General!$B12=\"\",\"\",General!$B12)",
+        "cached": null
+      },
+      {
+        "addr": "B15",
+        "f": "IF(General!$B13=\"\",\"\",General!$B13)",
+        "cached": null
+      },
+      {
+        "addr": "B16",
+        "f": "IF(General!$B14=\"\",\"\",General!$B14)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Runoff",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 0,
+    "value_count": 207,
+    "sample_formulas": []
+  },
+  {
+    "sheet": "PI_Report",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 9,
+    "value_count": 104,
+    "sample_formulas": [
+      {
+        "addr": "C3",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "H3",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!H15,\"\",Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "M3",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "O3",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!H30=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "C4",
+        "f": "IF(General!$B$7=\"\",\"\",General!$B$7)",
+        "cached": null
+      },
+      {
+        "addr": "O4",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "C5",
+        "f": "IF(General!$B$19=\"\",\"\",General!$B$19)",
+        "cached": null
+      },
+      {
+        "addr": "O5",
+        "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+        "cached": null
+      },
+      {
+        "addr": "O6",
+        "f": "IF(General!$B$27=\"\",\"\",General!$H$8)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "CIS",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 1133,
+    "value_count": 115,
+    "sample_formulas": [
+      {
+        "addr": "E3",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "J3",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "N3",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "P3",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!T31=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "S3",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$28=\"Dry Poultry\",1,0))",
+        "cached": null
+      },
+      {
+        "addr": "Y3",
+        "f": "General!B28",
+        "cached": "0"
+      },
+      {
+        "addr": "G4",
+        "f": "IF(General!$B$28<>\"Dry Poultry\",\"This column only for Dry Poultry\",\"Use this column only for Dry Poultry\")",
+        "cached": "This column only for Dry Poultry"
+      },
+      {
+        "addr": "L4",
+        "f": "IF(AND(General!$B$28<>\"Other AFO-CAFO Waste Plan\",General!$B$28<>\"Egg Operation\"),\"\",\"E = Effluent             S = Solids\")",
+        "cached": null
+      },
+      {
+        "addr": "S4",
+        "f": "IF(S5>0,1,0)",
+        "cached": "0"
+      },
+      {
+        "addr": "T4",
+        "f": "IF(General!$B$28=\"\",\"\",IF(OR(General!$B$28=\"Dry Poultry\",General!$B$28=\"Biosolids\"),1,0))",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "S",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 16816,
+    "value_count": 165,
+    "sample_formulas": [
+      {
+        "addr": "C3",
+        "f": "IF(OR(LitterInfo!$B$7=\"N/A\",LitterInfo!$E$7=\"n/a\"),22,Manure!$F$45)",
+        "cached": "0"
+      },
+      {
+        "addr": "D3",
+        "f": "IF(OR(LitterInfo!$B$8=\"N/A\",LitterInfo!$E$8=\"n/a\"),44,Manure!$F$46)",
+        "cached": "0"
+      },
+      {
+        "addr": "E3",
+        "f": "IF(OR(LitterInfo!$B$9=\"N/A\",LitterInfo!$E$9=\"n/a\"),25,Manure!$F$47)",
+        "cached": "0"
+      },
+      {
+        "addr": "B4",
+        "f": "Entry_Summary!$B$34*0.237",
+        "cached": "#VALUE!"
+      },
+      {
+        "addr": "C4",
+        "f": "IF(OR(LitterInfo!$B$7=\"N/A\",LitterInfo!$E$7=\"n/a\"),32,Manure!$F$45)",
+        "cached": "0"
+      },
+      {
+        "addr": "D4",
+        "f": "IF(OR(LitterInfo!$B$8=\"N/A\",LitterInfo!$E$8=\"n/a\"),68,Manure!$F$46)",
+        "cached": "0"
+      },
+      {
+        "addr": "E4",
+        "f": "IF(OR(LitterInfo!$B$9=\"N/A\",LitterInfo!$E$9=\"n/a\"),48,Manure!$F$47)",
+        "cached": "0"
+      },
+      {
+        "addr": "F4",
+        "f": "Entry_Summary!$B$34*0.14",
+        "cached": "#VALUE!"
+      },
+      {
+        "addr": "G4",
+        "f": "IF(OR(LitterInfo!$B$17=\"N/A\",LitterInfo!$E$17=\"N/a\"),21,Manure!$F$50)",
+        "cached": "0"
+      },
+      {
+        "addr": "H4",
+        "f": "IF(OR(LitterInfo!$B$18=\"N/A\",LitterInfo!$E$18=\"N/A\"),68,Manure!$F$51)",
+        "cached": "0"
+      }
+    ]
+  },
+  {
+    "sheet": "EastTX",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 379,
+    "value_count": 75,
+    "sample_formulas": [
+      {
+        "addr": "B3",
+        "f": "IF(General!$B$7=\"\",\"\",General!$B$7)",
+        "cached": null
+      },
+      {
+        "addr": "B4",
+        "f": "IF(General!$B$19=\"\",\"\",General!$B$19)",
+        "cached": null
+      },
+      {
+        "addr": "B5",
+        "f": "IF(General!$H$8=\"\",\"\",General!$H$8)",
+        "cached": null
+      },
+      {
+        "addr": "B6",
+        "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+        "cached": null
+      },
+      {
+        "addr": "G9",
+        "f": "IF(COUNTA(B9,C9,D9,E9,F9)>1,\"err\",IF(B9=\"X\",0,IF(C9=\"X\",East_PI!D6,IF(D9=\"X\",East_PI!E6,IF(E9=\"X\",East_PI!F6,IF(F9=\"X\",East_PI!G6,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G11",
+        "f": "IF(COUNTA(B11,C11,D11,E11,F11)>1,\"err\",IF(B11=\"X\",0,IF(C11=\"X\",East_PI!D8,IF(D11=\"X\",East_PI!E8,IF(E11=\"X\",East_PI!F8,IF(F11=\"X\",East_PI!G8,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G13",
+        "f": "IF(COUNTA(B13,C13,D13,E13,F13)>1,\"err\",IF(B13=\"X\",0,IF(C13=\"X\",East_PI!D10,IF(D13=\"X\",East_PI!E10,IF(E13=\"X\",East_PI!F10,IF(F13=\"X\",East_PI!G10,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G15",
+        "f": "IF(COUNTA(B15,C15,D15,E15,F15)>1,\"err\",IF(B15=\"X\",0,IF(C15=\"X\",East_PI!D14,IF(D15=\"X\",East_PI!E14,IF(E15=\"X\",East_PI!F14,IF(F15=\"X\",East_PI!G14,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G17",
+        "f": "IF(COUNTA(B17,C17,D17,E17,F17)>1,\"err\",IF(B17=\"X\",0,IF(C17=\"X\",East_PI!D12,IF(D17=\"X\",East_PI!E12,IF(E17=\"X\",East_PI!F12,IF(F17=\"X\",East_PI!G12,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G19",
+        "f": "IF(COUNTA(B19,C19,D19,E19,F19)>1,\"err\",IF(B19=\"X\",0,IF(C19=\"X\",East_PI!D16,IF(D19=\"X\",East_PI!E16,IF(E19=\"X\",East_PI!F16,IF(F19=\"X\",East_PI!G16,\"\"))))))",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "WestTX",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 378,
+    "value_count": 76,
+    "sample_formulas": [
+      {
+        "addr": "B3",
+        "f": "IF(General!$B$7=\"\",\"\",General!$B$7)",
+        "cached": null
+      },
+      {
+        "addr": "B4",
+        "f": "IF(General!$B$19=\"\",\"\",General!$B$19)",
+        "cached": null
+      },
+      {
+        "addr": "B5",
+        "f": "IF(General!$H$8=\"\",\"\",General!$H$8)",
+        "cached": null
+      },
+      {
+        "addr": "B6",
+        "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+        "cached": null
+      },
+      {
+        "addr": "G9",
+        "f": "IF(COUNTA(B9,C9,D9,E9,F9)>1,\"err\",IF(B9=\"X\",0,IF(C9=\"X\",East_PI!D6,IF(D9=\"X\",East_PI!E6,IF(E9=\"X\",East_PI!F6,IF(F9=\"X\",East_PI!G6,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G11",
+        "f": "IF(COUNTA(B11,C11,D11,E11,F11)>1,\"err\",IF(B11=\"X\",0,IF(C11=\"X\",East_PI!D8,IF(D11=\"X\",East_PI!E8,IF(E11=\"X\",East_PI!F8,IF(F11=\"X\",East_PI!G8,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G13",
+        "f": "IF(COUNTA(B13,C13,D13,E13,F13)>1,\"err\",IF(B13=\"X\",0,IF(C13=\"X\",East_PI!D10,IF(D13=\"X\",East_PI!E10,IF(E13=\"X\",East_PI!F10,IF(F13=\"X\",East_PI!G10,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G15",
+        "f": "IF(COUNTA(B15,C15,D15,E15,F15)>1,\"err\",IF(B15=\"X\",0,IF(C15=\"X\",East_PI!D14,IF(D15=\"X\",East_PI!E14,IF(E15=\"X\",East_PI!F14,IF(F15=\"X\",East_PI!G14,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G17",
+        "f": "IF(COUNTA(B17,C17,D17,E17,F17)>1,\"err\",IF(B17=\"X\",0,IF(C17=\"X\",East_PI!D12,IF(D17=\"X\",East_PI!E12,IF(E17=\"X\",East_PI!F12,IF(F17=\"X\",East_PI!G12,\"\"))))))",
+        "cached": null
+      },
+      {
+        "addr": "G19",
+        "f": "IF(COUNTA(B19,C19,D19,E19,F19)>1,\"err\",IF(B19=\"X\",0,IF(C19=\"X\",East_PI!D16,IF(D19=\"X\",East_PI!E16,IF(E19=\"X\",East_PI!F16,IF(F19=\"X\",East_PI!G16,\"\"))))))",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "EggPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 45,
+    "value_count": 54,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AH1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AI1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AQ1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AR1",
+        "f": "$G$1",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "NP_CkPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 28,
+    "value_count": 35,
+    "sample_formulas": [
+      {
+        "addr": "G1",
+        "f": "ChickenPlan!$G$1",
+        "cached": null
+      },
+      {
+        "addr": "H1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "Q1",
+        "f": "ChickenPlan!$G$1",
+        "cached": null
+      },
+      {
+        "addr": "R1",
+        "f": "NP_CkPlan!$H$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "ChickenPlan!$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AA1",
+        "f": "NP_CkPlan!$H$1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(General!$B$28<>\"Dry Poultry\",\"\",General!B27)",
+        "cached": null
+      },
+      {
+        "addr": "C48",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "H48",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      }
+    ]
+  },
+  {
+    "sheet": "ChickenPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 3906,
+    "value_count": 273,
+    "sample_formulas": [
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "H1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Q1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AA1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "AJ1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AK1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "AN1",
+        "f": "IF($AW$7=\"\",\"Table 1 - Estimated Amount of Litter for Land Application\",\"Table 1 - Estimated Amount of Waste Produced\")",
+        "cached": "Table 1 - Estimated Amount of Litter for Land Application"
+      },
+      {
+        "addr": "AU1",
+        "f": "$G$1",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Tables",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 8247,
+    "value_count": 346,
+    "sample_formulas": [
+      {
+        "addr": "B1",
+        "f": "IF(General!$B$28=\"Biosolids\",\"Table 1 - Est. Amount of Waste Allowed for Land Application\",\"Table 1 - Estimated Effluent and Solids Quantities Produced\")",
+        "cached": "Table 1 - Estimated Effluent and Solids Quantities Produced"
+      },
+      {
+        "addr": "H1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "I1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "R1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "S1",
+        "f": "$I$1",
+        "cached": null
+      },
+      {
+        "addr": "AC1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "AD1",
+        "f": "$I$1",
+        "cached": null
+      },
+      {
+        "addr": "AM1",
+        "f": "$H$1",
+        "cached": null
+      },
+      {
+        "addr": "AN1",
+        "f": "$I$1",
+        "cached": null
+      },
+      {
+        "addr": "AY1",
+        "f": "$H$1",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "NP_BothPlan",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 37,
+    "value_count": 46,
+    "sample_formulas": [
+      {
+        "addr": "F1",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "G1",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "O1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "P1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "Y1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "Z1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "AH1",
+        "f": "$F$1",
+        "cached": null
+      },
+      {
+        "addr": "AI1",
+        "f": "$G$1",
+        "cached": null
+      },
+      {
+        "addr": "B2",
+        "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+        "cached": null
+      },
+      {
+        "addr": "E34",
+        "f": "IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",General!$B$27,\"\")",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Entries",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 99,
+    "value_count": 103,
+    "sample_formulas": [
+      {
+        "addr": "B2",
+        "f": "IF(General!B6=\"\",\"\",General!B6)",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "B3",
+        "f": "IF(General!B7=\"\",\"\",General!B7)",
+        "cached": null
+      },
+      {
+        "addr": "B4",
+        "f": "IF(General!B27=\"\",\"\",General!B27)",
+        "cached": null
+      },
+      {
+        "addr": "B5",
+        "f": "IF(General!B28=\"\",\"\",General!B28)",
+        "cached": null
+      },
+      {
+        "addr": "B6",
+        "f": "IF(General!B29=\"\",\"\",General!B29)",
+        "cached": null
+      },
+      {
+        "addr": "B7",
+        "f": "IF(General!B30=\"\",\"\",General!B30)",
+        "cached": null
+      },
+      {
+        "addr": "B8",
+        "f": "IF(General!B31=\"\",\"\",General!B31)",
+        "cached": null
+      },
+      {
+        "addr": "B13",
+        "f": "IF(LitterInfo!B4=\"\",\"\",LitterInfo!B4)",
+        "cached": null
+      },
+      {
+        "addr": "B14",
+        "f": "IF(LitterInfo!B5=\"\",\"\",LitterInfo!B5)",
+        "cached": null
+      },
+      {
+        "addr": "B15",
+        "f": "IF(LitterInfo!B6=\"\",\"\",LitterInfo!B6)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "Entry_Summary",
+    "hidden": false,
+    "state": "visible",
+    "formula_count": 99,
+    "value_count": 104,
+    "sample_formulas": [
+      {
+        "addr": "B2",
+        "f": "IF(General!B6=\"\",\"\",General!B6)",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "B3",
+        "f": "IF(General!B7=\"\",\"\",General!B7)",
+        "cached": null
+      },
+      {
+        "addr": "B4",
+        "f": "IF(General!B27=\"\",\"\",General!B27)",
+        "cached": null
+      },
+      {
+        "addr": "B5",
+        "f": "IF(General!B28=\"\",\"\",General!B28)",
+        "cached": null
+      },
+      {
+        "addr": "B6",
+        "f": "IF(General!B29=\"\",\"\",General!B29)",
+        "cached": null
+      },
+      {
+        "addr": "B7",
+        "f": "IF(General!B30=\"\",\"\",General!B30)",
+        "cached": null
+      },
+      {
+        "addr": "B8",
+        "f": "IF(General!B31=\"\",\"\",General!B31)",
+        "cached": null
+      },
+      {
+        "addr": "B13",
+        "f": "IF(LitterInfo!B4=\"\",\"\",LitterInfo!B4)",
+        "cached": null
+      },
+      {
+        "addr": "B14",
+        "f": "IF(LitterInfo!B5=\"\",\"\",LitterInfo!B5)",
+        "cached": null
+      },
+      {
+        "addr": "B15",
+        "f": "IF(LitterInfo!B6=\"\",\"\",LitterInfo!B6)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "AWC",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 1204,
+    "value_count": 35,
+    "sample_formulas": [
+      {
+        "addr": "C2",
+        "f": "NOW()",
+        "cached": "41872.362031481483"
+      },
+      {
+        "addr": "J2",
+        "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+        "cached": "590 Organic Nutrient Management Plan V 5.0"
+      },
+      {
+        "addr": "O2",
+        "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+        "cached": null
+      },
+      {
+        "addr": "Q2",
+        "f": "IF(General!$B$28=\"\",\"\",IF(General!J29=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+        "cached": null
+      },
+      {
+        "addr": "A7",
+        "f": "IF(CIS!$H6=\"\",\"\",IF(OR(CIS!$L6=\"\",CIS!$L6=\"S\"),\"\",CIS!$H6))",
+        "cached": null
+      },
+      {
+        "addr": "C7",
+        "f": "IF(B7=\"\",\"\",0)",
+        "cached": null
+      },
+      {
+        "addr": "G7",
+        "f": "IF($B7=\"\",\"\",D7)",
+        "cached": null
+      },
+      {
+        "addr": "K7",
+        "f": "IF($B7=\"\",\"\",H7)",
+        "cached": null
+      },
+      {
+        "addr": "O7",
+        "f": "IF($B7=\"\",\"\",L7)",
+        "cached": null
+      },
+      {
+        "addr": "S7",
+        "f": "IF(D7=\"\",\"\",D7-C7)",
+        "cached": null
+      }
+    ]
+  },
+  {
+    "sheet": "East_PI",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 33,
+    "value_count": 98,
+    "sample_formulas": [
+      {
+        "addr": "D6",
+        "f": "B5*D$4",
+        "cached": "1"
+      },
+      {
+        "addr": "E6",
+        "f": "B5*E$4",
+        "cached": "2"
+      },
+      {
+        "addr": "F6",
+        "f": "B5*F$4",
+        "cached": "4"
+      },
+      {
+        "addr": "G6",
+        "f": "B5*G$4",
+        "cached": "8"
+      },
+      {
+        "addr": "D8",
+        "f": "B7*D$4",
+        "cached": "0.75"
+      },
+      {
+        "addr": "E8",
+        "f": "B7*E$4",
+        "cached": "1.5"
+      },
+      {
+        "addr": "F8",
+        "f": "B7*F$4",
+        "cached": "3"
+      },
+      {
+        "addr": "G8",
+        "f": "B7*G$4",
+        "cached": "6"
+      },
+      {
+        "addr": "D10",
+        "f": "B9*D$4",
+        "cached": "0.75"
+      },
+      {
+        "addr": "E10",
+        "f": "B9*E$4",
+        "cached": "1.5"
+      }
+    ]
+  },
+  {
+    "sheet": "West_PI",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 33,
+    "value_count": 98,
+    "sample_formulas": [
+      {
+        "addr": "D6",
+        "f": "B5*D$4",
+        "cached": "1"
+      },
+      {
+        "addr": "E6",
+        "f": "B5*E$4",
+        "cached": "2"
+      },
+      {
+        "addr": "F6",
+        "f": "B5*F$4",
+        "cached": "4"
+      },
+      {
+        "addr": "G6",
+        "f": "B5*G$4",
+        "cached": "8"
+      },
+      {
+        "addr": "D8",
+        "f": "B7*D$4",
+        "cached": "0.75"
+      },
+      {
+        "addr": "E8",
+        "f": "B7*E$4",
+        "cached": "1.5"
+      },
+      {
+        "addr": "F8",
+        "f": "B7*F$4",
+        "cached": "3"
+      },
+      {
+        "addr": "G8",
+        "f": "B7*G$4",
+        "cached": "6"
+      },
+      {
+        "addr": "D10",
+        "f": "B9*D$4",
+        "cached": "0.75"
+      },
+      {
+        "addr": "E10",
+        "f": "B9*E$4",
+        "cached": "1.5"
+      }
+    ]
+  },
+  {
+    "sheet": "EI_Dates",
+    "hidden": true,
+    "state": "hidden",
+    "formula_count": 0,
+    "value_count": 587,
+    "sample_formulas": []
+  }
+]

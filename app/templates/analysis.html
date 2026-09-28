@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Effluent / Manure Analysis{% endblock %}
+{% block content %}
+<h1>Effluent / Manure Analysis Data</h1>
+<p class="lede">Enter the nutrient analysis data for what you'll be applying to your fields.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post">
+  <label>What will be Applied to Fields on this Farm? <span class="req-hint">(must use dropdown box)</span></label>
+  <select name="application_type" required>
+    <option value=""></option>
+    {% for t in application_types %}
+      <option value="{{ t }}" {% if plan.application_type == t %}selected{% endif %}>{{ t }}</option>
+    {% endfor %}
+  </select>
+
+  <h2 class="form-head">Effluent Information</h2>
+  <div class="row">
+    <div>
+      <label>Date of Analysis</label>
+      <input name="effluent_analysis_date" value="{{ plan.effluent_analysis_date }}" />
+    </div>
+    <div>
+      <label>Manure Source <span class="req-hint">(must use dropdown box)</span></label>
+      <select name="effluent_source" id="effluent_source">
+        <option value=""></option>
+        {% for s in effluent_sources %}
+          <option value="{{ s }}" {% if plan.effluent_source == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div id="effluent_other_row" {% if plan.effluent_source != 'Other Effluent' %}hidden{% endif %}>
+    <label>If Other, explain</label>
+    <input name="effluent_other" value="{{ plan.effluent_other }}" />
+    <p class="note">Other effluent must have an actual analysis.</p>
+  </div>
+  <div class="row">
+    <div>
+      <label>Nitrogen % From Analysis</label>
+      <input name="effluent_n" value="{{ plan.effluent_n }}" />
+    </div>
+    <div>
+      <label>Phosphorus % From Analysis</label>
+      <input name="effluent_p" value="{{ plan.effluent_p }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Potassium % From Analysis</label>
+      <input name="effluent_k" value="{{ plan.effluent_k }}" />
+    </div>
+    <div>
+      <label>Moisture % From Analysis (100 − % Dry Matter on Analysis)</label>
+      <input name="effluent_moisture" value="{{ plan.effluent_moisture }}" />
+    </div>
+  </div>
+  <p class="note">If the lab didn't report moisture, ask them for it. They'll know the value based on your material type.</p>
+
+  <h2 class="form-head">Manure / Solids Information</h2>
+  <div class="row">
+    <div>
+      <label>Date of Analysis</label>
+      <input name="solids_analysis_date" value="{{ plan.solids_analysis_date }}" />
+    </div>
+    <div>
+      <label>Manure Source <span class="req-hint">(must use dropdown box)</span></label>
+      <select name="solids_source" id="solids_source">
+        <option value=""></option>
+        {% for s in solid_sources %}
+          <option value="{{ s }}" {% if plan.solids_source == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div id="solids_other_row" {% if plan.solids_source != 'Other Solids' %}hidden{% endif %}>
+    <label>If Other, explain</label>
+    <input name="solids_other" value="{{ plan.solids_other }}" />
+    <p class="note">Other solids must have an actual analysis.</p>
+  </div>
+  <div class="row">
+    <div>
+      <label>Nitrogen % From Analysis</label>
+      <input name="solids_n" value="{{ plan.solids_n }}" />
+    </div>
+    <div>
+      <label>Phosphorus % From Analysis</label>
+      <input name="solids_p" value="{{ plan.solids_p }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Potassium % From Analysis</label>
+      <input name="solids_k" value="{{ plan.solids_k }}" />
+    </div>
+    <div>
+      <label>Moisture % From Analysis (100 − % Dry Matter on Analysis)</label>
+      <input name="solids_moisture" value="{{ plan.solids_moisture }}" />
+    </div>
+  </div>
+  <p class="note">If the lab didn't report moisture, ask them for it. They'll know the value based on your material type.</p>
+
+  <div class="actions">
+    <button type="submit">Next Entry</button>
+    <a class="btn ghost" href="/plan/afo">Back to Animal Information</a>
+  </div>
+</form>
+<script>
+  document.getElementById('effluent_source').addEventListener('change', function (e) {
+    document.getElementById('effluent_other_row').hidden = e.target.value !== 'Other Effluent';
+  });
+  document.getElementById('solids_source').addEventListener('change', function (e) {
+    document.getElementById('solids_other_row').hidden = e.target.value !== 'Other Solids';
+  });
+</script>
+{% endblock %}

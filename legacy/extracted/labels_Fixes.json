@@ -1,0 +1,830 @@
+[
+  {
+    "addr": "B1",
+    "v": "To link your S_Crops file to this sheet"
+  },
+  {
+    "addr": "B2",
+    "v": "Then click \"Edit Links\""
+  },
+  {
+    "addr": "B3",
+    "v": "Then click \"Change Source\" and find where your S_Crops file is located and double click on it."
+  },
+  {
+    "addr": "B4",
+    "v": "Then click \"OK\" to close the warning box, then click \"Close\" "
+  },
+  {
+    "addr": "B5",
+    "v": "Save this file as your original"
+  },
+  {
+    "addr": "B6",
+    "v": "Then next time you open the file just click \"Continue\" if prompted, and start entering your new data and save to a new file name."
+  },
+  {
+    "addr": "B8",
+    "v": "Most recent fixes, changes, additions:"
+  },
+  {
+    "addr": "A9",
+    "v": "41851"
+  },
+  {
+    "addr": "B9",
+    "v": "Added note on AFO-Info sheet to not answer \"yes\" to the question \"Is this the first Year of the AFO-CAFO Operation?\", if you have a waste analysis. If you answer \"yes\" to this question the sheet automatically uses book values for the waste "
+  },
+  {
+    "addr": "A10",
+    "v": "41835"
+  },
+  {
+    "addr": "B10",
+    "v": "Fixed chicken plan table 4 to correctly show application rates for fields over 500ppm P according to current NM standard."
+  },
+  {
+    "addr": "A11",
+    "v": "41789"
+  },
+  {
+    "addr": "B11",
+    "v": "Fixed effluent & solid application rates for TMDL 500 ppm P or greater with medium  or low -V low P-Index values."
+  },
+  {
+    "addr": "A12",
+    "v": "41753"
+  },
+  {
+    "addr": "B12",
+    "v": "fixed Table 3 to update when S_Crops source is changed using macros at top of this page."
+  },
+  {
+    "addr": "A13",
+    "v": "41578"
+  },
+  {
+    "addr": "B13",
+    "v": "Fixed >499 application rates for high & V.High P-Index."
+  },
+  {
+    "addr": "A14",
+    "v": "41407"
+  },
+  {
+    "addr": "B14",
+    "v": "Changed rounding in Effluent Table 4 & effluent application sheet to more accurately show application rates at low application levels."
+  },
+  {
+    "addr": "A15",
+    "v": "41387"
+  },
+  {
+    "addr": "B15",
+    "v": "Made changes in macros to fix problem with poultry sheets."
+  },
+  {
+    "addr": "A16",
+    "v": "41285"
+  },
+  {
+    "addr": "B16",
+    "v": "fixed macros and added note to go to fixes sheet to link with S_Crops"
+  },
+  {
+    "addr": "A17",
+    "v": "41283"
+  },
+  {
+    "addr": "B17",
+    "v": "added macros to this sheet to enable linking to S_Crops spreadsheet"
+  },
+  {
+    "addr": "A18",
+    "v": "41255"
+  },
+  {
+    "addr": "B18",
+    "v": "Updated to meet revised Texas 590 Nutrient Management Standard."
+  },
+  {
+    "addr": "A19",
+    "v": "41162"
+  },
+  {
+    "addr": "B19",
+    "v": "Fixed error message in biennial solid application rates."
+  },
+  {
+    "addr": "A20",
+    "v": "41114"
+  },
+  {
+    "addr": "B20",
+    "v": "Updated to meet new 590 standard."
+  },
+  {
+    "addr": "A21",
+    "v": "40989"
+  },
+  {
+    "addr": "B21",
+    "v": "Changed formating on planned effluent app. cells in AdjEff sheet, so the Ac.In. applications are dispalyed more accurately."
+  },
+  {
+    "addr": "A22",
+    "v": "40942"
+  },
+  {
+    "addr": "B22",
+    "v": "Fixed problem with litter and cake in the adjsolids sheet."
+  },
+  {
+    "addr": "A23",
+    "v": "40842"
+  },
+  {
+    "addr": "B23",
+    "v": "Fixed incinerator narrative to not more than 100 lbs, unless monitoring equipment is installed, and changed distance of mortality burial to 150 instead of 200 feet from water to match with regs."
+  },
+  {
+    "addr": "A24",
+    "v": "40806"
+  },
+  {
+    "addr": "B24",
+    "v": "Fixed solid application for biennial rates 2xN rate."
+  },
+  {
+    "addr": "A25",
+    "v": "40689"
+  },
+  {
+    "addr": "B25",
+    "v": "Fixed dates in Plan narrative to all show current date and time."
+  },
+  {
+    "addr": "A26",
+    "v": "40688"
+  },
+  {
+    "addr": "B26",
+    "v": "Fixed macros for Egg Production effluent only plans."
+  },
+  {
+    "addr": "A27",
+    "v": "40655"
+  },
+  {
+    "addr": "B27",
+    "v": "Fixed one of the P error cells in the AdjEff sheet."
+  },
+  {
+    "addr": "A28",
+    "v": "40599"
+  },
+  {
+    "addr": "B28",
+    "v": "Added Med. Turkey as a selection on the dry poultry plan at request of the S.O."
+  },
+  {
+    "addr": "A29",
+    "v": "40589"
+  },
+  {
+    "addr": "B29",
+    "v": "Fixed \"ActualAppl\" sheet. Solid data was not transferring properly at the point where the solid application sheet transitioned from page 1 to page 2. "
+  },
+  {
+    "addr": "A30",
+    "v": "40445"
+  },
+  {
+    "addr": "B30",
+    "v": "Upon request from Mark Cochran, I change poultry type Pullet Breeder and Pullet Layer to just Pullet to simplify the category; the numers are the same for each anyway."
+  },
+  {
+    "addr": "A31",
+    "v": "40368"
+  },
+  {
+    "addr": "B31",
+    "v": "Fixed problem in all rows of the \"AdjSolids\" sheet. They were not calculating correctly for TMDL when >200 ppm P."
+  },
+  {
+    "addr": "A32",
+    "v": "40252"
+  },
+  {
+    "addr": "B32",
+    "v": "Fix problem in first 4 rows of the \"AdjSolids\" sheet. They were not calculating correctly for TMDL when >200 ppm P."
+  },
+  {
+    "addr": "A33",
+    "v": "40108"
+  },
+  {
+    "addr": "B33",
+    "v": "Fixed problem with the waste application rates with P not to exceed annual N or 2x annual N for biennial applications. For crops and yields in rows 532 through 1019 of the \"S\" sheet of the 590-633 spreadsheet the program was not limiting th"
+  },
+  {
+    "addr": "A34",
+    "v": "40044"
+  },
+  {
+    "addr": "B34",
+    "v": "Fixed rounding error on AFOInfo sheet for calculating gallons from acre feet. Changed mortality management burial set back in poultry plan from 200 ft to 150 ft as per state regulations and other guidance."
+  },
+  {
+    "addr": "A35",
+    "v": "39776"
+  },
+  {
+    "addr": "B35",
+    "v": "Fixed problem in 2nd pages of Planned Effluent App. Rate Table and Nutirents Applied/Needed at Planned Eff. Rate Table. Fixes were in columns CN, CT, CU, CV, CX, CY, CZ, and DA as well as cells CR:95 and CR:46"
+  },
+  {
+    "addr": "A36",
+    "v": "39752"
+  },
+  {
+    "addr": "B36",
+    "v": "Fixed \"S\" sheet max value formulas for >200 ppm soil test levels. Crops in rows 579 and beyond had incorrect formulas for applications on >200 ppm sites. The formulas were out of sequence which resulted in the values of other crops being us"
+  },
+  {
+    "addr": "A37",
+    "v": "39380"
+  },
+  {
+    "addr": "B37",
+    "v": "Added a program revision date to the Welcome sheet and the Entry_Summary sheet."
+  },
+  {
+    "addr": "A38",
+    "v": "39380"
+  },
+  {
+    "addr": "B38",
+    "v": "Fixed formulas in the  \"S\" sheet that created N application overages in some situations, especially when the N value of the effluent or solids was very high in relation to P values."
+  },
+  {
+    "addr": "A39",
+    "v": "39331"
+  },
+  {
+    "addr": "B39",
+    "v": "Fixed formula to update version number on all sheets."
+  },
+  {
+    "addr": "A40",
+    "v": "39328"
+  },
+  {
+    "addr": "B40",
+    "v": "Fixed bug in \"Clear All\" macro."
+  },
+  {
+    "addr": "A41",
+    "v": "39324"
+  },
+  {
+    "addr": "B41",
+    "v": "Fixed TMDL Max. Solids application."
+  },
+  {
+    "addr": "A42",
+    "v": "39304"
+  },
+  {
+    "addr": "B42",
+    "v": "Fixed effluent TMDL maximum rates to show 1X P for >199 ppm P and <500 ppm P soil test levels. Still need to fix the solids."
+  },
+  {
+    "addr": "A43",
+    "v": "39259"
+  },
+  {
+    "addr": "B43",
+    "v": "Added total placement of birds and 0.3% mortality calculation to Table 1 for dry poultry. Took out reference to contact TCEQ before burial of catastrophic mortality, they don't have to if following a WQMP."
+  },
+  {
+    "addr": "A44",
+    "v": "39237"
+  },
+  {
+    "addr": "B44",
+    "v": "fixed second pages of dry poultry tables 4, 5, 6."
+  },
+  {
+    "addr": "A45",
+    "v": "39231"
+  },
+  {
+    "addr": "B45",
+    "v": "Fixed dry poultry Tables 4, 5, & 6."
+  },
+  {
+    "addr": "A46",
+    "v": "39226"
+  },
+  {
+    "addr": "B46",
+    "v": "Fixed dry poultry crop removal formulas to pull from S_Crops.xls"
+  },
+  {
+    "addr": "A47",
+    "v": "39164"
+  },
+  {
+    "addr": "B47",
+    "v": "Fixed the PI warning in the effluent and solid planning sheets, so that it does not highlight red when no waste is applied."
+  },
+  {
+    "addr": "A48",
+    "v": "39126"
+  },
+  {
+    "addr": "B48",
+    "v": "fixed effluent biennial rate; it was showing much high nutrient rates being applied than actually were being applied.  "
+  },
+  {
+    "addr": "A49",
+    "v": "39126"
+  },
+  {
+    "addr": "B49",
+    "v": "changed print macros on most tables."
+  },
+  {
+    "addr": "A50",
+    "v": "39122"
+  },
+  {
+    "addr": "B50",
+    "v": "Part of the \"S\" database has been separated from the 590-633 spreadsheet. Both files are needed and should be placed in the same folder to run the 590-633 spreadsheet. This change will facilitate easier update of the crop database in the fu"
+  },
+  {
+    "addr": "A51",
+    "v": "39114"
+  },
+  {
+    "addr": "B51",
+    "v": "the following crops have been added to the S_Crops database: Vetch Hay 1 Ton, Vetch Hay 2 Tons, Millet GC (25% DM) 18 - 24 Ton, Millet Hay/Graze 11000 #, Silage - Millet(35% DM) 15 - 18 Ton, Winter Pea Hay 5000#, Winter Pea Green chop(25%DM"
+  },
+  {
+    "addr": "A52",
+    "v": "39112"
+  },
+  {
+    "addr": "B52",
+    "v": "Split 590-633 into 2 spread sheets, one with the main calculation and plan generation function (590-633_ver4.0_1) and one with the crop list (S_Crops). The way to use these sheets is to place both files in 1 folder you only need to open the"
+  },
+  {
+    "addr": "A53",
+    "v": "39086"
+  },
+  {
+    "addr": "B53",
+    "v": "Highlighted Cake,Litter, Both choice cell on the CIS sheet, so that they show as yellow when dry poultry plan type is selected."
+  },
+  {
+    "addr": "A54",
+    "v": "39071"
+  },
+  {
+    "addr": "B54",
+    "v": "Fixed formulas on the \"buffer\" sheet for total acres and buffer acres."
+  },
+  {
+    "addr": "A55",
+    "v": "39071"
+  },
+  {
+    "addr": "B55",
+    "v": "Fixed formulas in the field no. column of the \"CIS\" sheet"
+  },
+  {
+    "addr": "A56",
+    "v": "39069"
+  },
+  {
+    "addr": "B56",
+    "v": "Added complete version number to Tables"
+  },
+  {
+    "addr": "A57",
+    "v": "39062"
+  },
+  {
+    "addr": "B57",
+    "v": "Changed wording of mortality management  narrative (use of alligators) in poultry sheet."
+  },
+  {
+    "addr": "A58",
+    "v": "39062"
+  },
+  {
+    "addr": "B58",
+    "v": "Effluent adjustment sheet - error fixed for effluent application with medium P-Index and >199 and <500 ppm soil test P levels. The max. application formula was referencing the wrong cell to calculate the max. application rate under these ci"
+  },
+  {
+    "addr": "A59",
+    "v": "39029"
+  },
+  {
+    "addr": "B59",
+    "v": "Corrected the runoff curve ranges in the PI runoff category table to reflect the actual ranges covered, also fixed the East TX PI worksheet runoff category of Low to include Very Low and Low, this correction was made in the west Texas works"
+  },
+  {
+    "addr": "A60",
+    "v": "39023"
+  },
+  {
+    "addr": "B60",
+    "v": "Added Johnsongrass hay 6000 # to the crop list."
+  },
+  {
+    "addr": "A61",
+    "v": "39017"
+  },
+  {
+    "addr": "B61",
+    "v": "Page numbers were added to the NMP and tables for effluent and solid plans the are planned under the \"other AFO-CAFO\" category. The page numbers should consecutively number the narrative and associated tables for each type of plan. The data"
+  },
+  {
+    "addr": "A62",
+    "v": "39016"
+  },
+  {
+    "addr": "B62",
+    "v": "An error warning was added in the P2O5 planned application column of the adjusted effluent \"AdjEff\" and adjusted solid \"AdjSolids\" sheets and the NMP tables showing planned application rates for effluent and solids, effluent only, and solid"
+  },
+  {
+    "addr": "A63",
+    "v": "39015"
+  },
+  {
+    "addr": "B63",
+    "v": "Fix effluent sheet so that maximum P application in west Texas properly adjusts based on soil test P level and distance to named stream. Previously all west TX effluent applications were reduced if over 200 ppm soil test P level, instead of"
+  },
+  {
+    "addr": "A64",
+    "v": "39002"
+  },
+  {
+    "addr": "B64",
+    "v": "Created a \"Light Breeder\" category. Light breeder stock is typically in the 3 to 5 lb range and uses less feed and produce less litter than the larger breeder stock. Deleted the \"Cornish Game Hen\" category, since we haven't used it."
+  },
+  {
+    "addr": "A65",
+    "v": "39001"
+  },
+  {
+    "addr": "B65",
+    "v": "Created \"litter\", \"cake\", and \"both\" values for \"Heavy Broiler\" based on \"Broiler\" numbers from recent TAMU research. All other dry poultry must use only \"Litter\" values, because the rest are not populated."
+  },
+  {
+    "addr": "A66",
+    "v": "38992"
+  },
+  {
+    "addr": "B66",
+    "v": "Fixed the crop removal rate for 2000# grain sorghum with high P index."
+  },
+  {
+    "addr": "A67",
+    "v": "38978"
+  },
+  {
+    "addr": "B67",
+    "v": "Fixed rounding errors for effluent, so that gallon and acre inch results show the same amount being applied."
+  },
+  {
+    "addr": "A68",
+    "v": "38966"
+  },
+  {
+    "addr": "B68",
+    "v": "Clarification - When selecting biennial application for either solid or  effluent of the AFO-CAFO plans, make sure that you have roughly enough acres available for next year to apply a biennial application on some other field or fields. The"
+  },
+  {
+    "addr": "A69",
+    "v": "38966"
+  },
+  {
+    "addr": "B69",
+    "v": "Hid the acres sum at the bottom of the pages of the effluent adjustment and the solid adjustment pages, because they were causing confusion when double cropping was used."
+  },
+  {
+    "addr": "A70",
+    "v": "38960"
+  },
+  {
+    "addr": "B70",
+    "v": "fixed buffer sheet so it does not sum double crop acres twice."
+  },
+  {
+    "addr": "A71",
+    "v": "38952"
+  },
+  {
+    "addr": "B71",
+    "v": "fixed wording in the soil analysis section of the poultry narratives and the other non-AFO narratives, they still referenced soil sampling every other year; that was changed with the last revision of 590 and 633 to be soil sampling annually"
+  },
+  {
+    "addr": "A72",
+    "v": "38951"
+  },
+  {
+    "addr": "B72",
+    "v": "fixed effluent pounds N, P2O5, and K2O per year calculation in Table 1 of AFO-CAFO plan."
+  },
+  {
+    "addr": "A73",
+    "v": "38945"
+  },
+  {
+    "addr": "B73",
+    "v": "fixed print all entries button so it work now."
+  },
+  {
+    "addr": "A74",
+    "v": "38944"
+  },
+  {
+    "addr": "B74",
+    "v": "Fixed formula to calculate supplemental K. Certain number ranges were producing an error message. Also made the entry_summary sheet viewable all the time, primarily so dry poultry planners can just print just the first page for records."
+  },
+  {
+    "addr": "A75",
+    "v": "38936"
+  },
+  {
+    "addr": "B75",
+    "v": "Changed effluent quantity entry on AFO-info sheet from acre inches to acre feet."
+  },
+  {
+    "addr": "A76",
+    "v": "38936"
+  },
+  {
+    "addr": "B76",
+    "v": "Fixed the \"print all entries for TCEQ\" button on the welcome so it works correctly for \"other AFO-CAFO\"."
+  },
+  {
+    "addr": "A77",
+    "v": "38935"
+  },
+  {
+    "addr": "B77",
+    "v": "Sheet has been modified to allow entries of 2 crops on 1 field (double cropping) combining any 2 single crops in the P-I drop down list, usually a warm season crop and a cool season crop for \"other AFO CAFO Waste Plan\" and wet poultry ops. "
+  },
+  {
+    "addr": "A78",
+    "v": "38935"
+  },
+  {
+    "addr": "B78",
+    "v": "Print macros have been adjusted in the hope that the sheet will print correctly on more printers. If you had trouble in the past printing the tables or NMP, try using the macro again to see if it works correctly on your printer now."
+  },
+  {
+    "addr": "A79",
+    "v": "38924"
+  },
+  {
+    "addr": "B79",
+    "v": "Changed question on \"entries\" output from \"is this operation part of an AFO CAFO?\" to \"are you receiving waste from another producer?\" in order to match up with current data entry questions."
+  },
+  {
+    "addr": "A80",
+    "v": "38923"
+  },
+  {
+    "addr": "B80",
+    "v": "Increased % removal of N & P for coastal and common for fields receiving more than 200 lb/acre N, based on the following article: Published in Agron. J. 96:1509-1515 (2004).\u00a9 American Society of Agronomy, Nutrient Uptake of Hybrid and Commo"
+  },
+  {
+    "addr": "A81",
+    "v": "38911"
+  },
+  {
+    "addr": "B81",
+    "v": "The statement, \"Contact the local Soil and Water Conservation District or USDA Natural Resources Conservation Service office if the total number of birds changes by more than 10% so your plan can be revised.\" has been removed from Table 1 o"
+  },
+  {
+    "addr": "A82",
+    "v": "38911"
+  },
+  {
+    "addr": "B82",
+    "v": "Bermudagrass green chop (GC) and bermudagrass green chop / small grain green chop have been added to the \"S\" sheet based on requests from the field."
+  },
+  {
+    "addr": "A83",
+    "v": "38910"
+  },
+  {
+    "addr": "B83",
+    "v": "Fixed problem with silage and green chop crops in the source table, to get names to match PI drop downs."
+  },
+  {
+    "addr": "A84",
+    "v": "38908"
+  },
+  {
+    "addr": "B84",
+    "v": "Fixed Table 6 of the dry poultry plan, so that it shows the correct values, if all waste is to be applied off-site."
+  },
+  {
+    "addr": "A85",
+    "v": "38888"
+  },
+  {
+    "addr": "B85",
+    "v": "Changed the statement \"total farm acreage\" from the \"Non Application Areas by Field Table\" to \"Total 590-633 field acres\", since there could and usually will be other fields on the farm that do not get waste applied and would not be include"
+  },
+  {
+    "addr": "A86",
+    "v": "38887"
+  },
+  {
+    "addr": "B86",
+    "v": "Changed native grazing in the \"S\" database to Native grazing or hay. The yields for these did not change. "
+  },
+  {
+    "addr": "A87",
+    "v": "38884"
+  },
+  {
+    "addr": "B87",
+    "v": "Fixed sheet so that solids calculations will convert the dry tons from the engineering analysis (entered in block B13 of AFOInfo sheet) to wet tons (as applied tons) for the application calculations. This change only impacts solids applicat"
+  },
+  {
+    "addr": "A88",
+    "v": "38881"
+  },
+  {
+    "addr": "B88",
+    "v": "added grain sorghum and small grain grazed double crop to \"S\" database."
+  },
+  {
+    "addr": "A89",
+    "v": "38853"
+  },
+  {
+    "addr": "B89",
+    "v": "The word \"solids\" was changed to \"effluent\" in the second paragraph of the section, \"Effluent Application\", in both the effluent only and in the effluent/solids plan narratives."
+  },
+  {
+    "addr": "A90",
+    "v": "38852"
+  },
+  {
+    "addr": "B90",
+    "v": "Problem in Table 8 when both effluent and solids are planned, error was showing up in Table 8 because the solids application fields were showing up in the table. This has been fixed."
+  },
+  {
+    "addr": "A91",
+    "v": "38847"
+  },
+  {
+    "addr": "B91",
+    "v": "Added (Fescue, Tall), Soybean, and Sunflower to the \"S\" database and to the drop down lists in the East TX and West TX PI entry sheets."
+  },
+  {
+    "addr": "A92",
+    "v": "38842"
+  },
+  {
+    "addr": "B92",
+    "v": "Based on comments the headings to the annual/biennial column in the liquid and solid adjustment sheets has been changed to \"Annual or Biennial Application Cycle\"."
+  },
+  {
+    "addr": "A93",
+    "v": "38841"
+  },
+  {
+    "addr": "B93",
+    "v": "Note: Liquid and / or solid AFO-CAFO plans the P-I Report must now be printed from the P-I Report sheet, it no longer prints out as part of the print tables macro."
+  },
+  {
+    "addr": "A94",
+    "v": "38841"
+  },
+  {
+    "addr": "B94",
+    "v": "Some Table headings have been changed based on comments. Hopefully this will added clarity. In particular the title of Table 3 has been changed to point out that crop removal is only for information purposes and does not necessarily reflect"
+  },
+  {
+    "addr": "A95",
+    "v": "38841"
+  },
+  {
+    "addr": "B95",
+    "v": "Remember the planned application is just what it says, a plan. If they exceed the planned value it is not a problem unless it is the same as the maximum. The maximum amount is the amount they cannot exceed (by more than 10%), unless they ha"
+  },
+  {
+    "addr": "A96",
+    "v": "38840"
+  },
+  {
+    "addr": "B96",
+    "v": "Plant analysis function of the Crops Information sheet now works for the operation type category \"other AFO-CAFO waste plan\" when the soil test level P level is above 200 ppm. Note: entries that are less than 1% must be entered in the forma"
+  },
+  {
+    "addr": "A97",
+    "v": "38839"
+  },
+  {
+    "addr": "B97",
+    "v": "Added several corn silage / small grain silage & corn silage /small grain green chop double crop choices to the list."
+  },
+  {
+    "addr": "A98",
+    "v": "38831"
+  },
+  {
+    "addr": "B98",
+    "v": "Added Eastern gamagrass 3000# & 6000# yield to the \"S\" sheet, could be grazing or hay, used NRCS database numbers."
+  },
+  {
+    "addr": "A99",
+    "v": "38827"
+  },
+  {
+    "addr": "B99",
+    "v": "Fixed effluent and solid adjustment sheets and associated tables so that the acres shown are only for effluent or solids respectively; they showed the total application area (effluent and solids) acres before."
+  },
+  {
+    "addr": "A100",
+    "v": "38824"
+  },
+  {
+    "addr": "B100",
+    "v": "Word change in the NMP-NUP narrative Solid and/or Effluent Application Sections- Removed \"provided that NO phosphorus was applied during the previous year.\" Added \"when this biennial rate has been used, no additional phosphorus fertilizer o"
+  },
+  {
+    "addr": "A101",
+    "v": "38824"
+  },
+  {
+    "addr": "B101",
+    "v": "Word change in the NMP-NUP narrative Location and Purpose of the Plan section - Removed \"and will continue thereafter as long as the same type of animals are produced and the same crops or vegetation are maintained in each field at the plan"
+  },
+  {
+    "addr": "A102",
+    "v": "38824"
+  },
+  {
+    "addr": "B102",
+    "v": "Word change in the NMP-NUP narrative Solid and/or Effluent Application Sections- Removed \"Biennial rates can only be used when NO phosphorus was applied during the previous year.\"  "
+  },
+  {
+    "addr": "A103",
+    "v": "38818"
+  },
+  {
+    "addr": "B103",
+    "v": "The lists at the bottom of the east and west P-Index worksheets have been unprotected to allow for customization of the list for different areas of the state. This list is the list that the \"Crop\" drop down uses to select from. To customize"
+  },
+  {
+    "addr": "A104",
+    "v": "38818"
+  },
+  {
+    "addr": "B104",
+    "v": "The P-Index summary sheet has been un protected to enable deletion and re-posting from the P-index worksheet in the event that site conditions change or there was an error made during the original posting. If a field needs to be re-posted t"
+  },
+  {
+    "addr": "A105",
+    "v": "38818"
+  },
+  {
+    "addr": "B105",
+    "v": "Silage and green crop numbers have been changed/added. Single and double crop options have been added, yield ranges have been increased. The values for silage and green chop are based on yield trials at Stephenville and Bushland research ce"
+  },
+  {
+    "addr": "A106",
+    "v": "38817"
+  },
+  {
+    "addr": "B106",
+    "v": "A number of changes, fixes, etc. have been made in this sheet since it was first released and before this \"fixes\" sheet was initiated. In the future an attempt will be made to include all changes in this list. Every time a new sheet is post"
+  },
+  {
+    "addr": "A107",
+    "v": "38817"
+  },
+  {
+    "addr": "B107",
+    "v": "Added notes to the list of crops and yield goals describing in more detail what they mean. This was added to the bottom of the east and west P-index worksheets"
+  },
+  {
+    "addr": "A108",
+    "v": "38817"
+  },
+  {
+    "addr": "B108",
+    "v": "Cantaloupes and watermelons changed to as harvested weight basis for crop removal, cantaloupe yield increased."
+  }
+]

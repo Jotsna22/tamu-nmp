@@ -1,0 +1,1386 @@
+[
+  {
+    "addr": "L1",
+    "v": "Table 3 - Crop Removal Rates (For Information Only)"
+  },
+  {
+    "addr": "V1",
+    "v": "Table 4 - Maximum Solids Application per Field"
+  },
+  {
+    "addr": "AG1",
+    "v": "Table 5 - Nutrients Applied/Needs at Maximum Solids Rates"
+  },
+  {
+    "addr": "AP1",
+    "v": "Table 6 - Planned Solids Application Rates"
+  },
+  {
+    "addr": "BB1",
+    "v": "Table 7 - Nutrients Applied/Needed at Planned Solids Rates"
+  },
+  {
+    "addr": "L2",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "M2",
+    "v": "Acres"
+  },
+  {
+    "addr": "N2",
+    "v": "Crop and P Index Level"
+  },
+  {
+    "addr": "O2",
+    "v": "TCEQ Plan Type"
+  },
+  {
+    "addr": "P2",
+    "v": "Actual Crop Analysis or Default"
+  },
+  {
+    "addr": "Q2",
+    "v": "Total Est. N Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "R2",
+    "v": "Total Est.       P2O5 Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "S2",
+    "v": "Total Est. K2O Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "AH2",
+    "v": "Nutrients Applied When Application is at Maximum Rates"
+  },
+  {
+    "addr": "AL2",
+    "v": "Supplemental Nutrients Needed When Application is at Maximum Rates"
+  },
+  {
+    "addr": "AP2",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "AR2",
+    "v": "Double crop"
+  },
+  {
+    "addr": "AS2",
+    "v": "Acres"
+  },
+  {
+    "addr": "AT2",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "AU2",
+    "v": "Current Soil Test P ppm"
+  },
+  {
+    "addr": "AV2",
+    "v": "Annual / Biennial"
+  },
+  {
+    "addr": "AW2",
+    "v": "Max Annual Solids tons/ac"
+  },
+  {
+    "addr": "AX2",
+    "v": "Max Rate tons/ac"
+  },
+  {
+    "addr": "AY2",
+    "v": "% of Maximum to apply"
+  },
+  {
+    "addr": "AZ2",
+    "v": "Planned Solids tons/ac"
+  },
+  {
+    "addr": "BA2",
+    "v": "Planned Solids per field      (tons)"
+  },
+  {
+    "addr": "BC2",
+    "v": "Red cells? Proceed to adjustment page and fix."
+  },
+  {
+    "addr": "BW2",
+    "v": "Nutrients Applied When Application is at Maximum Rates"
+  },
+  {
+    "addr": "CA2",
+    "v": "Supplemental Nutrients Needed When Application is at Maximum Rates"
+  },
+  {
+    "addr": "CE2",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "CF2",
+    "v": "Acres"
+  },
+  {
+    "addr": "CH2",
+    "v": "Double crop"
+  },
+  {
+    "addr": "CI2",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "CJ2",
+    "v": "Current Soil Test P ppm"
+  },
+  {
+    "addr": "CK2",
+    "v": "Crop P2O5 Req."
+  },
+  {
+    "addr": "CL2",
+    "v": "Max  Annual  P2O5      / Acre"
+  },
+  {
+    "addr": "CM2",
+    "v": "Max  Gallons Effluent /Acre"
+  },
+  {
+    "addr": "CN2",
+    "v": "Annual / Biennial"
+  },
+  {
+    "addr": "CP2",
+    "v": "% of Maximum to apply"
+  },
+  {
+    "addr": "CT2",
+    "v": "Red cells? Proceed to adjustment page and fix."
+  },
+  {
+    "addr": "V3",
+    "v": "Est. Solids Produced Annually       (wet tons) "
+  },
+  {
+    "addr": "W3",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "Y3",
+    "v": "Double crop"
+  },
+  {
+    "addr": "Z3",
+    "v": "Acres"
+  },
+  {
+    "addr": "AA3",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "AB3",
+    "v": "Current Soil Test   P Level  (ppm)"
+  },
+  {
+    "addr": "AC3",
+    "v": "Max Annual P2O5      lbs/acre"
+  },
+  {
+    "addr": "AD3",
+    "v": "Annual/Biennial"
+  },
+  {
+    "addr": "AE3",
+    "v": "Maximum Solids Allowable Tons/Acre"
+  },
+  {
+    "addr": "AF3",
+    "v": "Maximum Allowable Application Per field  (Tons)"
+  },
+  {
+    "addr": "BC3",
+    "v": "Nutrients Applied at Planned Rates"
+  },
+  {
+    "addr": "BG3",
+    "v": "Supplemental Nutrients Needed at Planned Rates"
+  },
+  {
+    "addr": "BL3",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "BM3",
+    "v": "Acres"
+  },
+  {
+    "addr": "BO3",
+    "v": "Double crop"
+  },
+  {
+    "addr": "BP3",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "BQ3",
+    "v": "Current Soil Test P Level  (ppm)"
+  },
+  {
+    "addr": "BR3",
+    "v": "Max Annual P2O5 (lbs/acre)"
+  },
+  {
+    "addr": "BS3",
+    "v": "Annual/Biennial"
+  },
+  {
+    "addr": "CT3",
+    "v": "Nutrients Applied at Planned Rates"
+  },
+  {
+    "addr": "CX3",
+    "v": "Supplemental Nutrients Needed at Planned Rates"
+  },
+  {
+    "addr": "AG4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "AH4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "AI4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "AJ4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "AL4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "AM4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "AN4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "AO4",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "BB4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "BC4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BD4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BE4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "BG4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BH4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BI4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "BJ4",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "BV4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "BW4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BX4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BY4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CA4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CB4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CC4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CD4",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "CS4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "CT4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CU4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CV4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CX4",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CY4",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CZ4",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "DA4",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "DB4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "DD4",
+    "v": "AWC (inches)"
+  },
+  {
+    "addr": "DF4",
+    "v": "Restrictive Texture"
+  },
+  {
+    "addr": "DI4",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "DK4",
+    "v": "AWC (inches)"
+  },
+  {
+    "addr": "DM4",
+    "v": "Restrictive Texture"
+  },
+  {
+    "addr": "DT4",
+    "v": "solids"
+  },
+  {
+    "addr": "DU4",
+    "v": "solids"
+  },
+  {
+    "addr": "DV4",
+    "v": "effluent"
+  },
+  {
+    "addr": "DW4",
+    "v": "effluent"
+  },
+  {
+    "addr": "BK8",
+    "v": "Source:"
+  },
+  {
+    "addr": "V28",
+    "v": "Total Solids Application Acres"
+  },
+  {
+    "addr": "BK28",
+    "v": "Total Effluent Application Acres"
+  },
+  {
+    "addr": "V35",
+    "v": "Max. Solids Application Allowable on-site  (tons)"
+  },
+  {
+    "addr": "V42",
+    "v": "Solids to be used         off-site  (tons)"
+  },
+  {
+    "addr": "AP45",
+    "v": "Acres "
+  },
+  {
+    "addr": "AU45",
+    "v": "Will the planned per acre application rates use all of the Solids? "
+  },
+  {
+    "addr": "CE45",
+    "v": "Acres "
+  },
+  {
+    "addr": "CN45",
+    "v": "Will the planned application rates use all of the Effluent? "
+  },
+  {
+    "addr": "L46",
+    "v": "NOTE: When crops are used for grazing, only a portion of the nutrients used by the crop are removed from the field in the live weight gain of the livestock, the remainder is returned to the land in manure and urine.  The book \"Southern Fora"
+  },
+  {
+    "addr": "AU47",
+    "v": "Tons to be used off-site at planned rates"
+  },
+  {
+    "addr": "C48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "G48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "M48",
+    "v": "Printed:"
+  },
+  {
+    "addr": "Q48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "W48",
+    "v": "Printed :"
+  },
+  {
+    "addr": "AB48",
+    "v": "Plan:"
+  },
+  {
+    "addr": "AH48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "AL48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "AS48",
+    "v": "Printed:"
+  },
+  {
+    "addr": "AX48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "BC48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "BG48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "BM48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "BQ48",
+    "v": "Plan :"
+  },
+  {
+    "addr": "BW48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "CA48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "CH48",
+    "v": "Printed:"
+  },
+  {
+    "addr": "CO48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "CT48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "CX48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "DE48",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "DK48",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "B49",
+    "v": "TABLE 2.  A Nutrient Management Plan (NMP) is required where Soil Test P Level 1/ is:"
+  },
+  {
+    "addr": "L49",
+    "v": "Table 3 - Crop Removal Rates (For Information Only) Rates Based on 1X P2O5  App."
+  },
+  {
+    "addr": "V49",
+    "v": "Table 4 - Maximum Solids Application per Field"
+  },
+  {
+    "addr": "AG49",
+    "v": "Table 5 - Nutrients Applied/Needed at Maximum Solids Rates"
+  },
+  {
+    "addr": "AP49",
+    "v": "Table 6 - Planned Solids Application Rates"
+  },
+  {
+    "addr": "BB49",
+    "v": "Table 7 - Nutrients Applied/Needed at Planned Solids Rates"
+  },
+  {
+    "addr": "B50",
+    "v": "\u2022  less than 200 ppm statewide or"
+  },
+  {
+    "addr": "L50",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "M50",
+    "v": "Acres"
+  },
+  {
+    "addr": "N50",
+    "v": "Crop and P Index Level"
+  },
+  {
+    "addr": "O50",
+    "v": "TCEQ Plan Type"
+  },
+  {
+    "addr": "P50",
+    "v": "Actual Crop Analysis or Default"
+  },
+  {
+    "addr": "Q50",
+    "v": "Total Est. N Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "R50",
+    "v": "Total Est.       P2O5 Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "S50",
+    "v": "Total Est. K2O Removal lbs/Ac/Yr"
+  },
+  {
+    "addr": "AH50",
+    "v": "Nutrients Applied When Application is at Maximum Rates"
+  },
+  {
+    "addr": "AL50",
+    "v": "Supplemental Nutrients Needed When Application is at Maximum Rates"
+  },
+  {
+    "addr": "AP50",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "AR50",
+    "v": "Double crop"
+  },
+  {
+    "addr": "AS50",
+    "v": "Acres"
+  },
+  {
+    "addr": "AT50",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "AU50",
+    "v": "Current Soil Test P ppm"
+  },
+  {
+    "addr": "AV50",
+    "v": "Annual / Biennial"
+  },
+  {
+    "addr": "AW50",
+    "v": "Max Annual Solids tons/ac"
+  },
+  {
+    "addr": "AX50",
+    "v": "Max Rate tons/ac"
+  },
+  {
+    "addr": "AY50",
+    "v": "% of Maximum to apply"
+  },
+  {
+    "addr": "AZ50",
+    "v": "Planned Solids tons/ac"
+  },
+  {
+    "addr": "BA50",
+    "v": "Planned Solids per field      (tons)"
+  },
+  {
+    "addr": "BC50",
+    "v": "Red cells? Proceed to adjustment page and fix."
+  },
+  {
+    "addr": "BW50",
+    "v": "Nutrients Applied When Application is at Maximum Rates"
+  },
+  {
+    "addr": "CA50",
+    "v": "Supplemental Nutrients Needed When Application is at Maximum Rates"
+  },
+  {
+    "addr": "CE50",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "CF50",
+    "v": "Acres"
+  },
+  {
+    "addr": "CH50",
+    "v": "Double crop"
+  },
+  {
+    "addr": "CI50",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "CJ50",
+    "v": "Current Soil Test P ppm"
+  },
+  {
+    "addr": "CK50",
+    "v": "Crop P2O5 Req."
+  },
+  {
+    "addr": "CL50",
+    "v": "Max  Annual lbs. P2O5      / Acre"
+  },
+  {
+    "addr": "CM50",
+    "v": "Max Annual Gallons Effluent /Acre"
+  },
+  {
+    "addr": "CN50",
+    "v": "Annual / Biennial"
+  },
+  {
+    "addr": "CP50",
+    "v": "% of Maximum to apply"
+  },
+  {
+    "addr": "CT50",
+    "v": "Red cells? Proceed to adjustment page and fix."
+  },
+  {
+    "addr": "DC50",
+    "v": "FS = 393-Filter Strip;   FB = 386-Field Border,  RFB = 391-Riparian Forest Buffer;   OLEA = Other Land Excluded Area"
+  },
+  {
+    "addr": "B51",
+    "v": "\u2022  or < 350 ppm in arid areas 2/ with a named stream > one mile."
+  },
+  {
+    "addr": "V51",
+    "v": "Est. Solids applied annually       (wet tons) "
+  },
+  {
+    "addr": "W51",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "Y51",
+    "v": "Double crop"
+  },
+  {
+    "addr": "Z51",
+    "v": "Acres"
+  },
+  {
+    "addr": "AA51",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "AB51",
+    "v": "Current Soil Test   P Level  (ppm)"
+  },
+  {
+    "addr": "AC51",
+    "v": "Max Annual P2O5      lbs/Acre"
+  },
+  {
+    "addr": "AD51",
+    "v": "Annual/Biennial"
+  },
+  {
+    "addr": "AE51",
+    "v": "Maximum Solids Allowable Tons/Acre"
+  },
+  {
+    "addr": "AF51",
+    "v": "Maximum Allowable Application Per field  (Tons)"
+  },
+  {
+    "addr": "BC51",
+    "v": "Nutrients Applied at Planned Rates"
+  },
+  {
+    "addr": "BG51",
+    "v": "Supplemental Nutrients Needed at Planned Rates"
+  },
+  {
+    "addr": "BL51",
+    "v": "LMU or Field No."
+  },
+  {
+    "addr": "BM51",
+    "v": "Acres"
+  },
+  {
+    "addr": "BO51",
+    "v": "Double crop"
+  },
+  {
+    "addr": "BP51",
+    "v": "Crop Management and PI runoff potential"
+  },
+  {
+    "addr": "BQ51",
+    "v": "Current Soil Test P Level  (ppm)"
+  },
+  {
+    "addr": "BR51",
+    "v": "Max Annual P2O5 (lbs/acre)"
+  },
+  {
+    "addr": "BS51",
+    "v": "Annual/Biennial"
+  },
+  {
+    "addr": "CT51",
+    "v": "Nutrients Applied at Planned Rates"
+  },
+  {
+    "addr": "CX51",
+    "v": "Supplemental Nutrients Needed at Planned Rates"
+  },
+  {
+    "addr": "DB51",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "DC51",
+    "v": "FS"
+  },
+  {
+    "addr": "DD51",
+    "v": "FB"
+  },
+  {
+    "addr": "DE51",
+    "v": "RFB"
+  },
+  {
+    "addr": "DF51",
+    "v": "OLEA"
+  },
+  {
+    "addr": "DG51",
+    "v": "Total"
+  },
+  {
+    "addr": "DI51",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "DJ51",
+    "v": "FS"
+  },
+  {
+    "addr": "DK51",
+    "v": "FB"
+  },
+  {
+    "addr": "DL51",
+    "v": "RFB"
+  },
+  {
+    "addr": "DM51",
+    "v": "OLEA"
+  },
+  {
+    "addr": "DN51",
+    "v": "Total"
+  },
+  {
+    "addr": "B52",
+    "v": "P \u2013 Index Rating"
+  },
+  {
+    "addr": "D52",
+    "v": "Maximum TMDL Annual P Application Rate 5/"
+  },
+  {
+    "addr": "F52",
+    "v": "Maximum Annual P Application"
+  },
+  {
+    "addr": "H52",
+    "v": "Maximum Biennial Application Rate"
+  },
+  {
+    "addr": "AG52",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "AH52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "AI52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "AJ52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "AL52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "AM52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "AN52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "AO52",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "BB52",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "BC52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BD52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BE52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "BG52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BH52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BI52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "BJ52",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "BV52",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "BW52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "BX52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "BY52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CA52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CB52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CC52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CD52",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "CS52",
+    "v": "LMU / Field #"
+  },
+  {
+    "addr": "CT52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CU52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CV52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "CX52",
+    "v": "N Lb/ac"
+  },
+  {
+    "addr": "CY52",
+    "v": "P2O5 Lb/ac "
+  },
+  {
+    "addr": "CZ52",
+    "v": "K2O Lb/ac "
+  },
+  {
+    "addr": "DA52",
+    "v": "Lime T/Ac"
+  },
+  {
+    "addr": "DC52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DD52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DE52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DF52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DG52",
+    "v": "Excluded"
+  },
+  {
+    "addr": "DJ52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DK52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DL52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DM52",
+    "v": "Acres"
+  },
+  {
+    "addr": "DN52",
+    "v": "Excluded"
+  },
+  {
+    "addr": "B55",
+    "v": "Very Low, Low"
+  },
+  {
+    "addr": "D55",
+    "v": "Annual Nitrogen (N) Requirement"
+  },
+  {
+    "addr": "F55",
+    "v": "Annual Nitrogen (N) Requirement"
+  },
+  {
+    "addr": "H55",
+    "v": "2.0 Times Annual N Requirement"
+  },
+  {
+    "addr": "B57",
+    "v": "Medium"
+  },
+  {
+    "addr": "D57",
+    "v": "2.0 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "F57",
+    "v": "2.0 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "H57",
+    "v": "2.0 Times Annual N Requirement"
+  },
+  {
+    "addr": "B59",
+    "v": "High 5"
+  },
+  {
+    "addr": "D59",
+    "v": "1.5 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "F59",
+    "v": "1.5 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "H59",
+    "v": "Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement"
+  },
+  {
+    "addr": "B62",
+    "v": "Very High 5 "
+  },
+  {
+    "addr": "D62",
+    "v": "1.0 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "F62",
+    "v": "1.0 Times Annual Crop P Requirement 3/"
+  },
+  {
+    "addr": "H62",
+    "v": "Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement"
+  },
+  {
+    "addr": "B66",
+    "v": "TABLE 2a.  A Nutrient Utilization Plan (NUP) is required by TCEQ where Soil Test P Level 1/ is:"
+  },
+  {
+    "addr": "B67",
+    "v": "\u2022  equal to or greater than 200 ppm in non-arid areas 2/ or"
+  },
+  {
+    "addr": "B68",
+    "v": "\u2022  equal to or greater than 350 ppm in arid areas 2/ with a named stream greater than one mile or"
+  },
+  {
+    "addr": "B69",
+    "v": "\u2022  equal to or greater than 200 ppm in arid areas 2/ with a named stream less than one mile."
+  },
+  {
+    "addr": "B70",
+    "v": "P \u2013 Index Rating"
+  },
+  {
+    "addr": "D70",
+    "v": "Maximum TMDL Annual P Application Rate 5/"
+  },
+  {
+    "addr": "F70",
+    "v": "Maximum Annual P Application"
+  },
+  {
+    "addr": "H70",
+    "v": "Maximum Biennial Application Rate"
+  },
+  {
+    "addr": "B73",
+    "v": "Very Low, Low"
+  },
+  {
+    "addr": "D73",
+    "v": "1.0 Times Annual Crop P Removal 4/"
+  },
+  {
+    "addr": "F73",
+    "v": "Annual N Crop Removal"
+  },
+  {
+    "addr": "H73",
+    "v": "2.0 Times Annual N Removal"
+  },
+  {
+    "addr": "B75",
+    "v": "Medium"
+  },
+  {
+    "addr": "D75",
+    "v": "1.0 Times Annual Crop P Removal 4/"
+  },
+  {
+    "addr": "F75",
+    "v": "1.5 Times Annual Crop P Removal 4/"
+  },
+  {
+    "addr": "H75",
+    "v": "Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal"
+  },
+  {
+    "addr": "V77",
+    "v": "Total Solids Application Acres"
+  },
+  {
+    "addr": "BK77",
+    "v": "Total Effluent Application Acres"
+  },
+  {
+    "addr": "B78",
+    "v": "High 5"
+  },
+  {
+    "addr": "D78",
+    "v": "1.0 Times Annual Crop P Removal 4/"
+  },
+  {
+    "addr": "F78",
+    "v": "1.0 Times Annual Crop P Removal 4/"
+  },
+  {
+    "addr": "H78",
+    "v": "Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal"
+  },
+  {
+    "addr": "B81",
+    "v": "Very High 5 "
+  },
+  {
+    "addr": "D81",
+    "v": "0.5 Times Annual Crop P Removal  4/"
+  },
+  {
+    "addr": "F81",
+    "v": "0.5 Times Annual Crop P Removal  4/"
+  },
+  {
+    "addr": "H81",
+    "v": "Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal"
+  },
+  {
+    "addr": "V83",
+    "v": "Max. Solids Application Allowable on-site  (tons)"
+  },
+  {
+    "addr": "B86",
+    "v": "Footnotes Applicable to both Tables"
+  },
+  {
+    "addr": "B87",
+    "v": "1/   Soil test P will be Mehlich III by inductively coupled plasma (ICP)."
+  },
+  {
+    "addr": "B88",
+    "v": "2/   Non-arid areas, counties receiving => 25 inches annual rainfall, will use the 200 ppm P level while arid areas, counties"
+  },
+  {
+    "addr": "B89",
+    "v": "       receiving < 25 inches of annual rainfall, will use the 350 ppm P level.  See map in TX Agronomy Technical Note 15,"
+  },
+  {
+    "addr": "B90",
+    "v": "       Phosphorus Assessment Tool for Texas, for county designations."
+  },
+  {
+    "addr": "V90",
+    "v": "Solids to be used         off-site  (tons)"
+  },
+  {
+    "addr": "B91",
+    "v": "3/   Not to exceed the annual nitrogen requirement rate."
+  },
+  {
+    "addr": "B92",
+    "v": "4/   Not to exceed the annual nitrogen removal rate."
+  },
+  {
+    "addr": "B93",
+    "v": "5/   When soil test phosphorus levels are \u2265 500 ppm, with a P-Index rating of \u201cHigh\u201d or \u201cVery High\u201d, there will be no  "
+  },
+  {
+    "addr": "L93",
+    "v": "NOTE: When crops are used for grazing, only a portion of the nutrients used by the crop are removed from the field in the live weight gain of the livestock, the remainder is returned to the land in manure and urine.  The book \"Southern Fora"
+  },
+  {
+    "addr": "AP93",
+    "v": "Acres"
+  },
+  {
+    "addr": "AU93",
+    "v": "Will the planned per acre application rates use all of the Solids? "
+  },
+  {
+    "addr": "CE93",
+    "v": "Acres "
+  },
+  {
+    "addr": "CN93",
+    "v": "Will the planned application rates use all of the Effluent? "
+  },
+  {
+    "addr": "DB93",
+    "v": "See Application Map for location of buffers"
+  },
+  {
+    "addr": "DH93",
+    "v": "Totals"
+  },
+  {
+    "addr": "B94",
+    "v": "     additional application of phosphorus to a CMU or field. "
+  },
+  {
+    "addr": "CE94",
+    "v": "Total"
+  },
+  {
+    "addr": "DE94",
+    "v": "Total 590-633 application acres: "
+  },
+  {
+    "addr": "DL94",
+    "v": "Total 590-633 Field Acres: "
+  },
+  {
+    "addr": "C95",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "G95",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "V95",
+    "v": "End of Table 4"
+  },
+  {
+    "addr": "AU95",
+    "v": "Tons to be used off-site at planned rates"
+  },
+  {
+    "addr": "M96",
+    "v": "Printed: "
+  },
+  {
+    "addr": "Q96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "W96",
+    "v": "Printed:"
+  },
+  {
+    "addr": "AB96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "AH96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "AL96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "AS96",
+    "v": "Printed:"
+  },
+  {
+    "addr": "AX96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "BC96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "BG96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "BM96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "BQ96",
+    "v": "Plan :"
+  },
+  {
+    "addr": "BW96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "CA96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "CH96",
+    "v": "Printed:"
+  },
+  {
+    "addr": "CO96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "CT96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "CX96",
+    "v": "Plan is based on:"
+  },
+  {
+    "addr": "DE96",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "DJ96",
+    "v": "Plan is based on:"
+  }
+]

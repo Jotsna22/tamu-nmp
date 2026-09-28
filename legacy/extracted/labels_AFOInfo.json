@@ -1,0 +1,86 @@
+[
+  {
+    "addr": "A2",
+    "v": "Enter Data as Requested"
+  },
+  {
+    "addr": "A3",
+    "v": "Animal Information and/or Manure Quanties"
+  },
+  {
+    "addr": "A4",
+    "v": "Plan Year :"
+  },
+  {
+    "addr": "A5",
+    "v": "Are you receiving waste from another producer? "
+  },
+  {
+    "addr": "D5",
+    "v": "(Must use dropdown box)"
+  },
+  {
+    "addr": "F5",
+    "v": "Yes"
+  },
+  {
+    "addr": "A6",
+    "v": "Number of animals :"
+  },
+  {
+    "addr": "F6",
+    "v": "No"
+  },
+  {
+    "addr": "A7",
+    "v": "Approximate Weight :"
+  },
+  {
+    "addr": "A8",
+    "v": "Days per year in confinement :"
+  },
+  {
+    "addr": "A9",
+    "v": "Hours per day confined :"
+  },
+  {
+    "addr": "A10",
+    "v": "ACRE FEET of effluent to be irrigated* :"
+  },
+  {
+    "addr": "A11",
+    "v": "Estimated annual gallons of effluent to be irrigated/applied annually :"
+  },
+  {
+    "addr": "D11",
+    "v": "acre feet times 12 times 27,154"
+  },
+  {
+    "addr": "F12",
+    "v": "gallons"
+  },
+  {
+    "addr": "A13",
+    "v": "Est. Dry Tons Solids to be Land Applied Annually       (on or off site)* :"
+  },
+  {
+    "addr": "F13",
+    "v": "acre inches"
+  },
+  {
+    "addr": "H13",
+    "v": "wet tons solids"
+  },
+  {
+    "addr": "D14",
+    "v": "(must use dropdown box)"
+  },
+  {
+    "addr": "A15",
+    "v": "If you have a waste analysis do not answer \"yes\""
+  },
+  {
+    "addr": "A16",
+    "v": "to  the question \"Is this the first year of the AFO-CAFO operation.\""
+  }
+]

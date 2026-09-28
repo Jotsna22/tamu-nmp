@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Shortcuts to Individual Sheets{% endblock %}
+{% block bodyclass %}welcome-body{% endblock %}
+{% block chrome %}{% endblock %}
+{% block content %}
+<section class="xl-sheet">
+  <h1>Shortcuts to Individual Sheets</h1>
+  <p class="lede">Same button groups as the lower half of the Excel Welcome sheet. Use these to open a sheet for viewing. For a new plan, go back and click <strong>BEGIN HERE</strong> so screens are filled in order.</p>
+
+  <div class="xl-groups">
+    {% for group in shortcut_top %}
+      <div class="xl-group">
+        <h3>{{ group.title }}</h3>
+        <div class="xl-group-btns">
+          {% for b in group.buttons %}
+            <a class="xl-btn {% if not b.ready %}xl-stub{% endif %}" href="{{ b.href }}">{{ b.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="xl-groups">
+    {% for group in shortcut_bottom %}
+      <div class="xl-group">
+        <h3>{{ group.title }}</h3>
+        <div class="xl-group-btns">
+          {% for b in group.buttons %}
+            <a class="xl-btn {% if not b.ready %}xl-stub{% endif %}" href="{{ b.href }}">{{ b.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <p class="xl-back"><a class="xl-btn" href="/">Back to Opening Page</a></p>
+</section>
+{% endblock %}
+{% block footer %}
+<p class="footer">Dashed buttons are sheets not fully ported yet. They still open under the Excel sheet name.</p>
+{% endblock %}

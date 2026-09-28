@@ -1,0 +1,112 @@
+[
+  {
+    "addr": "F1",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "G1",
+    "f": "IF(General!$B$28=\"\",\"\",IF(General!B28=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+    "cached": null
+  },
+  {
+    "addr": "M1",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "N1",
+    "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+    "cached": null
+  },
+  {
+    "addr": "U1",
+    "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+    "cached": null
+  },
+  {
+    "addr": "B2",
+    "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+    "cached": null
+  },
+  {
+    "addr": "C34",
+    "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+    "cached": null
+  },
+  {
+    "addr": "R38",
+    "f": "IF(General!$B$28=\"Biosolids\",General!$B$19,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "V38",
+    "f": "IF(General!$B$28=\"Biosolids\",NOW(),\"\")",
+    "cached": null
+  },
+  {
+    "addr": "D48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "G48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "K48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "N48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "U48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "F49",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "G49",
+    "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+    "cached": null
+  },
+  {
+    "addr": "M49",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "N49",
+    "f": "IF(BiosolidPlan!$G$1=\"\",\"\",BiosolidPlan!$G$1)",
+    "cached": null
+  },
+  {
+    "addr": "D96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "G96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "K96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "N96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  }
+]

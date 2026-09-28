@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}How to use this site{% endblock %}
+{% block content %}
+<h1>How to use this site</h1>
+<p class="lede">This tool writes a nutrient management plan that meets the USDA-NRCS Nutrient Management (590) Standard for Texas. You answer questions about your operation; it works out how much of your nutrient material can go on each field and prints the plan.</p>
+
+<h2>Before you start</h2>
+<p>Have these on hand. Missing numbers are the most common reason a plan comes out wrong.</p>
+<div class="cards">
+  <div class="card">
+    <h2>Your fields</h2>
+    <p>Total acres per field, plus any acres inside a buffer where nutrients will not be applied.</p>
+  </div>
+  <div class="card">
+    <h2>Your soil test</h2>
+    <p>Soil-test phosphorus for each field, and the date of the test.</p>
+  </div>
+  <div class="card">
+    <h2>Your nutrient analysis</h2>
+    <p>A lab analysis of the litter, manure, effluent, or biosolids you plan to apply. Required if the material comes from someone else&rsquo;s operation.</p>
+  </div>
+  <div class="card">
+    <h2>Your crops</h2>
+    <p>The crop you will grow in each field and the yield you expect.</p>
+  </div>
+</div>
+
+<h2>The four steps</h2>
+<ol class="howto">
+  <li>
+    <strong>Tell us about your farm.</strong>
+    Farm name, owner, address, and your county. County matters: it sets your 30-year average rainfall, which decides
+    whether your fields are scored on the East or West Texas Phosphorus Index. Then choose your plan type &mdash;
+    Biosolids, Dry Poultry, Egg Operation, or Other AFO-CAFO Waste Plan. Everything after this point depends on that
+    choice, so get it right before moving on.
+  </li>
+  <li>
+    <strong>Enter your manure and soil test results.</strong>
+    You will be asked only what your plan type needs: bird numbers and litter for poultry, a lab analysis for
+    biosolids, solids and effluent details for other operations. Then each field is scored with the Phosphorus Index.
+    That score &mdash; Very Low, Low, Medium, High, or Very High &mdash; is what limits how much phosphorus a field can receive.
+  </li>
+  <li>
+    <strong>Choose your crops and fields.</strong>
+    Enter the crop and expected yield per field. The tool looks up how much nitrogen and phosphorus that crop needs
+    and removes, then compares it to the nutrients your material supplies. You can plan below the maximum rate: applying less to
+    your highest-phosphorus fields extends how long you can keep using them and reduces the chance of TCEQ limits later.
+  </li>
+  <li>
+    <strong>Get your finished plan to print.</strong>
+    The plan prints with a cover page, the tables that apply to your plan type, and the Phosphorus Index report for
+    each field. Keep it with your records. Afterwards, use
+    <a href="/sheet/actual-appl">Document actual application</a> to record what you really applied and the yield you
+    got &mdash; that is your evidence you stayed under the maximum.
+  </li>
+</ol>
+
+<h2>Getting around</h2>
+<p>Each screen has a <strong>Next Entry</strong> button that sends you to the right next screen for your plan type. Use it rather than jumping between pages, because later screens depend on earlier answers. If you do need to jump, <a href="/plan/shortcuts">Shortcuts</a> lists every screen, and <a href="/plan/summary">Current plan</a> shows what you have entered so far.</p>
+<p>Your answers are held for this browser session only. <strong>Save a copy</strong> downloads them as a file; <strong>Clear all data</strong> erases everything and cannot be undone.</p>
+
+<div class="actions">
+  <a class="btn" href="/plan/general">Begin the plan</a>
+  <a class="btn ghost" href="/">Back to Opening Page</a>
+</div>
+{% endblock %}

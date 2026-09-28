@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ sheet.title }}{% endblock %}
+{% block content %}
+<p class="hero-kicker">Excel sheet: {{ sheet.excel }}</p>
+<h1>{{ sheet.title }}</h1>
+<p class="lede">{{ sheet.blurb }}</p>
+<div class="card">
+  <p>On the Shortcuts page this was a sheet button. The workbook unhid this tab, jumped to the first yellow cell, and locked the file again. The web version of this sheet is not filled in yet, so you are not missing a calculation — it has not been transcribed from Excel.</p>
+  <p class="note">For a new plan, go back and use <strong>BEGIN HERE</strong> instead of jumping here.</p>
+</div>
+<div class="actions">
+  <a class="btn" href="/">Back to Opening Page</a>
+  <a class="btn secondary" href="/plan/general">BEGIN HERE</a>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Operation{% endblock %}
+{% block content %}
+<h1>Operation data</h1>
+<p class="lede">Excel hid every sheet except the one that matched General!B28. You are on the <strong>{{ plan.waste_type }}</strong> branch{% if branch %} (next VBA target: {{ branch }}){% endif %}.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post">
+{% if branch == 'litter' %}
+  <div class="card">
+    <h2>LitterInfo</h2>
+    <p>Dry poultry path. B13 (“Is this farm part of a poultry operation?”) decides BirdInfo vs skipping straight to the P Index.</p>
+    <div class="row">
+      <div>
+        <label>Source of litter</label>
+        <select name="litter_source">
+          <option value=""></option>
+          {% for s in litter_sources %}
+            <option value="{{ s }}" {% if plan.litter_source == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Part of a poultry operation? (LitterInfo!B13)</label>
+        <select name="poultry_operation" required>
+          <option value=""></option>
+          <option value="Yes" {% if plan.poultry_operation == 'Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if plan.poultry_operation == 'No' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>N %</label><input name="litter_n" value="{{ plan.litter_n }}" /></div>
+      <div><label>P %</label><input name="litter_p" value="{{ plan.litter_p }}" /></div>
+    </div>
+    <div class="row">
+      <div><label>K %</label><input name="litter_k" value="{{ plan.litter_k }}" /></div>
+      <div><label>Dry matter % (use 75 if not reported)</label><input name="litter_dry_matter" value="{{ plan.litter_dry_matter }}" /></div>
+    </div>
+  </div>
+  {% if plan.poultry_operation != 'No' %}
+  <div class="card" style="margin-top:1rem;">
+    <h2>BirdInfo</h2>
+    <p>Shown when B13 = Yes. Days/year in houses is Excel formula (weeks × 7 × batches).</p>
+    <div class="row">
+      <div><label>Market bird weight</label><input name="market_bird_weight" value="{{ plan.market_bird_weight }}" /></div>
+      <div><label>Weeks per batch</label><input name="weeks_per_batch" value="{{ plan.weeks_per_batch }}" /></div>
+    </div>
+    <div class="row">
+      <div><label>Batches per year</label><input name="batches_per_year" value="{{ plan.batches_per_year }}" /></div>
+      <div><label>Number of houses</label><input name="house_count" value="{{ plan.house_count }}" /></div>
+    </div>
+    <label>Dead bird disposal</label>
+    <select name="dead_bird_disposal">
+      <option value=""></option>
+      {% for d in dead_bird %}
+        <option value="{{ d }}" {% if plan.dead_bird_disposal == d %}selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+{% elif branch == 'bio' %}
+  <div class="card">
+    <h2>BioInfo</h2>
+    <p>Must have analysis — the workbook never uses book values for biosolids.</p>
+    <label>Biosolid type (B5, required)</label>
+    <select name="biosolid_type" required>
+      <option value=""></option>
+      {% for t in biosolid_types %}
+        <option value="{{ t }}" {% if plan.biosolid_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <div class="row">
+      <div><label>N %</label><input name="biosolid_n" value="{{ plan.biosolid_n }}" /></div>
+      <div><label>P %</label><input name="biosolid_p" value="{{ plan.biosolid_p }}" /></div>
+    </div>
+    <div class="row">
+      <div><label>K %</label><input name="biosolid_k" value="{{ plan.biosolid_k }}" /></div>
+      <div><label>Moisture %</label><input name="biosolid_moisture" value="{{ plan.biosolid_moisture }}" /></div>
+    </div>
+  </div>
+{% else %}
+  <div class="card">
+    <h2>AFOInfo</h2>
+    <p>F14 is a composite flag. Receiving waste without an analysis (F14 = 1) is a hard stop in VBA.</p>
+    <div class="row">
+      <div>
+        <label>Receiving waste from another producer? (B5)</label>
+        <select name="receiving_waste" required>
+          <option value=""></option>
+          <option value="Yes" {% if plan.receiving_waste == 'Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if plan.receiving_waste == 'No' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+      <div>
+        <label>{% if plan.receiving_waste == 'No' %}First year of the AFO-CAFO operation?{% else %}Do you have a waste analysis?{% endif %} (B14)</label>
+        <select name="first_year_or_analysis" required>
+          <option value=""></option>
+          <option value="Yes" {% if plan.first_year_or_analysis == 'Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if plan.first_year_or_analysis == 'No' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>Number of animals</label><input name="animal_count" value="{{ plan.animal_count }}" /></div>
+      <div><label>Acre-feet of effluent</label><input name="effluent_acre_feet" value="{{ plan.effluent_acre_feet }}" /></div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Show effluent rates in</label>
+        <select name="effluent_units">
+          <option value=""></option>
+          <option value="gallons" {% if plan.effluent_units == 'gallons' %}selected{% endif %}>gallons</option>
+          <option value="acre inches" {% if plan.effluent_units == 'acre inches' %}selected{% endif %}>acre inches</option>
+        </select>
+      </div>
+      <div><label>Dry tons solids to land-apply</label><input name="dry_tons_solids" value="{{ plan.dry_tons_solids }}" /></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem;">
+    <h2>AnalysisInfo</h2>
+    <p>What will be applied (B4) selects WetPlan / DryPlan / WetDryPlan, or the NP_* sheets if receiving waste.</p>
+    <label>What will be applied to fields? (B4)</label>
+    <select name="application_type" required>
+      <option value=""></option>
+      {% for t in application_types %}
+        <option value="{{ t }}" {% if plan.application_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <div class="row">
+      <div>
+        <label>Effluent source</label>
+        <select name="effluent_source">
+          <option value=""></option>
+          {% for s in effluent_sources %}
+            <option value="{{ s }}" {% if plan.effluent_source == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Solids source</label>
+        <select name="solids_source">
+          <option value=""></option>
+          {% for s in solid_sources %}
+            <option value="{{ s }}" {% if plan.solids_source == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>Effluent N %</label><input name="effluent_n" value="{{ plan.effluent_n }}" /></div>
+      <div><label>Effluent P %</label><input name="effluent_p" value="{{ plan.effluent_p }}" /></div>
+    </div>
+    <div class="row">
+      <div><label>Solids N %</label><input name="solids_n" value="{{ plan.solids_n }}" /></div>
+      <div><label>Solids moisture %</label><input name="solids_moisture" value="{{ plan.solids_moisture }}" /></div>
+    </div>
+  </div>
+{% endif %}
+  <div class="actions">
+    <button type="submit">Continue to Phosphorus Index</button>
+    <a class="btn ghost" href="/plan/general">Back to General</a>
+  </div>
+</form>
+{% endblock %}

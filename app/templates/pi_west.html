@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}West Texas Phosphorus Index{% endblock %}
+{% block content %}
+<h1>West Texas Phosphorus Index Evaluation</h1>
+<p class="lede">Score the phosphorus risk for each field in West Texas (rainfall <25"). Select one option per row, then click "Score and post field." Results are posted to the PI Report.</p>
+
+<form method="post">
+  <div class="row">
+    <div><label>LMU or Field(s)</label><input name="pi_lmu" value="{{ plan.pi_lmu }}" /></div>
+    <div><label>Crop</label><input name="pi_crop" value="{{ plan.pi_crop }}" /></div>
+  </div>
+  <label>Slope (%)</label>
+  <input name="pi_slope" value="{{ plan.pi_slope }}" style="max-width:12rem;" />
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <table class="pi-grid" style="margin-top:1rem;">
+    <thead>
+      <tr>
+        <th>Site characteristic</th>
+        <th colspan="5">Choose one option per row</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key in factor_order %}
+        {% set spec = factors[key] %}
+        <tr>
+          <td>{{ spec.label }}</td>
+          {% for opt in spec.options %}
+            <td>
+              <label>
+                <input type="radio" name="{{ key }}" value="{{ opt }}"
+                  {% if current.get(key) == opt %}checked{% endif %}
+                />
+                {{ opt }}
+              </label>
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">* Effluent with less than 2% solids through a center pivot is treated as incorporated.</p>
+
+  {% if result %}
+    <div class="ok" style="margin-top: 1rem;">
+      <strong>Result: {{ result.total }} index points ({{ result.classification }})</strong><br>
+      This will be posted to the PI Report for {{ plan.pi_lmu or "this field" }}.
+    </div>
+  {% endif %}
+
+  <div class="actions">
+    <button type="submit">Score and post field</button>
+    <a class="btn secondary" href="/plan/runoff">Runoff Calculation (optional)</a>
+    <a class="btn ghost" href="/plan/pi-report">Done - Go to PI Report</a>
+  </div>
+</form>
+{% endblock %}

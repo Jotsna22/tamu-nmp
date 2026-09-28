@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}EXIT / SAVE{% endblock %}
+{% block content %}
+<h1>EXIT / SAVE</h1>
+<p class="lede">In Excel this button saved every open workbook, then showed <strong>Save As</strong> so you could name a copy for this farm (it did not quit Excel). Download the current plan below. Your browser session also keeps working until you click CLEAR ALL DATA.</p>
+<div class="card">
+  <p><strong>Farm:</strong> {{ plan.farm_name or "unnamed" }}<br>
+     <strong>Plan type:</strong> {{ plan.waste_type or "not set" }}<br>
+     <strong>County:</strong> {{ plan.county or "not set" }}</p>
+  <a class="btn" href="/plan/save.json">Download plan (JSON)</a>
+</div>
+<div class="actions">
+  <a class="btn ghost" href="/">Back to Opening Page</a>
+</div>
+{% endblock %}

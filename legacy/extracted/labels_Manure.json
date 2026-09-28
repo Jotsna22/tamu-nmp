@@ -1,0 +1,358 @@
+[
+  {
+    "addr": "B3",
+    "v": "CONVERSION OF PERCENT ELEMENTAL CONCENTRATION TO"
+  },
+  {
+    "addr": "B4",
+    "v": "              POUNDS OF OXIDE FORM PER 1000 gallons of effluent"
+  },
+  {
+    "addr": "B5",
+    "v": "% Element"
+  },
+  {
+    "addr": "B6",
+    "v": "as Shown on"
+  },
+  {
+    "addr": "B7",
+    "v": "Effluent Analysis"
+  },
+  {
+    "addr": "D7",
+    "v": "Moisture *"
+  },
+  {
+    "addr": "F7",
+    "v": "lbs/1000 gal"
+  },
+  {
+    "addr": "E9",
+    "v": "=>"
+  },
+  {
+    "addr": "H9",
+    "v": "lbs N/1000 gallons effluent"
+  },
+  {
+    "addr": "E10",
+    "v": "=>"
+  },
+  {
+    "addr": "H10",
+    "v": "lbs P2O5/1000 gallons effluent"
+  },
+  {
+    "addr": "E11",
+    "v": "=>"
+  },
+  {
+    "addr": "H11",
+    "v": "lbs K2O/1000 gallons effluent"
+  },
+  {
+    "addr": "A12",
+    "v": "*  Use % moisture as shown on effluent Analysis report  or  assume 99.5%."
+  },
+  {
+    "addr": "A13",
+    "v": "Calculations Used:"
+  },
+  {
+    "addr": "A14",
+    "v": "N:"
+  },
+  {
+    "addr": "B14",
+    "v": "(% N minus 20% estimated application loss) multiplied by (8340 lb/ 1000 gal plus % solid)"
+  },
+  {
+    "addr": "A15",
+    "v": "P:"
+  },
+  {
+    "addr": "B15",
+    "v": "(% P multiplied by 2.29 to convert P to P2O5) multiplied by (8340 lb/1000 gal plus % solid)"
+  },
+  {
+    "addr": "A16",
+    "v": "K:"
+  },
+  {
+    "addr": "B16",
+    "v": "(% K multiplied by 1.2 to convert K to K2O) multiplied by (8340 lb/1000 gal plus % solid)"
+  },
+  {
+    "addr": "B21",
+    "v": "CONVERSION OF PERCENT ELEMENTAL CONCENTRATION TO"
+  },
+  {
+    "addr": "B22",
+    "v": "              POUNDS OF FERTILIZER FORM PER Ton Solid"
+  },
+  {
+    "addr": "B23",
+    "v": "% Element"
+  },
+  {
+    "addr": "B24",
+    "v": "as Shown on"
+  },
+  {
+    "addr": "B25",
+    "v": "Effluent Analysis"
+  },
+  {
+    "addr": "D25",
+    "v": "Moisture *"
+  },
+  {
+    "addr": "E27",
+    "v": "=>"
+  },
+  {
+    "addr": "H27",
+    "v": "lbs N/ton solid"
+  },
+  {
+    "addr": "E28",
+    "v": "=>"
+  },
+  {
+    "addr": "H28",
+    "v": "lbs P2O5/ton solid"
+  },
+  {
+    "addr": "E29",
+    "v": "=>"
+  },
+  {
+    "addr": "H29",
+    "v": "lbs K2O/ton solid"
+  },
+  {
+    "addr": "A30",
+    "v": "*  Use % moisture as shown on effluent Analysis report  or  assume 30%."
+  },
+  {
+    "addr": "A31",
+    "v": "Calculations Used:"
+  },
+  {
+    "addr": "A32",
+    "v": "N:"
+  },
+  {
+    "addr": "B32",
+    "v": "(% N minus 20% estimated application loss) multiplied by (2000 lb minus % moisture)"
+  },
+  {
+    "addr": "A33",
+    "v": "P:"
+  },
+  {
+    "addr": "B33",
+    "v": "(% P multiplied by 2.29 to convert P to P2O5) multiplied by (2000 lb minus % moisture)"
+  },
+  {
+    "addr": "A34",
+    "v": "K:"
+  },
+  {
+    "addr": "B34",
+    "v": "(% K multiplied by 1.2 to convert K to K2O) multiplied by (2000 lb minus % moisture)"
+  },
+  {
+    "addr": "B39",
+    "v": "CONVERSION OF PERCENT ELEMENTAL CONCENTRATION TO"
+  },
+  {
+    "addr": "B40",
+    "v": "              POUNDS OF OXIDE FORM PER TON OF LITTER"
+  },
+  {
+    "addr": "B41",
+    "v": "% Element"
+  },
+  {
+    "addr": "B42",
+    "v": "as Shown on"
+  },
+  {
+    "addr": "F42",
+    "v": "COMPLETE"
+  },
+  {
+    "addr": "B43",
+    "v": "Litter Analysis"
+  },
+  {
+    "addr": "D43",
+    "v": "Moisture *"
+  },
+  {
+    "addr": "F43",
+    "v": "lbs/ton"
+  },
+  {
+    "addr": "E45",
+    "v": "=>"
+  },
+  {
+    "addr": "H45",
+    "v": "lbs N/ton litter"
+  },
+  {
+    "addr": "E46",
+    "v": "=>"
+  },
+  {
+    "addr": "H46",
+    "v": "lbs P2O5/ton litter"
+  },
+  {
+    "addr": "E47",
+    "v": "=>"
+  },
+  {
+    "addr": "H47",
+    "v": "lbs K2O/ton litter"
+  },
+  {
+    "addr": "A48",
+    "v": "*  Use % moisture as shown on Litter Analysis report  or  assume 25%."
+  },
+  {
+    "addr": "F49",
+    "v": "CAKE"
+  },
+  {
+    "addr": "H50",
+    "v": "lbs N/ton litter"
+  },
+  {
+    "addr": "H51",
+    "v": "lbs P2O5/ton litter"
+  },
+  {
+    "addr": "H52",
+    "v": "lbs K2O/ton litter"
+  },
+  {
+    "addr": "A53",
+    "v": "*  Use % moisture as shown on Litter Analysis report  or  assume 45%."
+  },
+  {
+    "addr": "A54",
+    "v": "Calculations Used:"
+  },
+  {
+    "addr": "A55",
+    "v": "N:"
+  },
+  {
+    "addr": "B55",
+    "v": "(% N minus 20% estimated application loss) multiplied by (2000 minus % moisture)"
+  },
+  {
+    "addr": "A56",
+    "v": "P:"
+  },
+  {
+    "addr": "B56",
+    "v": "(% P multiplied by 2.29 to convert P to P2O5) multiplied by (2000 minus % moisture)"
+  },
+  {
+    "addr": "A57",
+    "v": "K:"
+  },
+  {
+    "addr": "B57",
+    "v": "(% K multiplied by 1.2 to convert K to K2O) multiplied by (2000 minus % moisture)"
+  },
+  {
+    "addr": "B61",
+    "v": "CONVERSION OF PERCENT ELEMENTAL CONCENTRATION TO"
+  },
+  {
+    "addr": "B62",
+    "v": "              POUNDS OF OXIDE FORM PER TON OF BIOSOLIDS"
+  },
+  {
+    "addr": "B64",
+    "v": "% Element"
+  },
+  {
+    "addr": "B65",
+    "v": "as Shown on"
+  },
+  {
+    "addr": "B66",
+    "v": "Litter Analysis"
+  },
+  {
+    "addr": "D66",
+    "v": "Moisture *"
+  },
+  {
+    "addr": "F66",
+    "v": "lbs/ton"
+  },
+  {
+    "addr": "E68",
+    "v": "=>"
+  },
+  {
+    "addr": "H68",
+    "v": "lbs N/ton "
+  },
+  {
+    "addr": "E70",
+    "v": "=>"
+  },
+  {
+    "addr": "H70",
+    "v": "lbs P2O5/ton "
+  },
+  {
+    "addr": "E72",
+    "v": "=>"
+  },
+  {
+    "addr": "H72",
+    "v": "lbs K2O/ton "
+  },
+  {
+    "addr": "A74",
+    "v": "*  Use % moisture as shown on Biosolids Analysis report."
+  },
+  {
+    "addr": "A77",
+    "v": "Calculations Used:"
+  },
+  {
+    "addr": "A79",
+    "v": "N:"
+  },
+  {
+    "addr": "B79",
+    "v": "(% N minus 20% estimated application loss) multiplied by (2000 minus % moisture)"
+  },
+  {
+    "addr": "A81",
+    "v": "P:"
+  },
+  {
+    "addr": "B81",
+    "v": "(% P multiplied by 2.29 to convert P to P2O5) multiplied by (2000 minus % moisture)"
+  },
+  {
+    "addr": "A83",
+    "v": "K:"
+  },
+  {
+    "addr": "B83",
+    "v": "(% K multiplied by 1.2 to convert K to K2O) multiplied by (2000 minus % moisture)"
+  }
+]

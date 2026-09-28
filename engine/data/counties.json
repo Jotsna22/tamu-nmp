@@ -1,0 +1,1267 @@
+[
+  {
+    "county": "Anderson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Andrews",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Angelina",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Aransas",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Archer",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Atascosa",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Austin",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bailey",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Bandera",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bastrop",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Baylor",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bee",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bell",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bexar",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Blanco",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Borden",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Bosque",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Bowie",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Brazoria",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Brazos",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Brewster",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Briscoe",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Brooks",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Brown",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Burleson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Burnet",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Caldwell",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Calhoun",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Callahan",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Cameron",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Camp",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Carson",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Cass",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Castro",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Chambers",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Cherokee",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Childress",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Clay",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Cochran",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Coke",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Coleman",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Collin",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Collingsworth",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Colorado",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Comal",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Comanche",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Concho",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Cooke ",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Coryell",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Cottle",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Crane",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Crockett",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Crosby",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Culberson",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Dallam",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Dallas",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Dawson",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Deaf Smith",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Delta",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Denton",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Dewitt",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Dickens",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Dimmit",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Donley",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Duval",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Eastland",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Ector",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Edwards",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "El Paso",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Ellis",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Erath",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Falls",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Fannin",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Fayette",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Fisher",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Floyd",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Foard",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Fort Bend",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Franklin",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Freestone",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Frio",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Gaines",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Galveston",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Garza",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Gillespie",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Glasscock",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Goliad",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Gonzales",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Gray",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Grayson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Gregg",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Grimes",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Guadalupe",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hale",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hall",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hamilton",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hansford",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hardeman",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hardin",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Harris",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Harrison",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hartley",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Haskell",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hays",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hemphill",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Henderson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hidalgo",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hill",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hockley",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hood",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hopkins",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Houston",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Howard",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hudspeth",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Hunt",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Hutchinson",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Irion",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Jack",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Jackson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Jasper",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Jeff Davis",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Jefferson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Jim Hogg",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Jim Wells",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Johnson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Jones",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Karnes",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kaufman",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kendall",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kenedy",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kent",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Kerr",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kimble",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "King",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Kinney",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Kleberg",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Knox",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Lamar",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Lamb",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Lampasas",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "LaSalle",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Lavaca",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Lee",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Leon",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Liberty",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Limestone ",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Lipscomb",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Live Oak",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Llano",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Loving",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Lubbock",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Lynn",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Madison",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Marion",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Martin",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Mason",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Matagorda",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Maverick",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "McCulloch",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "McLennan",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "McMullen",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Medina",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Menard",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Midland",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Milam",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Mills",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Mitchell",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Montague",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Montgomery",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Moore",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Morris",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Motley",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Nacogdoches",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Navarro",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Newton",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Nolan",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Nueces",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Ochiltree",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Oldham",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Orange",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Palo Pinto",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Panola",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Parker",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Parmer",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Pecos",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Polk",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Potter",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Presidio",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Rains",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Randall",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Reagan",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Real",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Red River",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Reeves",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Refugio",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Roberts",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Robertson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Rockwall",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Runnels",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Rusk",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Sabine",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "San Augustine",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "San Jacinto",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "San Patricio",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "San Saba",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Schleicher",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Scurry",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Shackelford",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Shelby",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Sherman",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Smith",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Somervell",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Starr",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Stephens",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Sterling",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Stonewall",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Sutton",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Swisher",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Tarrant",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Taylor",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Terrell",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Terry",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Throckmorton",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Titus",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Tom Green",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Travis",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Trinity",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Tyler",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Upshur",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Upton",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Uvalde",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Val Verde",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Van Zandt",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Victoria",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Walker",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Waller",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Ward",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Washington",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Webb",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Wharton",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Wheeler",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Wichita",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Wilbarger",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Willacy",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Williamson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Wilson",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Winkler",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Wise",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Wood",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Yoakum",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Young",
+    "rainfall": ">25.0 inches",
+    "region": "east"
+  },
+  {
+    "county": "Zapata",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  },
+  {
+    "county": "Zavala",
+    "rainfall": "<25.0 inches",
+    "region": "west"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "addr": "D1",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "F2",
+    "f": "General!$B$28",
+    "cached": "0"
+  },
+  {
+    "addr": "F3",
+    "f": "IF(AFOInfo!$B$5=\"Yes\",CONCATENATE($B$4,\" \",\"NP\"),$B$4)",
+    "cached": "0"
+  },
+  {
+    "addr": "E6",
+    "f": "IF(B7<>\"Other Effluent\",\"\",\"If Other, explain:\")",
+    "cached": null
+  },
+  {
+    "addr": "E7",
+    "f": "IF($B$7=\"Other Effluent\",\"Must Have Actual Analysis\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F8",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F9",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F10",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "E13",
+    "f": "IF(B14<>\"Other Solids\",\"\",\"If Other, explain:\")",
+    "cached": null
+  },
+  {
+    "addr": "E14",
+    "f": "IF($B$14=\"Other Solids\",\"Must Have Actual Analysis\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F15",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F16",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F17",
+    "f": "IF(AFOInfo!$F$14=4,\"n/a\",\"\")",
+    "cached": null
+  }
+]

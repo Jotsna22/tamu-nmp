@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Phosphorus Index{% endblock %}
+{% block content %}
+<h1>Phosphorus Index Calculation</h1>
+<p class="lede">Choose which region's Phosphorus Index calculation to use, or go to the Runoff calculation.</p>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+  <div class="card">
+    <h2>West Texas PI</h2>
+    <p>For areas with rainfall <25" per year. Select this if your county is in West Texas.</p>
+    <a href="/plan/pi-west" class="btn" style="margin-top: 1rem;">Go to West TX PI</a>
+  </div>
+
+  <div class="card">
+    <h2>East Texas PI</h2>
+    <p>For areas with rainfall >25" per year. Select this if your county is in East Texas.</p>
+    <a href="/plan/pi-east" class="btn" style="margin-top: 1rem;">Go to East TX PI</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <h2>Runoff Curve Number</h2>
+  <p>Optional: Calculate the runoff curve number separately if needed.</p>
+  <a href="/plan/runoff" class="btn secondary" style="margin-top: 1rem;">Go to Runoff Calculation</a>
+</div>
+
+<div class="actions" style="margin-top: 2rem;">
+  <a class="btn ghost" href="/plan/pi-report">Back to PI Report</a>
+</div>
+{% endblock %}

@@ -1,0 +1,162 @@
+[
+  {
+    "addr": "I6",
+    "f": "General!B7",
+    "cached": "0"
+  },
+  {
+    "addr": "D8",
+    "f": "(BirdInfo!B5)",
+    "cached": "0"
+  },
+  {
+    "addr": "G10",
+    "f": "(D8)",
+    "cached": "0"
+  },
+  {
+    "addr": "J10",
+    "f": "(D10+G10)/2",
+    "cached": "6.5000000000000002E-2"
+  },
+  {
+    "addr": "C12",
+    "f": "(BirdInfo!B6)",
+    "cached": "0"
+  },
+  {
+    "addr": "C14",
+    "f": "(BirdInfo!B7)",
+    "cached": "0"
+  },
+  {
+    "addr": "C16",
+    "f": "(BirdInfo!B11)",
+    "cached": "0"
+  },
+  {
+    "addr": "C18",
+    "f": "(BirdInfo!B12)",
+    "cached": "0"
+  },
+  {
+    "addr": "C20",
+    "f": "(BirdInfo!B8)",
+    "cached": "0"
+  },
+  {
+    "addr": "G20",
+    "f": "(BirdInfo!B14)",
+    "cached": "0"
+  },
+  {
+    "addr": "I20",
+    "f": "(C20*G20)",
+    "cached": "0"
+  },
+  {
+    "addr": "C22",
+    "f": "(BirdInfo!B9)",
+    "cached": "0"
+  },
+  {
+    "addr": "G22",
+    "f": "(BirdInfo!B15)",
+    "cached": "0"
+  },
+  {
+    "addr": "I22",
+    "f": "(C22*G22)",
+    "cached": "0"
+  },
+  {
+    "addr": "C24",
+    "f": "I20",
+    "cached": "0"
+  },
+  {
+    "addr": "G24",
+    "f": "I22",
+    "cached": "0"
+  },
+  {
+    "addr": "E25",
+    "f": "C14",
+    "cached": "0"
+  },
+  {
+    "addr": "C27",
+    "f": "(C24+G24)/E25",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "G27",
+    "f": "C18",
+    "cached": "0"
+  },
+  {
+    "addr": "I27",
+    "f": "C27*G27",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "C30",
+    "f": "I27",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "G30",
+    "f": "C16",
+    "cached": "0"
+  },
+  {
+    "addr": "I30",
+    "f": "C30*G30/100",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "C33",
+    "f": "I27",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "G33",
+    "f": "I30",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "I33",
+    "f": "C33-G33",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "D37",
+    "f": "I27",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "F37",
+    "f": "I33",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "H37",
+    "f": "(D37+F37)/2",
+    "cached": "#DIV/0!"
+  },
+  {
+    "addr": "D42",
+    "f": "IF(G22>G20, G22, G20)",
+    "cached": "0"
+  },
+  {
+    "addr": "F42",
+    "f": "C18",
+    "cached": "0"
+  },
+  {
+    "addr": "H42",
+    "f": "D42*F42",
+    "cached": "0"
+  }
+]

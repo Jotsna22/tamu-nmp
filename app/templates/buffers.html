@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Application Areas{% endblock %}
+{% block content %}
+<h1>Application Areas</h1>
+<p class="lede">List every field, its total acres, and the acres inside it that will not receive nutrients. What is left is the application acreage the rest of the plan is based on.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<p class="note">
+  <strong>FS</strong> = 393 Filter Strip &middot;
+  <strong>FB</strong> = 386 Field Border &middot;
+  <strong>RFB</strong> = 391 Riparian Forest Buffer &middot;
+  <strong>OLEA</strong> = Other Land Exclusion Areas, such as headquarters, frequently flooded areas, wooded areas, or water bodies.
+  Field Border is entered in <strong>acres</strong> here, but appears as <strong>linear feet</strong> on the CPO.
+</p>
+
+<form method="post">
+  <table class="areas">
+    <thead>
+      <tr>
+        <th>Field No.</th>
+        <th>Total LMU or field acres</th>
+        <th>FS</th>
+        <th>FB</th>
+        <th>RFB</th>
+        <th>OLEA</th>
+        {% if ask_stream %}<th>Within 1 mile of a named stream?</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td><input name="field_no" value="{{ row.field_no }}" /></td>
+        <td><input name="total_acres" value="{{ row.total_acres }}" inputmode="decimal" /></td>
+        <td><input name="fs" value="{{ row.fs }}" inputmode="decimal" /></td>
+        <td><input name="fb" value="{{ row.fb }}" inputmode="decimal" /></td>
+        <td><input name="rfb" value="{{ row.rfb }}" inputmode="decimal" /></td>
+        <td><input name="olea" value="{{ row.olea }}" inputmode="decimal" /></td>
+        {% if ask_stream %}
+        <td>
+          <select name="near_stream">
+            <option value=""></option>
+            <option value="Yes" {% if row.near_stream == 'Yes' %}selected{% endif %}>Yes</option>
+            <option value="No" {% if row.near_stream == 'No' %}selected{% endif %}>No</option>
+          </select>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if ask_stream %}
+    <p class="note">{{ plan.county }} averages under 25 inches of rainfall, so each field is also asked whether its closest edge is within 1 mile of a named stream, or whether TCEQ has ordered this criteria.</p>
+  {% endif %}
+
+  <div class="actions">
+    <button type="submit" name="action" value="next">Next Entry</button>
+    <button type="submit" name="action" value="add" class="btn secondary">Add 10 more fields</button>
+    <a class="btn ghost" href="/plan/general">Back to General</a>
+  </div>
+</form>
+
+{% if fields %}
+<h2 class="form-head">Application acreage</h2>
+<table class="areas totals">
+  <thead>
+    <tr><th>Field No.</th><th>Total acres</th><th>Buffer acres</th><th>Application acres</th></tr>
+  </thead>
+  <tbody>
+    {% for f in fields %}
+    <tr>
+      <td>{{ f.field_no or "—" }}</td>
+      <td>{{ "%.2f"|format(f.total_acres) }}</td>
+      <td>{{ "%.2f"|format(f.total_buffer_acres) }}</td>
+      <td>{{ "%.2f"|format(f.application_acres) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>{{ area_totals.field_count }} field{{ "" if area_totals.field_count == 1 else "s" }}</th>
+      <th>{{ "%.2f"|format(area_totals.total_acres) }}</th>
+      <th>{{ "%.2f"|format(area_totals.total_buffer_acres) }}</th>
+      <th>{{ "%.2f"|format(area_totals.application_acres) }}</th>
+    </tr>
+  </tfoot>
+</table>
+{% endif %}
+{% endblock %}

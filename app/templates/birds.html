@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Bird Information{% endblock %}
+{% block content %}
+<h1>Bird Information</h1>
+<p class="lede">Tell us about your bird operation. We'll use this information to calculate how much litter your birds produce each year.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post">
+  <div class="row">
+    <div>
+      <label>Market Bird Weight</label>
+      <input name="market_bird_weight" value="{{ plan.market_bird_weight }}" />
+    </div>
+    <div>
+      <label>Weeks per Batch</label>
+      <input name="weeks_per_batch" id="weeks_per_batch" value="{{ plan.weeks_per_batch }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Number Batches per yr.</label>
+      <input name="batches_per_year" id="batches_per_year" value="{{ plan.batches_per_year }}" />
+    </div>
+    <div>
+      <label>Number Winter Batches</label>
+      <input name="winter_batches" value="{{ plan.winter_batches }}" />
+    </div>
+  </div>
+  <label>Number Summer Batches</label>
+  <input name="summer_batches" value="{{ plan.summer_batches }}" />
+
+  <label>Number Days/yr Birds in Houses</label>
+  <input class="calc" id="days_in_houses" value="{{ days_in_houses }}" readonly />
+  <p class="note">Calculated by multiplying: weeks per batch × 7 days per week × batches per year.</p>
+
+  <div class="row">
+    <div>
+      <label>Average Mortality %</label>
+      <input name="mortality_pct" value="{{ plan.mortality_pct }}" />
+    </div>
+    <div>
+      <label>Number of Houses</label>
+      <input name="house_count" value="{{ plan.house_count }}" />
+    </div>
+  </div>
+  <label>Average Size of Houses</label>
+  <input name="house_size" value="{{ plan.house_size }}" />
+  <div class="row">
+    <div>
+      <label>Number Birds per House per Batch - Winter</label>
+      <input name="birds_winter" value="{{ plan.birds_winter }}" />
+    </div>
+    <div>
+      <label>Number Birds per House per Batch - Summer</label>
+      <input name="birds_summer" value="{{ plan.birds_summer }}" />
+    </div>
+  </div>
+  <label>Dead Bird Disposal Method</label>
+  <select name="dead_bird_disposal">
+    <option value=""></option>
+    {% for d in dead_bird %}
+      <option value="{{ d }}" {% if plan.dead_bird_disposal == d %}selected{% endif %}>{{ d }}</option>
+    {% endfor %}
+  </select>
+
+  <div class="actions">
+    <button type="submit">Next Entry</button>
+    <a class="btn ghost" href="/plan/litter">Back to Litter Information</a>
+  </div>
+</form>
+<script>
+  function days() {
+    var w = parseFloat(document.getElementById('weeks_per_batch').value);
+    var b = parseFloat(document.getElementById('batches_per_year').value);
+    document.getElementById('days_in_houses').value = (isNaN(w) || isNaN(b)) ? '' : (w * 7 * b);
+  }
+  document.getElementById('weeks_per_batch').addEventListener('input', days);
+  document.getElementById('batches_per_year').addEventListener('input', days);
+</script>
+{% endblock %}

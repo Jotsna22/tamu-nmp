@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Organic Nutrient Management Plan · Texas A&amp;M AgriLife{% endblock %}
+{% block bodyclass %}welcome-home{% endblock %}
+{% block page %}
+<header class="home-bar">
+  <div class="home-bar-inner">
+    <div class="home-lockup">
+      <p class="home-org">Texas A&amp;M AgriLife Extension</p>
+      <p class="home-partner">USDA · NRCS · Texas</p>
+    </div>
+    <nav class="home-nav">
+      <a href="/plan/instructions">Instructions</a>
+      <a href="/plan/shortcuts">Shortcuts</a>
+      <a href="/plan/summary">Current plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="home">
+  <aside class="home-soil" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </aside>
+
+  <div class="home-stage">
+    <svg class="home-texas" viewBox="0 0 220 210" aria-hidden="true">
+      <path d="M12 78 L12 18 L128 18 L138 28 L168 32 L208 38 L204 72 L198 108 L186 138 L168 168 L148 192 L118 204 L88 198 L62 184 L38 162 L22 132 L14 104 Z" />
+    </svg>
+
+    <p class="home-kicker">NRCS Conservation Practice Standard 590</p>
+    <h1>Organic Nutrient Management Plan</h1>
+    <p class="home-lead">This tool helps you plan the amount of nutrients you can apply to your fields in Texas. It covers four types of plan: Biosolids, Dry Poultry, Egg Operation, and Other AFO-CAFO Waste Plan. It follows the NRCS 590 standard, so the plan you print can be used for your nutrient management records and TCEQ paperwork.</p>
+
+    <div class="home-cta">
+      <a class="home-begin" href="/plan/general">Begin the plan</a>
+    </div>
+
+    <ol class="home-path">
+      <li><span>01</span> Tell us about your farm</li>
+      <li><span>02</span> Enter your manure and soil test results</li>
+      <li><span>03</span> Choose your crops and fields</li>
+      <li><span>04</span> Get your finished plan to print</li>
+    </ol>
+  </div>
+</main>
+
+<section class="home-tools">
+  <a href="/plan/tceq-print">
+    <strong>Print entries for TCEQ</strong>
+    <span>Supporting worksheets, not the finished tables</span>
+  </a>
+  <a href="/plan/save">
+    <strong>Save a copy</strong>
+    <span>Excel’s Save As — keep a named farm file</span>
+  </a>
+  <form method="post" action="/reset" onsubmit="return confirm('Are you SURE that you want to CLEAR ALL DATA? Continue?');">
+    <button type="submit">
+      <strong>Clear all data</strong>
+      <span>Start a new operation in this session</span>
+    </button>
+  </form>
+  <a href="/sheet/actual-appl">
+    <strong>Document actual application</strong>
+    <span>Record what you really applied per field, and the yield you got</span>
+  </a>
+</section>
+
+<footer class="home-foot">
+  <p>Texas A&amp;M AgriLife Extension · USDA-NRCS Texas · Practice Standard 590</p>
+</footer>
+{% endblock %}

@@ -1,0 +1,237 @@
+[
+  {
+    "addr": "F1",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "K2",
+    "f": "General!$B$7",
+    "cached": "0"
+  },
+  {
+    "addr": "B9",
+    "f": "AnalysisInfo!B8",
+    "cached": "0"
+  },
+  {
+    "addr": "F9",
+    "f": "IF(B9=\"N/A\",\"N/A\",((B9/100*(62.43/7.48)*27154)/27.154)*80%)",
+    "cached": "0"
+  },
+  {
+    "addr": "B10",
+    "f": "AnalysisInfo!B9",
+    "cached": "0"
+  },
+  {
+    "addr": "F10",
+    "f": "IF(B10=\"N/A\",\"N/A\",(B10/100*(62.43/7.48)*27154)*2.29)/27.154",
+    "cached": "0"
+  },
+  {
+    "addr": "B11",
+    "f": "AnalysisInfo!B10",
+    "cached": "0"
+  },
+  {
+    "addr": "F11",
+    "f": "IF(B11=\"N/A\",\"N/A\",(B11/100*(62.43/7.48)*27154)*1.2)/27.154",
+    "cached": "0"
+  },
+  {
+    "addr": "K20",
+    "f": "General!$B$7",
+    "cached": "0"
+  },
+  {
+    "addr": "B27",
+    "f": "AnalysisInfo!B15",
+    "cached": "0"
+  },
+  {
+    "addr": "D27",
+    "f": "AnalysisInfo!B18",
+    "cached": "0"
+  },
+  {
+    "addr": "F27",
+    "f": "IF(B27=\"N/A\",\"N/A\",(B27*0.8/100)*(2000-(2000*D27/100)))",
+    "cached": "0"
+  },
+  {
+    "addr": "B28",
+    "f": "AnalysisInfo!B16",
+    "cached": "0"
+  },
+  {
+    "addr": "D28",
+    "f": "D27",
+    "cached": "0"
+  },
+  {
+    "addr": "F28",
+    "f": "IF(B28=\"N/A\",\"N/A\",(B28*2.29/100)*(2000-(2000*D28/100)))",
+    "cached": "0"
+  },
+  {
+    "addr": "B29",
+    "f": "AnalysisInfo!B17",
+    "cached": "0"
+  },
+  {
+    "addr": "D29",
+    "f": "D27",
+    "cached": "0"
+  },
+  {
+    "addr": "F29",
+    "f": "IF(B29=\"N/A\",\"N/A\",(B29*1.2/100)*(2000-(2000*D29/100)))",
+    "cached": "0"
+  },
+  {
+    "addr": "K38",
+    "f": "General!$B$7",
+    "cached": "0"
+  },
+  {
+    "addr": "B45",
+    "f": "(LitterInfo!B7)",
+    "cached": "0"
+  },
+  {
+    "addr": "D45",
+    "f": "(LitterInfo!B11)",
+    "cached": "100"
+  },
+  {
+    "addr": "F45",
+    "f": "IF(B45=\"N/A\",\"N/A\",(B45*0.8)/100*(2000-(2000*(D45/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B46",
+    "f": "(LitterInfo!B8)",
+    "cached": "0"
+  },
+  {
+    "addr": "D46",
+    "f": "D45",
+    "cached": "100"
+  },
+  {
+    "addr": "F46",
+    "f": "IF(B46=\"N/A\",\"N/A\",(B46*2.29)/100*(2000-(2000*(D46/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B47",
+    "f": "(LitterInfo!B9)",
+    "cached": "0"
+  },
+  {
+    "addr": "D47",
+    "f": "D45",
+    "cached": "100"
+  },
+  {
+    "addr": "F47",
+    "f": "IF(B47=\"N/A\",\"N/A\",(B47*1.2)/100*(2000-(2000*(D47/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B50",
+    "f": "LitterInfo!B17",
+    "cached": "0"
+  },
+  {
+    "addr": "D50",
+    "f": "LitterInfo!B21",
+    "cached": "100"
+  },
+  {
+    "addr": "F50",
+    "f": "IF(B50=\"N/A\",\"N/A\",(B50*0.8)/100*(2000-(2000*(D50/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B51",
+    "f": "LitterInfo!B18",
+    "cached": "0"
+  },
+  {
+    "addr": "D51",
+    "f": "D50",
+    "cached": "100"
+  },
+  {
+    "addr": "F51",
+    "f": "IF(B51=\"N/A\",\"N/A\",(B51*2.29)/100*(2000-(2000*(D51/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B52",
+    "f": "LitterInfo!B19",
+    "cached": "0"
+  },
+  {
+    "addr": "D52",
+    "f": "D50",
+    "cached": "100"
+  },
+  {
+    "addr": "F52",
+    "f": "IF(B52=\"N/A\",\"N/A\",(B52*1.2)/100*(2000-(2000*(D52/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "K60",
+    "f": "General!$B$7",
+    "cached": "0"
+  },
+  {
+    "addr": "B68",
+    "f": "(BioInfo!$B$7)",
+    "cached": "0"
+  },
+  {
+    "addr": "D68",
+    "f": "(BioInfo!$B$10)",
+    "cached": "0"
+  },
+  {
+    "addr": "F68",
+    "f": "IF(B68=\"N/A\",\"N/A\",(B68*0.8)/100*(2000-(2000*(D68/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B70",
+    "f": "(BioInfo!$B$8)",
+    "cached": "0"
+  },
+  {
+    "addr": "D70",
+    "f": "D68",
+    "cached": "0"
+  },
+  {
+    "addr": "F70",
+    "f": "IF(B70=\"N/A\",\"N/A\",(B70*2.29)/100*(2000-(2000*(D70/100))))",
+    "cached": "0"
+  },
+  {
+    "addr": "B72",
+    "f": "(BioInfo!$B$9)",
+    "cached": "0"
+  },
+  {
+    "addr": "D72",
+    "f": "D68",
+    "cached": "0"
+  },
+  {
+    "addr": "F72",
+    "f": "IF(B72=\"N/A\",\"N/A\",(B72*1.2)/100*(2000-(2000*(D72/100))))",
+    "cached": "0"
+  }
+]

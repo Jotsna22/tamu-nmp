@@ -1,0 +1,30 @@
+[
+  {
+    "addr": "B12",
+    "v": "Owner"
+  },
+  {
+    "addr": "B24",
+    "v": "Type of Organic Nutrient Management Plan:"
+  },
+  {
+    "addr": "B28",
+    "v": "Prepared By:"
+  },
+  {
+    "addr": "B29",
+    "v": "__________________________________________"
+  },
+  {
+    "addr": "B33",
+    "v": "(Signature)"
+  },
+  {
+    "addr": "B37",
+    "v": "Expiration Date = "
+  },
+  {
+    "addr": "B44",
+    "v": "This plan is based on:"
+  }
+]

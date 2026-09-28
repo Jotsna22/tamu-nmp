@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Runoff Curve Number Calculation{% endblock %}
+{% block content %}
+<h1>Runoff Curve Number Calculation</h1>
+<p class="lede">Calculate the runoff curve number for your fields. This is used in the Phosphorus Index evaluation. Select the appropriate characteristics for each field.</p>
+
+<form method="post">
+  <div class="row">
+    <div><label>LMU or Field(s)</label><input name="runoff_lmu" value="{{ plan.pi_lmu }}" /></div>
+    <div><label>Crop</label><input name="runoff_crop" value="{{ plan.pi_crop }}" /></div>
+  </div>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <table class="pi-grid" style="margin-top:1rem;">
+    <thead>
+      <tr>
+        <th>Runoff Characteristic</th>
+        <th colspan="5">Choose one option per row</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hydrologic Soil Group</strong></td>
+        <td>
+          <label>
+            <input type="radio" name="hsg" value="A" />
+            A (High infiltration)
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="hsg" value="B" />
+            B (Moderate infiltration)
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="hsg" value="C" />
+            C (Slow infiltration)
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="hsg" value="D" />
+            D (Very slow infiltration)
+          </label>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Land Use / Cover</strong></td>
+        <td>
+          <label>
+            <input type="radio" name="land_use" value="cultivated" />
+            Cultivated
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="land_use" value="pasture" />
+            Pasture
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="land_use" value="forest" />
+            Forest
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="land_use" value="urban" />
+            Urban
+          </label>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Treatment / Practice</strong></td>
+        <td>
+          <label>
+            <input type="radio" name="treatment" value="poor" />
+            Poor
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="treatment" value="fair" />
+            Fair
+          </label>
+        </td>
+        <td>
+          <label>
+            <input type="radio" name="treatment" value="good" />
+            Good
+          </label>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <button type="submit">Calculate CN</button>
+    <a class="btn ghost" href="/plan/pi-report">Done - Go to PI Report</a>
+  </div>
+</form>
+{% endblock %}

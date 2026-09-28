@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}590 Organic Nutrient Management Plan{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_version('style.css') }}" />
+  {% block extrahead %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  {% block page %}
+  <header class="topbar">
+    <div class="brand">
+      Texas A&amp;M AgriLife
+      <small>NRCS 590 Organic Nutrient Management Plan</small>
+    </div>
+    <nav>
+      <a href="/">Welcome</a>
+      <a href="/discovery">Workbook map</a>
+      <a href="/plan/summary">Current plan</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% block chrome %}
+    <nav class="steps">
+      {% for key, label in wizard %}
+        <a href="{% if key == 'welcome' %}/{% else %}/plan/{{ key }}{% endif %}" class="{% if step == key %}active{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    {% endblock %}
+    {% block content %}{% endblock %}
+    {% block footer %}{% endblock %}
+  </main>
+  {% endblock %}
+</body>
+</html>

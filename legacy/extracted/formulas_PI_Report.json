@@ -1,0 +1,47 @@
+[
+  {
+    "addr": "C3",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "H3",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!H15,\"\",Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "M3",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "O3",
+    "f": "IF(General!$B$28=\"\",\"\",IF(General!H30=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+    "cached": null
+  },
+  {
+    "addr": "C4",
+    "f": "IF(General!$B$7=\"\",\"\",General!$B$7)",
+    "cached": null
+  },
+  {
+    "addr": "O4",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "C5",
+    "f": "IF(General!$B$19=\"\",\"\",General!$B$19)",
+    "cached": null
+  },
+  {
+    "addr": "O5",
+    "f": "IF(General!$B$27=\"\",\"\",General!$B$27)",
+    "cached": null
+  },
+  {
+    "addr": "O6",
+    "f": "IF(General!$B$27=\"\",\"\",General!$H$8)",
+    "cached": null
+  }
+]

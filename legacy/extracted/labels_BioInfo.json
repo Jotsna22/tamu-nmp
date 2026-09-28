@@ -1,0 +1,62 @@
+[
+  {
+    "addr": "A2",
+    "v": "Must have analysis.  No book values will be used."
+  },
+  {
+    "addr": "A3",
+    "v": "Biosolids Information"
+  },
+  {
+    "addr": "F3",
+    "v": "Lime Stablilized"
+  },
+  {
+    "addr": "A4",
+    "v": "Plan Year :"
+  },
+  {
+    "addr": "F4",
+    "v": "Other"
+  },
+  {
+    "addr": "A5",
+    "v": "Biosolid Type :"
+  },
+  {
+    "addr": "A6",
+    "v": "Analysis Date:"
+  },
+  {
+    "addr": "A7",
+    "v": "Nitrogen % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A8",
+    "v": "Phosphorus % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A9",
+    "v": "Potassium % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A10",
+    "v": "Moisture % From Biosolids Analysis:"
+  },
+  {
+    "addr": "D10",
+    "v": "Use zero if application rate is based on dry tons "
+  },
+  {
+    "addr": "A11",
+    "v": "Does this site generate biosolids?"
+  },
+  {
+    "addr": "D11",
+    "v": "(Yes or No) Answer \"No\" if this site is used for offsite application only."
+  },
+  {
+    "addr": "A12",
+    "v": "If B11 = \"Yes\", How many dry tons/year?"
+  }
+]

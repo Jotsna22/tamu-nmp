@@ -1,0 +1,6022 @@
+[
+  {
+    "addr": "C2",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "J2",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "O2",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "Q2",
+    "f": "IF(General!$B$28=\"\",\"\",IF(General!J29=\"Dry Poultry\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+    "cached": null
+  },
+  {
+    "addr": "A7",
+    "f": "IF(CIS!$H6=\"\",\"\",IF(OR(CIS!$L6=\"\",CIS!$L6=\"S\"),\"\",CIS!$H6))",
+    "cached": null
+  },
+  {
+    "addr": "C7",
+    "f": "IF(B7=\"\",\"\",0)",
+    "cached": null
+  },
+  {
+    "addr": "G7",
+    "f": "IF($B7=\"\",\"\",D7)",
+    "cached": null
+  },
+  {
+    "addr": "K7",
+    "f": "IF($B7=\"\",\"\",H7)",
+    "cached": null
+  },
+  {
+    "addr": "O7",
+    "f": "IF($B7=\"\",\"\",L7)",
+    "cached": null
+  },
+  {
+    "addr": "S7",
+    "f": "IF(D7=\"\",\"\",D7-C7)",
+    "cached": null
+  },
+  {
+    "addr": "T7",
+    "f": "IF(OR(D7=\"\",E7=\"\",F7=\"\"),\"0\",IF(S7>=24,24*AVERAGE(E7,F7),IF(S7<24,S7*AVERAGE(E7,F7))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U7",
+    "f": "IF(S7=\"\",\"\",IF(S7>=24,\"\",H7-G7))",
+    "cached": null
+  },
+  {
+    "addr": "V7",
+    "f": "IF(U7=\"\",0,IF(OR(H7=\"\",I7=\"\",J7=\"\"),\"0\",IF(SUM(S7+U7)>=24,(24-S7)*AVERAGE(I7,J7),U7*AVERAGE(I7,J7))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W7",
+    "f": "IF(OR(S7=\"\",U7=\"\"),\"\",IF(SUM(S7+U7)>=24,\"\",L7-K7))",
+    "cached": null
+  },
+  {
+    "addr": "X7",
+    "f": "IF(W7=\"\",0,IF(OR(L7=\"\",M7=\"\",N7=\"\"),\"0\",IF(SUM(S7+U7+W7)>=24,(24-(S7+U7))*AVERAGE(M7,N7),W7*AVERAGE(M7,N7))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y7",
+    "f": "IF(OR(S7=\"\",U7=\"\",W7=\"\"),\"\",IF(SUM(S7+U7+W7)>=24,\"\",P7-O7))",
+    "cached": null
+  },
+  {
+    "addr": "Z7",
+    "f": "IF(Y7=\"\",0,IF(OR(O7=\"\",Q7=\"\"),\"0\",IF(SUM(S7+U7+W7+Y7)>=24,(24-(S7+U7+W7))*AVERAGE(Q7,R7),Y7*AVERAGE(Q7,R7))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA7",
+    "f": "IF(A7=\"\",\"\",IF(T7=\"\",\"\",SUM(T7+V7+X7+Z7)))",
+    "cached": null
+  },
+  {
+    "addr": "AB7",
+    "f": "IF(CIS!$H6=\"\",\"\",CIS!$H6)",
+    "cached": null
+  },
+  {
+    "addr": "A8",
+    "f": "IF(CIS!$H7=\"\",\"\",IF(OR(CIS!$L7=\"\",CIS!$L7=\"S\"),\"\",CIS!$H7))",
+    "cached": null
+  },
+  {
+    "addr": "C8",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G8",
+    "f": "IF($B8=\"\",\"\",D8)",
+    "cached": null
+  },
+  {
+    "addr": "K8",
+    "f": "IF($B8=\"\",\"\",H8)",
+    "cached": null
+  },
+  {
+    "addr": "O8",
+    "f": "IF($B8=\"\",\"\",L8)",
+    "cached": null
+  },
+  {
+    "addr": "S8",
+    "f": "IF(D8=\"\",\"\",D8-C8)",
+    "cached": null
+  },
+  {
+    "addr": "T8",
+    "f": "IF(OR(D8=\"\",E8=\"\",F8=\"\"),\"0\",IF(S8>=24,24*AVERAGE(E8,F8),IF(S8<24,S8*AVERAGE(E8,F8))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U8",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V8",
+    "f": "IF(U8=\"\",0,IF(OR(H8=\"\",I8=\"\",J8=\"\"),\"0\",IF(SUM(S8+U8)>=24,(24-S8)*AVERAGE(I8,J8),U8*AVERAGE(I8,J8))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W8",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X8",
+    "f": "IF(W8=\"\",0,IF(OR(L8=\"\",M8=\"\",N8=\"\"),\"0\",IF(SUM(S8+U8+W8)>=24,(24-(S8+U8))*AVERAGE(M8,N8),W8*AVERAGE(M8,N8))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y8",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z8",
+    "f": "IF(Y8=\"\",0,IF(OR(O8=\"\",Q8=\"\"),\"0\",IF(SUM(S8+U8+W8+Y8)>=24,(24-(S8+U8+W8))*AVERAGE(Q8,R8),Y8*AVERAGE(Q8,R8))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA8",
+    "f": "IF(A8=\"\",\"\",IF(T8=\"\",\"\",SUM(T8+V8+X8+Z8)))",
+    "cached": null
+  },
+  {
+    "addr": "AB8",
+    "f": "IF(CIS!$H7=\"\",\"\",CIS!$H7)",
+    "cached": null
+  },
+  {
+    "addr": "A9",
+    "f": "IF(CIS!$H8=\"\",\"\",IF(OR(CIS!$L8=\"\",CIS!$L8=\"S\"),\"\",CIS!$H8))",
+    "cached": null
+  },
+  {
+    "addr": "C9",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G9",
+    "f": "IF($B9=\"\",\"\",D9)",
+    "cached": null
+  },
+  {
+    "addr": "K9",
+    "f": "IF($B9=\"\",\"\",H9)",
+    "cached": null
+  },
+  {
+    "addr": "O9",
+    "f": "IF($B9=\"\",\"\",L9)",
+    "cached": null
+  },
+  {
+    "addr": "S9",
+    "f": "IF(D9=\"\",\"\",D9-C9)",
+    "cached": null
+  },
+  {
+    "addr": "T9",
+    "f": "IF(OR(D9=\"\",E9=\"\",F9=\"\"),\"0\",IF(S9>=24,24*AVERAGE(E9,F9),IF(S9<24,S9*AVERAGE(E9,F9))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U9",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V9",
+    "f": "IF(U9=\"\",0,IF(OR(H9=\"\",I9=\"\",J9=\"\"),\"0\",IF(SUM(S9+U9)>=24,(24-S9)*AVERAGE(I9,J9),U9*AVERAGE(I9,J9))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W9",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X9",
+    "f": "IF(W9=\"\",0,IF(OR(L9=\"\",M9=\"\",N9=\"\"),\"0\",IF(SUM(S9+U9+W9)>=24,(24-(S9+U9))*AVERAGE(M9,N9),W9*AVERAGE(M9,N9))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y9",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z9",
+    "f": "IF(Y9=\"\",0,IF(OR(O9=\"\",Q9=\"\"),\"0\",IF(SUM(S9+U9+W9+Y9)>=24,(24-(S9+U9+W9))*AVERAGE(Q9,R9),Y9*AVERAGE(Q9,R9))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA9",
+    "f": "IF(A9=\"\",\"\",IF(T9=\"\",\"\",SUM(T9+V9+X9+Z9)))",
+    "cached": null
+  },
+  {
+    "addr": "AB9",
+    "f": "IF(CIS!$H8=\"\",\"\",CIS!$H8)",
+    "cached": null
+  },
+  {
+    "addr": "A10",
+    "f": "IF(CIS!$H9=\"\",\"\",IF(OR(CIS!$L9=\"\",CIS!$L9=\"S\"),\"\",CIS!$H9))",
+    "cached": null
+  },
+  {
+    "addr": "C10",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G10",
+    "f": "IF($B10=\"\",\"\",D10)",
+    "cached": null
+  },
+  {
+    "addr": "K10",
+    "f": "IF($B10=\"\",\"\",H10)",
+    "cached": null
+  },
+  {
+    "addr": "O10",
+    "f": "IF($B10=\"\",\"\",L10)",
+    "cached": null
+  },
+  {
+    "addr": "S10",
+    "f": "IF(D10=\"\",\"\",D10-C10)",
+    "cached": null
+  },
+  {
+    "addr": "T10",
+    "f": "IF(OR(D10=\"\",E10=\"\",F10=\"\"),\"0\",IF(S10>=24,24*AVERAGE(E10,F10),IF(S10<24,S10*AVERAGE(E10,F10))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U10",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V10",
+    "f": "IF(U10=\"\",0,IF(OR(H10=\"\",I10=\"\",J10=\"\"),\"0\",IF(SUM(S10+U10)>=24,(24-S10)*AVERAGE(I10,J10),U10*AVERAGE(I10,J10))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W10",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X10",
+    "f": "IF(W10=\"\",0,IF(OR(L10=\"\",M10=\"\",N10=\"\"),\"0\",IF(SUM(S10+U10+W10)>=24,(24-(S10+U10))*AVERAGE(M10,N10),W10*AVERAGE(M10,N10))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y10",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z10",
+    "f": "IF(Y10=\"\",0,IF(OR(O10=\"\",Q10=\"\"),\"0\",IF(SUM(S10+U10+W10+Y10)>=24,(24-(S10+U10+W10))*AVERAGE(Q10,R10),Y10*AVERAGE(Q10,R10))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA10",
+    "f": "IF(A10=\"\",\"\",IF(T10=\"\",\"\",SUM(T10+V10+X10+Z10)))",
+    "cached": null
+  },
+  {
+    "addr": "AB10",
+    "f": "IF(CIS!$H9=\"\",\"\",CIS!$H9)",
+    "cached": null
+  },
+  {
+    "addr": "A11",
+    "f": "IF(CIS!$H10=\"\",\"\",IF(OR(CIS!$L10=\"\",CIS!$L10=\"S\"),\"\",CIS!$H10))",
+    "cached": null
+  },
+  {
+    "addr": "C11",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G11",
+    "f": "IF($B11=\"\",\"\",D11)",
+    "cached": null
+  },
+  {
+    "addr": "K11",
+    "f": "IF($B11=\"\",\"\",H11)",
+    "cached": null
+  },
+  {
+    "addr": "O11",
+    "f": "IF($B11=\"\",\"\",L11)",
+    "cached": null
+  },
+  {
+    "addr": "S11",
+    "f": "IF(D11=\"\",\"\",D11-C11)",
+    "cached": null
+  },
+  {
+    "addr": "T11",
+    "f": "IF(OR(D11=\"\",E11=\"\",F11=\"\"),\"0\",IF(S11>=24,24*AVERAGE(E11,F11),IF(S11<24,S11*AVERAGE(E11,F11))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U11",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V11",
+    "f": "IF(U11=\"\",0,IF(OR(H11=\"\",I11=\"\",J11=\"\"),\"0\",IF(SUM(S11+U11)>=24,(24-S11)*AVERAGE(I11,J11),U11*AVERAGE(I11,J11))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W11",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X11",
+    "f": "IF(W11=\"\",0,IF(OR(L11=\"\",M11=\"\",N11=\"\"),\"0\",IF(SUM(S11+U11+W11)>=24,(24-(S11+U11))*AVERAGE(M11,N11),W11*AVERAGE(M11,N11))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y11",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z11",
+    "f": "IF(Y11=\"\",0,IF(OR(O11=\"\",Q11=\"\"),\"0\",IF(SUM(S11+U11+W11+Y11)>=24,(24-(S11+U11+W11))*AVERAGE(Q11,R11),Y11*AVERAGE(Q11,R11))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA11",
+    "f": "IF(A11=\"\",\"\",IF(T11=\"\",\"\",SUM(T11+V11+X11+Z11)))",
+    "cached": null
+  },
+  {
+    "addr": "AB11",
+    "f": "IF(CIS!$H10=\"\",\"\",CIS!$H10)",
+    "cached": null
+  },
+  {
+    "addr": "A12",
+    "f": "IF(CIS!$H11=\"\",\"\",IF(OR(CIS!$L11=\"\",CIS!$L11=\"S\"),\"\",CIS!$H11))",
+    "cached": null
+  },
+  {
+    "addr": "C12",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G12",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K12",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O12",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S12",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T12",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U12",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V12",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W12",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X12",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y12",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z12",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA12",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB12",
+    "f": "IF(CIS!$H11=\"\",\"\",CIS!$H11)",
+    "cached": null
+  },
+  {
+    "addr": "A13",
+    "f": "IF(CIS!$H12=\"\",\"\",IF(OR(CIS!$L12=\"\",CIS!$L12=\"S\"),\"\",CIS!$H12))",
+    "cached": null
+  },
+  {
+    "addr": "C13",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G13",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K13",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O13",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S13",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T13",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U13",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V13",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W13",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X13",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y13",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z13",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA13",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB13",
+    "f": "IF(CIS!$H12=\"\",\"\",CIS!$H12)",
+    "cached": null
+  },
+  {
+    "addr": "A14",
+    "f": "IF(CIS!$H13=\"\",\"\",IF(OR(CIS!$L13=\"\",CIS!$L13=\"S\"),\"\",CIS!$H13))",
+    "cached": null
+  },
+  {
+    "addr": "C14",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G14",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K14",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O14",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S14",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T14",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U14",
+    "f": "{shared ref=None si=1}",
+    "cached": null
+  },
+  {
+    "addr": "V14",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W14",
+    "f": "{shared ref=None si=2}",
+    "cached": null
+  },
+  {
+    "addr": "X14",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y14",
+    "f": "{shared ref=None si=3}",
+    "cached": null
+  },
+  {
+    "addr": "Z14",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA14",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB14",
+    "f": "IF(CIS!$H13=\"\",\"\",CIS!$H13)",
+    "cached": null
+  },
+  {
+    "addr": "A15",
+    "f": "IF(CIS!$H14=\"\",\"\",IF(OR(CIS!$L14=\"\",CIS!$L14=\"S\"),\"\",CIS!$H14))",
+    "cached": null
+  },
+  {
+    "addr": "C15",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G15",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K15",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O15",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S15",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T15",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U15",
+    "f": "IF(S15=\"\",\"\",IF(S15>=24,\"\",H15-G15))",
+    "cached": null
+  },
+  {
+    "addr": "V15",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W15",
+    "f": "IF(OR(S15=\"\",U15=\"\"),\"\",IF(SUM(S15+U15)>=24,\"\",L15-K15))",
+    "cached": null
+  },
+  {
+    "addr": "X15",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y15",
+    "f": "IF(OR(S15=\"\",U15=\"\",W15=\"\"),\"\",IF(SUM(S15+U15+W15)>=24,\"\",P15-O15))",
+    "cached": null
+  },
+  {
+    "addr": "Z15",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA15",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB15",
+    "f": "IF(CIS!$H14=\"\",\"\",CIS!$H14)",
+    "cached": null
+  },
+  {
+    "addr": "A16",
+    "f": "IF(CIS!$H15=\"\",\"\",IF(OR(CIS!$L15=\"\",CIS!$L15=\"S\"),\"\",CIS!$H15))",
+    "cached": null
+  },
+  {
+    "addr": "C16",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G16",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K16",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O16",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S16",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T16",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U16",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V16",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W16",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X16",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y16",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z16",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA16",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB16",
+    "f": "IF(CIS!$H15=\"\",\"\",CIS!$H15)",
+    "cached": null
+  },
+  {
+    "addr": "A17",
+    "f": "IF(CIS!$H16=\"\",\"\",IF(OR(CIS!$L16=\"\",CIS!$L16=\"S\"),\"\",CIS!$H16))",
+    "cached": null
+  },
+  {
+    "addr": "C17",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G17",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K17",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O17",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S17",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T17",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U17",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V17",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W17",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X17",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y17",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z17",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA17",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB17",
+    "f": "IF(CIS!$H16=\"\",\"\",CIS!$H16)",
+    "cached": null
+  },
+  {
+    "addr": "A18",
+    "f": "IF(CIS!$H17=\"\",\"\",IF(OR(CIS!$L17=\"\",CIS!$L17=\"S\"),\"\",CIS!$H17))",
+    "cached": null
+  },
+  {
+    "addr": "C18",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G18",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K18",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O18",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S18",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T18",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U18",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V18",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W18",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X18",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y18",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z18",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA18",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB18",
+    "f": "IF(CIS!$H17=\"\",\"\",CIS!$H17)",
+    "cached": null
+  },
+  {
+    "addr": "A19",
+    "f": "IF(CIS!$H18=\"\",\"\",IF(OR(CIS!$L18=\"\",CIS!$L18=\"S\"),\"\",CIS!$H18))",
+    "cached": null
+  },
+  {
+    "addr": "C19",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G19",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K19",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O19",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S19",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T19",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U19",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V19",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W19",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X19",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y19",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z19",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA19",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB19",
+    "f": "IF(CIS!$H18=\"\",\"\",CIS!$H18)",
+    "cached": null
+  },
+  {
+    "addr": "A20",
+    "f": "IF(CIS!$H19=\"\",\"\",IF(OR(CIS!$L19=\"\",CIS!$L19=\"S\"),\"\",CIS!$H19))",
+    "cached": null
+  },
+  {
+    "addr": "C20",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G20",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K20",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O20",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S20",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T20",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U20",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V20",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W20",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X20",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y20",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z20",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA20",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB20",
+    "f": "IF(CIS!$H19=\"\",\"\",CIS!$H19)",
+    "cached": null
+  },
+  {
+    "addr": "A21",
+    "f": "IF(CIS!$H20=\"\",\"\",IF(OR(CIS!$L20=\"\",CIS!$L20=\"S\"),\"\",CIS!$H20))",
+    "cached": null
+  },
+  {
+    "addr": "C21",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G21",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K21",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O21",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S21",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T21",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U21",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V21",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W21",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X21",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y21",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z21",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA21",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB21",
+    "f": "IF(CIS!$H20=\"\",\"\",CIS!$H20)",
+    "cached": null
+  },
+  {
+    "addr": "A22",
+    "f": "IF(CIS!$H21=\"\",\"\",IF(OR(CIS!$L21=\"\",CIS!$L21=\"S\"),\"\",CIS!$H21))",
+    "cached": null
+  },
+  {
+    "addr": "C22",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G22",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K22",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O22",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S22",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T22",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U22",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V22",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W22",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X22",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y22",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z22",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA22",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB22",
+    "f": "IF(CIS!$H21=\"\",\"\",CIS!$H21)",
+    "cached": null
+  },
+  {
+    "addr": "A23",
+    "f": "IF(CIS!$H22=\"\",\"\",IF(OR(CIS!$L22=\"\",CIS!$L22=\"S\"),\"\",CIS!$H22))",
+    "cached": null
+  },
+  {
+    "addr": "C23",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G23",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K23",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O23",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S23",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T23",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U23",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V23",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W23",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X23",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y23",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z23",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA23",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB23",
+    "f": "IF(CIS!$H22=\"\",\"\",CIS!$H22)",
+    "cached": null
+  },
+  {
+    "addr": "A24",
+    "f": "IF(CIS!$H23=\"\",\"\",IF(OR(CIS!$L23=\"\",CIS!$L23=\"S\"),\"\",CIS!$H23))",
+    "cached": null
+  },
+  {
+    "addr": "C24",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G24",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K24",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O24",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S24",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T24",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U24",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V24",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W24",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X24",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y24",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z24",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA24",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB24",
+    "f": "IF(CIS!$H23=\"\",\"\",CIS!$H23)",
+    "cached": null
+  },
+  {
+    "addr": "A25",
+    "f": "IF(CIS!$H24=\"\",\"\",IF(OR(CIS!$L24=\"\",CIS!$L24=\"S\"),\"\",CIS!$H24))",
+    "cached": null
+  },
+  {
+    "addr": "C25",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G25",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K25",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O25",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S25",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T25",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U25",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V25",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W25",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X25",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y25",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z25",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA25",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB25",
+    "f": "IF(CIS!$H24=\"\",\"\",CIS!$H24)",
+    "cached": null
+  },
+  {
+    "addr": "A26",
+    "f": "IF(CIS!$H25=\"\",\"\",IF(OR(CIS!$L25=\"\",CIS!$L25=\"S\"),\"\",CIS!$H25))",
+    "cached": null
+  },
+  {
+    "addr": "C26",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G26",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K26",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O26",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S26",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T26",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U26",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V26",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W26",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X26",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y26",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z26",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA26",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB26",
+    "f": "IF(CIS!$H25=\"\",\"\",CIS!$H25)",
+    "cached": null
+  },
+  {
+    "addr": "A27",
+    "f": "IF(CIS!$H26=\"\",\"\",IF(OR(CIS!$L26=\"\",CIS!$L26=\"S\"),\"\",CIS!$H26))",
+    "cached": null
+  },
+  {
+    "addr": "C27",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G27",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K27",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O27",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S27",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T27",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U27",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V27",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W27",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X27",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y27",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z27",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA27",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB27",
+    "f": "IF(CIS!$H26=\"\",\"\",CIS!$H26)",
+    "cached": null
+  },
+  {
+    "addr": "A28",
+    "f": "IF(CIS!$H27=\"\",\"\",IF(OR(CIS!$L27=\"\",CIS!$L27=\"S\"),\"\",CIS!$H27))",
+    "cached": null
+  },
+  {
+    "addr": "C28",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G28",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K28",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O28",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S28",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T28",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U28",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V28",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W28",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X28",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y28",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z28",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA28",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB28",
+    "f": "IF(CIS!$H27=\"\",\"\",CIS!$H27)",
+    "cached": null
+  },
+  {
+    "addr": "A29",
+    "f": "IF(CIS!$H28=\"\",\"\",IF(OR(CIS!$L28=\"\",CIS!$L28=\"S\"),\"\",CIS!$H28))",
+    "cached": null
+  },
+  {
+    "addr": "C29",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G29",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K29",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O29",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S29",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T29",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U29",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V29",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W29",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X29",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y29",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z29",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA29",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB29",
+    "f": "IF(CIS!$H28=\"\",\"\",CIS!$H28)",
+    "cached": null
+  },
+  {
+    "addr": "A30",
+    "f": "IF(CIS!$H29=\"\",\"\",IF(OR(CIS!$L29=\"\",CIS!$L29=\"S\"),\"\",CIS!$H29))",
+    "cached": null
+  },
+  {
+    "addr": "C30",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G30",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K30",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O30",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S30",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T30",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U30",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V30",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W30",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X30",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y30",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z30",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA30",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB30",
+    "f": "IF(CIS!$H29=\"\",\"\",CIS!$H29)",
+    "cached": null
+  },
+  {
+    "addr": "A31",
+    "f": "IF(CIS!$H30=\"\",\"\",IF(OR(CIS!$L30=\"\",CIS!$L30=\"S\"),\"\",CIS!$H30))",
+    "cached": null
+  },
+  {
+    "addr": "C31",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G31",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K31",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O31",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S31",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T31",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U31",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V31",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W31",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X31",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y31",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z31",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA31",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB31",
+    "f": "IF(CIS!$H30=\"\",\"\",CIS!$H30)",
+    "cached": null
+  },
+  {
+    "addr": "A32",
+    "f": "IF(CIS!$H31=\"\",\"\",IF(OR(CIS!$L31=\"\",CIS!$L31=\"S\"),\"\",CIS!$H31))",
+    "cached": null
+  },
+  {
+    "addr": "C32",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G32",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K32",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O32",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S32",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T32",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U32",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V32",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W32",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X32",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y32",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z32",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA32",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB32",
+    "f": "IF(CIS!$H31=\"\",\"\",CIS!$H31)",
+    "cached": null
+  },
+  {
+    "addr": "A33",
+    "f": "IF(CIS!$H32=\"\",\"\",IF(OR(CIS!$L32=\"\",CIS!$L32=\"S\"),\"\",CIS!$H32))",
+    "cached": null
+  },
+  {
+    "addr": "C33",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G33",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K33",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O33",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S33",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T33",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U33",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V33",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W33",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X33",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y33",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z33",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA33",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB33",
+    "f": "IF(CIS!$H32=\"\",\"\",CIS!$H32)",
+    "cached": null
+  },
+  {
+    "addr": "A34",
+    "f": "IF(CIS!$H33=\"\",\"\",IF(OR(CIS!$L33=\"\",CIS!$L33=\"S\"),\"\",CIS!$H33))",
+    "cached": null
+  },
+  {
+    "addr": "C34",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G34",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K34",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O34",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S34",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T34",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U34",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V34",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W34",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X34",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y34",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z34",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA34",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB34",
+    "f": "IF(CIS!$H33=\"\",\"\",CIS!$H33)",
+    "cached": null
+  },
+  {
+    "addr": "A35",
+    "f": "IF(CIS!$H34=\"\",\"\",IF(OR(CIS!$L34=\"\",CIS!$L34=\"S\"),\"\",CIS!$H34))",
+    "cached": null
+  },
+  {
+    "addr": "C35",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G35",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K35",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O35",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S35",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T35",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U35",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V35",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W35",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X35",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y35",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z35",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA35",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB35",
+    "f": "IF(CIS!$H34=\"\",\"\",CIS!$H34)",
+    "cached": null
+  },
+  {
+    "addr": "A36",
+    "f": "IF(CIS!$H35=\"\",\"\",IF(OR(CIS!$L35=\"\",CIS!$L35=\"S\"),\"\",CIS!$H35))",
+    "cached": null
+  },
+  {
+    "addr": "C36",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G36",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K36",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O36",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S36",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T36",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U36",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V36",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W36",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X36",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y36",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z36",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA36",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB36",
+    "f": "IF(CIS!$H35=\"\",\"\",CIS!$H35)",
+    "cached": null
+  },
+  {
+    "addr": "A37",
+    "f": "IF(CIS!$H36=\"\",\"\",IF(OR(CIS!$L36=\"\",CIS!$L36=\"S\"),\"\",CIS!$H36))",
+    "cached": null
+  },
+  {
+    "addr": "C37",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G37",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K37",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O37",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S37",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T37",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U37",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V37",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W37",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X37",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y37",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z37",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA37",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB37",
+    "f": "IF(CIS!$H36=\"\",\"\",CIS!$H36)",
+    "cached": null
+  },
+  {
+    "addr": "A38",
+    "f": "IF(CIS!$H37=\"\",\"\",IF(OR(CIS!$L37=\"\",CIS!$L37=\"S\"),\"\",CIS!$H37))",
+    "cached": null
+  },
+  {
+    "addr": "C38",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G38",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K38",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O38",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S38",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T38",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U38",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V38",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W38",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X38",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y38",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z38",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA38",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB38",
+    "f": "IF(CIS!$H37=\"\",\"\",CIS!$H37)",
+    "cached": null
+  },
+  {
+    "addr": "A39",
+    "f": "IF(CIS!$H38=\"\",\"\",IF(OR(CIS!$L38=\"\",CIS!$L38=\"S\"),\"\",CIS!$H38))",
+    "cached": null
+  },
+  {
+    "addr": "C39",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G39",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K39",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O39",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S39",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T39",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U39",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V39",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W39",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X39",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y39",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z39",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA39",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB39",
+    "f": "IF(CIS!$H38=\"\",\"\",CIS!$H38)",
+    "cached": null
+  },
+  {
+    "addr": "A40",
+    "f": "IF(CIS!$H39=\"\",\"\",IF(OR(CIS!$L39=\"\",CIS!$L39=\"S\"),\"\",CIS!$H39))",
+    "cached": null
+  },
+  {
+    "addr": "C40",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G40",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K40",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O40",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S40",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T40",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U40",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V40",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W40",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X40",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y40",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z40",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA40",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB40",
+    "f": "IF(CIS!$H39=\"\",\"\",CIS!$H39)",
+    "cached": null
+  },
+  {
+    "addr": "A41",
+    "f": "IF(CIS!$H40=\"\",\"\",IF(OR(CIS!$L40=\"\",CIS!$L40=\"S\"),\"\",CIS!$H40))",
+    "cached": null
+  },
+  {
+    "addr": "C41",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G41",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K41",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O41",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S41",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T41",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U41",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V41",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W41",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X41",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y41",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z41",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA41",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB41",
+    "f": "IF(CIS!$H40=\"\",\"\",CIS!$H40)",
+    "cached": null
+  },
+  {
+    "addr": "A42",
+    "f": "IF(CIS!$H41=\"\",\"\",IF(OR(CIS!$L41=\"\",CIS!$L41=\"S\"),\"\",CIS!$H41))",
+    "cached": null
+  },
+  {
+    "addr": "C42",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G42",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K42",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O42",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S42",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T42",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U42",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V42",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W42",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X42",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y42",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z42",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA42",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB42",
+    "f": "IF(CIS!$H41=\"\",\"\",CIS!$H41)",
+    "cached": null
+  },
+  {
+    "addr": "A43",
+    "f": "IF(CIS!$H42=\"\",\"\",IF(OR(CIS!$L42=\"\",CIS!$L42=\"S\"),\"\",CIS!$H42))",
+    "cached": null
+  },
+  {
+    "addr": "C43",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G43",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K43",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O43",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S43",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T43",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U43",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V43",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W43",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X43",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y43",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z43",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA43",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB43",
+    "f": "IF(CIS!$H42=\"\",\"\",CIS!$H42)",
+    "cached": null
+  },
+  {
+    "addr": "A44",
+    "f": "IF(CIS!$H43=\"\",\"\",IF(OR(CIS!$L43=\"\",CIS!$L43=\"S\"),\"\",CIS!$H43))",
+    "cached": null
+  },
+  {
+    "addr": "C44",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G44",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K44",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O44",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S44",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T44",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U44",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V44",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W44",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X44",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y44",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z44",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA44",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB44",
+    "f": "IF(CIS!$H43=\"\",\"\",CIS!$H43)",
+    "cached": null
+  },
+  {
+    "addr": "A45",
+    "f": "IF(CIS!$H44=\"\",\"\",IF(OR(CIS!$L44=\"\",CIS!$L44=\"S\"),\"\",CIS!$H44))",
+    "cached": null
+  },
+  {
+    "addr": "C45",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G45",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K45",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O45",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S45",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T45",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U45",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V45",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W45",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X45",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y45",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z45",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA45",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB45",
+    "f": "IF(CIS!$H44=\"\",\"\",CIS!$H44)",
+    "cached": null
+  },
+  {
+    "addr": "A46",
+    "f": "IF(CIS!$H45=\"\",\"\",IF(OR(CIS!$L45=\"\",CIS!$L45=\"S\"),\"\",CIS!$H45))",
+    "cached": null
+  },
+  {
+    "addr": "C46",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G46",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K46",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O46",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S46",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T46",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U46",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V46",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W46",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X46",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y46",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z46",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA46",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB46",
+    "f": "IF(CIS!$H45=\"\",\"\",CIS!$H45)",
+    "cached": null
+  },
+  {
+    "addr": "A47",
+    "f": "IF(CIS!$H46=\"\",\"\",IF(OR(CIS!$L46=\"\",CIS!$L46=\"S\"),\"\",CIS!$H46))",
+    "cached": null
+  },
+  {
+    "addr": "C47",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G47",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K47",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O47",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S47",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T47",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U47",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V47",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W47",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X47",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y47",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z47",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA47",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB47",
+    "f": "IF(CIS!$H46=\"\",\"\",CIS!$H46)",
+    "cached": null
+  },
+  {
+    "addr": "A48",
+    "f": "IF(CIS!$H47=\"\",\"\",IF(OR(CIS!$L47=\"\",CIS!$L47=\"S\"),\"\",CIS!$H47))",
+    "cached": null
+  },
+  {
+    "addr": "C48",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G48",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K48",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O48",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S48",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T48",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U48",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V48",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W48",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X48",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y48",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z48",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA48",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB48",
+    "f": "IF(CIS!$H47=\"\",\"\",CIS!$H47)",
+    "cached": null
+  },
+  {
+    "addr": "A49",
+    "f": "IF(CIS!$H48=\"\",\"\",IF(OR(CIS!$L48=\"\",CIS!$L48=\"S\"),\"\",CIS!$H48))",
+    "cached": null
+  },
+  {
+    "addr": "C49",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G49",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K49",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O49",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S49",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T49",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U49",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V49",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W49",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X49",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y49",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z49",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA49",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB49",
+    "f": "IF(CIS!$H48=\"\",\"\",CIS!$H48)",
+    "cached": null
+  },
+  {
+    "addr": "A50",
+    "f": "IF(CIS!$H49=\"\",\"\",IF(OR(CIS!$L49=\"\",CIS!$L49=\"S\"),\"\",CIS!$H49))",
+    "cached": null
+  },
+  {
+    "addr": "C50",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G50",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K50",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O50",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S50",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T50",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U50",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V50",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W50",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X50",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y50",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z50",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA50",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB50",
+    "f": "IF(CIS!$H49=\"\",\"\",CIS!$H49)",
+    "cached": null
+  },
+  {
+    "addr": "A51",
+    "f": "IF(CIS!$H50=\"\",\"\",IF(OR(CIS!$L50=\"\",CIS!$L50=\"S\"),\"\",CIS!$H50))",
+    "cached": null
+  },
+  {
+    "addr": "C51",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G51",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K51",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O51",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S51",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T51",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U51",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V51",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W51",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X51",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y51",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z51",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA51",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB51",
+    "f": "IF(CIS!$H50=\"\",\"\",CIS!$H50)",
+    "cached": null
+  },
+  {
+    "addr": "A52",
+    "f": "IF(CIS!$H51=\"\",\"\",IF(OR(CIS!$L51=\"\",CIS!$L51=\"S\"),\"\",CIS!$H51))",
+    "cached": null
+  },
+  {
+    "addr": "C52",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G52",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K52",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O52",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S52",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T52",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U52",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V52",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W52",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X52",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y52",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z52",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA52",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB52",
+    "f": "IF(CIS!$H51=\"\",\"\",CIS!$H51)",
+    "cached": null
+  },
+  {
+    "addr": "A53",
+    "f": "IF(CIS!$H52=\"\",\"\",IF(OR(CIS!$L52=\"\",CIS!$L52=\"S\"),\"\",CIS!$H52))",
+    "cached": null
+  },
+  {
+    "addr": "C53",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G53",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K53",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O53",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S53",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T53",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U53",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V53",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W53",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X53",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y53",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z53",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA53",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB53",
+    "f": "IF(CIS!$H52=\"\",\"\",CIS!$H52)",
+    "cached": null
+  },
+  {
+    "addr": "A54",
+    "f": "IF(CIS!$H53=\"\",\"\",IF(OR(CIS!$L53=\"\",CIS!$L53=\"S\"),\"\",CIS!$H53))",
+    "cached": null
+  },
+  {
+    "addr": "C54",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G54",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K54",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O54",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S54",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T54",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U54",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V54",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W54",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X54",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y54",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z54",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA54",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB54",
+    "f": "IF(CIS!$H53=\"\",\"\",CIS!$H53)",
+    "cached": null
+  },
+  {
+    "addr": "A55",
+    "f": "IF(CIS!$H54=\"\",\"\",IF(OR(CIS!$L54=\"\",CIS!$L54=\"S\"),\"\",CIS!$H54))",
+    "cached": null
+  },
+  {
+    "addr": "C55",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G55",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K55",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O55",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S55",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T55",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U55",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V55",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W55",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X55",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y55",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z55",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA55",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB55",
+    "f": "IF(CIS!$H54=\"\",\"\",CIS!$H54)",
+    "cached": null
+  },
+  {
+    "addr": "A56",
+    "f": "IF(CIS!$H55=\"\",\"\",IF(OR(CIS!$L55=\"\",CIS!$L55=\"S\"),\"\",CIS!$H55))",
+    "cached": null
+  },
+  {
+    "addr": "C56",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G56",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K56",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O56",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S56",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T56",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U56",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V56",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W56",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X56",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y56",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z56",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA56",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB56",
+    "f": "IF(CIS!$H55=\"\",\"\",CIS!$H55)",
+    "cached": null
+  },
+  {
+    "addr": "A57",
+    "f": "IF(CIS!$H56=\"\",\"\",IF(OR(CIS!$L56=\"\",CIS!$L56=\"S\"),\"\",CIS!$H56))",
+    "cached": null
+  },
+  {
+    "addr": "C57",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G57",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K57",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O57",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S57",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T57",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U57",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V57",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W57",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X57",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y57",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z57",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA57",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB57",
+    "f": "IF(CIS!$H56=\"\",\"\",CIS!$H56)",
+    "cached": null
+  },
+  {
+    "addr": "A58",
+    "f": "IF(CIS!$H57=\"\",\"\",IF(OR(CIS!$L57=\"\",CIS!$L57=\"S\"),\"\",CIS!$H57))",
+    "cached": null
+  },
+  {
+    "addr": "C58",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G58",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K58",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O58",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S58",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T58",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U58",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V58",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W58",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X58",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y58",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z58",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA58",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB58",
+    "f": "IF(CIS!$H57=\"\",\"\",CIS!$H57)",
+    "cached": null
+  },
+  {
+    "addr": "A59",
+    "f": "IF(CIS!$H58=\"\",\"\",IF(OR(CIS!$L58=\"\",CIS!$L58=\"S\"),\"\",CIS!$H58))",
+    "cached": null
+  },
+  {
+    "addr": "C59",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G59",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K59",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O59",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S59",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T59",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U59",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V59",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W59",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X59",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y59",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z59",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA59",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB59",
+    "f": "IF(CIS!$H58=\"\",\"\",CIS!$H58)",
+    "cached": null
+  },
+  {
+    "addr": "A60",
+    "f": "IF(CIS!$H59=\"\",\"\",IF(OR(CIS!$L59=\"\",CIS!$L59=\"S\"),\"\",CIS!$H59))",
+    "cached": null
+  },
+  {
+    "addr": "C60",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G60",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K60",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O60",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S60",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T60",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U60",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V60",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W60",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X60",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y60",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z60",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA60",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB60",
+    "f": "IF(CIS!$H59=\"\",\"\",CIS!$H59)",
+    "cached": null
+  },
+  {
+    "addr": "A61",
+    "f": "IF(CIS!$H60=\"\",\"\",IF(OR(CIS!$L60=\"\",CIS!$L60=\"S\"),\"\",CIS!$H60))",
+    "cached": null
+  },
+  {
+    "addr": "C61",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G61",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K61",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O61",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S61",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T61",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U61",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V61",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W61",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X61",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y61",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z61",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA61",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB61",
+    "f": "IF(CIS!$H60=\"\",\"\",CIS!$H60)",
+    "cached": null
+  },
+  {
+    "addr": "A62",
+    "f": "IF(CIS!$H61=\"\",\"\",IF(OR(CIS!$L61=\"\",CIS!$L61=\"S\"),\"\",CIS!$H61))",
+    "cached": null
+  },
+  {
+    "addr": "C62",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G62",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K62",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O62",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S62",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T62",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U62",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V62",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W62",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X62",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y62",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z62",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA62",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB62",
+    "f": "IF(CIS!$H61=\"\",\"\",CIS!$H61)",
+    "cached": null
+  },
+  {
+    "addr": "A63",
+    "f": "IF(CIS!$H62=\"\",\"\",IF(OR(CIS!$L62=\"\",CIS!$L62=\"S\"),\"\",CIS!$H62))",
+    "cached": null
+  },
+  {
+    "addr": "C63",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G63",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K63",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O63",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S63",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T63",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U63",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V63",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W63",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X63",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y63",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z63",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA63",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB63",
+    "f": "IF(CIS!$H62=\"\",\"\",CIS!$H62)",
+    "cached": null
+  },
+  {
+    "addr": "A64",
+    "f": "IF(CIS!$H63=\"\",\"\",IF(OR(CIS!$L63=\"\",CIS!$L63=\"S\"),\"\",CIS!$H63))",
+    "cached": null
+  },
+  {
+    "addr": "C64",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G64",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K64",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O64",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S64",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T64",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U64",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V64",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W64",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X64",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y64",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z64",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA64",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB64",
+    "f": "IF(CIS!$H63=\"\",\"\",CIS!$H63)",
+    "cached": null
+  },
+  {
+    "addr": "A65",
+    "f": "IF(CIS!$H64=\"\",\"\",IF(OR(CIS!$L64=\"\",CIS!$L64=\"S\"),\"\",CIS!$H64))",
+    "cached": null
+  },
+  {
+    "addr": "C65",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G65",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K65",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O65",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S65",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T65",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U65",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V65",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W65",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X65",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y65",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z65",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA65",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB65",
+    "f": "IF(CIS!$H64=\"\",\"\",CIS!$H64)",
+    "cached": null
+  },
+  {
+    "addr": "A66",
+    "f": "IF(CIS!$H65=\"\",\"\",IF(OR(CIS!$L65=\"\",CIS!$L65=\"S\"),\"\",CIS!$H65))",
+    "cached": null
+  },
+  {
+    "addr": "C66",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G66",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K66",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O66",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S66",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T66",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U66",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V66",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W66",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X66",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y66",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z66",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA66",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB66",
+    "f": "IF(CIS!$H65=\"\",\"\",CIS!$H65)",
+    "cached": null
+  },
+  {
+    "addr": "A67",
+    "f": "IF(CIS!$H66=\"\",\"\",IF(OR(CIS!$L66=\"\",CIS!$L66=\"S\"),\"\",CIS!$H66))",
+    "cached": null
+  },
+  {
+    "addr": "C67",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G67",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K67",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O67",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S67",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T67",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U67",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V67",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W67",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X67",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y67",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z67",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA67",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB67",
+    "f": "IF(CIS!$H66=\"\",\"\",CIS!$H66)",
+    "cached": null
+  },
+  {
+    "addr": "A68",
+    "f": "IF(CIS!$H67=\"\",\"\",IF(OR(CIS!$L67=\"\",CIS!$L67=\"S\"),\"\",CIS!$H67))",
+    "cached": null
+  },
+  {
+    "addr": "C68",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G68",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K68",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O68",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S68",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T68",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U68",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V68",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W68",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X68",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y68",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z68",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA68",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB68",
+    "f": "IF(CIS!$H67=\"\",\"\",CIS!$H67)",
+    "cached": null
+  },
+  {
+    "addr": "A69",
+    "f": "IF(CIS!$H68=\"\",\"\",IF(OR(CIS!$L68=\"\",CIS!$L68=\"S\"),\"\",CIS!$H68))",
+    "cached": null
+  },
+  {
+    "addr": "C69",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G69",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K69",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O69",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S69",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T69",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U69",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V69",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W69",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X69",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y69",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z69",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA69",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB69",
+    "f": "IF(CIS!$H68=\"\",\"\",CIS!$H68)",
+    "cached": null
+  },
+  {
+    "addr": "A70",
+    "f": "IF(CIS!$H69=\"\",\"\",IF(OR(CIS!$L69=\"\",CIS!$L69=\"S\"),\"\",CIS!$H69))",
+    "cached": null
+  },
+  {
+    "addr": "C70",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G70",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K70",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O70",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S70",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T70",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U70",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V70",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W70",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X70",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y70",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z70",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA70",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB70",
+    "f": "IF(CIS!$H69=\"\",\"\",CIS!$H69)",
+    "cached": null
+  },
+  {
+    "addr": "A71",
+    "f": "IF(CIS!$H70=\"\",\"\",IF(OR(CIS!$L70=\"\",CIS!$L70=\"S\"),\"\",CIS!$H70))",
+    "cached": null
+  },
+  {
+    "addr": "C71",
+    "f": "{shared ref=None si=0}",
+    "cached": null
+  },
+  {
+    "addr": "G71",
+    "f": "{shared ref=None si=4}",
+    "cached": null
+  },
+  {
+    "addr": "K71",
+    "f": "{shared ref=None si=5}",
+    "cached": null
+  },
+  {
+    "addr": "O71",
+    "f": "{shared ref=None si=6}",
+    "cached": null
+  },
+  {
+    "addr": "S71",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T71",
+    "f": "{shared ref=None si=8}",
+    "cached": "0"
+  },
+  {
+    "addr": "U71",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V71",
+    "f": "{shared ref=None si=9}",
+    "cached": "0"
+  },
+  {
+    "addr": "W71",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X71",
+    "f": "{shared ref=None si=10}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y71",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z71",
+    "f": "{shared ref=None si=11}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA71",
+    "f": "{shared ref=None si=12}",
+    "cached": null
+  },
+  {
+    "addr": "AB71",
+    "f": "IF(CIS!$H70=\"\",\"\",CIS!$H70)",
+    "cached": null
+  },
+  {
+    "addr": "A72",
+    "f": "IF(CIS!$H71=\"\",\"\",IF(OR(CIS!$L71=\"\",CIS!$L71=\"S\"),\"\",CIS!$H71))",
+    "cached": null
+  },
+  {
+    "addr": "C72",
+    "f": "IF(B72=\"\",\"\",0)",
+    "cached": null
+  },
+  {
+    "addr": "G72",
+    "f": "IF($B72=\"\",\"\",D72)",
+    "cached": null
+  },
+  {
+    "addr": "K72",
+    "f": "IF($B72=\"\",\"\",H72)",
+    "cached": null
+  },
+  {
+    "addr": "O72",
+    "f": "IF($B72=\"\",\"\",L72)",
+    "cached": null
+  },
+  {
+    "addr": "S72",
+    "f": "{shared ref=None si=7}",
+    "cached": null
+  },
+  {
+    "addr": "T72",
+    "f": "IF(OR(D72=\"\",E72=\"\",F72=\"\"),\"0\",IF(S72>=24,24*AVERAGE(E72,F72),IF(S72<24,S72*AVERAGE(E72,F72))))",
+    "cached": "0"
+  },
+  {
+    "addr": "U72",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V72",
+    "f": "IF(U72=\"\",0,IF(OR(H72=\"\",I72=\"\",J72=\"\"),\"0\",IF(SUM(S72+U72)>=24,(24-S72)*AVERAGE(I72,J72),U72*AVERAGE(I72,J72))))",
+    "cached": "0"
+  },
+  {
+    "addr": "W72",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X72",
+    "f": "IF(W72=\"\",0,IF(OR(L72=\"\",M72=\"\",N72=\"\"),\"0\",IF(SUM(S72+U72+W72)>=24,(24-(S72+U72))*AVERAGE(M72,N72),W72*AVERAGE(M72,N72))))",
+    "cached": "0"
+  },
+  {
+    "addr": "Y72",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z72",
+    "f": "IF(Y72=\"\",0,IF(OR(O72=\"\",Q72=\"\"),\"0\",IF(SUM(S72+U72+W72+Y72)>=24,(24-(S72+U72+W72))*AVERAGE(Q72,R72),Y72*AVERAGE(Q72,R72))))",
+    "cached": "0"
+  },
+  {
+    "addr": "AA72",
+    "f": "IF(A72=\"\",\"\",IF(T72=\"\",\"\",SUM(T72+V72+X72+Z72)))",
+    "cached": null
+  },
+  {
+    "addr": "AB72",
+    "f": "IF(CIS!$H71=\"\",\"\",CIS!$H71)",
+    "cached": null
+  },
+  {
+    "addr": "A73",
+    "f": "IF(CIS!$H72=\"\",\"\",IF(OR(CIS!$L72=\"\",CIS!$L72=\"S\"),\"\",CIS!$H72))",
+    "cached": null
+  },
+  {
+    "addr": "C73",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G73",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K73",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O73",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S73",
+    "f": "IF(D73=\"\",\"\",D73-C73)",
+    "cached": null
+  },
+  {
+    "addr": "T73",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U73",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V73",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W73",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X73",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y73",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z73",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA73",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB73",
+    "f": "IF(CIS!$H72=\"\",\"\",CIS!$H72)",
+    "cached": null
+  },
+  {
+    "addr": "A74",
+    "f": "IF(CIS!$H73=\"\",\"\",IF(OR(CIS!$L73=\"\",CIS!$L73=\"S\"),\"\",CIS!$H73))",
+    "cached": null
+  },
+  {
+    "addr": "C74",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G74",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K74",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O74",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S74",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T74",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U74",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V74",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W74",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X74",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y74",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z74",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA74",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB74",
+    "f": "IF(CIS!$H73=\"\",\"\",CIS!$H73)",
+    "cached": null
+  },
+  {
+    "addr": "A75",
+    "f": "IF(CIS!$H74=\"\",\"\",IF(OR(CIS!$L74=\"\",CIS!$L74=\"S\"),\"\",CIS!$H74))",
+    "cached": null
+  },
+  {
+    "addr": "C75",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G75",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K75",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O75",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S75",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T75",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U75",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V75",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W75",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X75",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y75",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z75",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA75",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB75",
+    "f": "IF(CIS!$H74=\"\",\"\",CIS!$H74)",
+    "cached": null
+  },
+  {
+    "addr": "A76",
+    "f": "IF(CIS!$H75=\"\",\"\",IF(OR(CIS!$L75=\"\",CIS!$L75=\"S\"),\"\",CIS!$H75))",
+    "cached": null
+  },
+  {
+    "addr": "C76",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G76",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K76",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O76",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S76",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T76",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U76",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V76",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W76",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X76",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y76",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z76",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA76",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB76",
+    "f": "IF(CIS!$H75=\"\",\"\",CIS!$H75)",
+    "cached": null
+  },
+  {
+    "addr": "A77",
+    "f": "IF(CIS!$H76=\"\",\"\",IF(OR(CIS!$L76=\"\",CIS!$L76=\"S\"),\"\",CIS!$H76))",
+    "cached": null
+  },
+  {
+    "addr": "C77",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G77",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K77",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O77",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S77",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T77",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U77",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V77",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W77",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X77",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y77",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z77",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA77",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB77",
+    "f": "IF(CIS!$H76=\"\",\"\",CIS!$H76)",
+    "cached": null
+  },
+  {
+    "addr": "A78",
+    "f": "IF(CIS!$H77=\"\",\"\",IF(OR(CIS!$L77=\"\",CIS!$L77=\"S\"),\"\",CIS!$H77))",
+    "cached": null
+  },
+  {
+    "addr": "C78",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G78",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K78",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O78",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S78",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T78",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U78",
+    "f": "{shared ref=None si=13}",
+    "cached": null
+  },
+  {
+    "addr": "V78",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W78",
+    "f": "{shared ref=None si=14}",
+    "cached": null
+  },
+  {
+    "addr": "X78",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y78",
+    "f": "{shared ref=None si=15}",
+    "cached": null
+  },
+  {
+    "addr": "Z78",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA78",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB78",
+    "f": "IF(CIS!$H77=\"\",\"\",CIS!$H77)",
+    "cached": null
+  },
+  {
+    "addr": "A79",
+    "f": "IF(CIS!$H78=\"\",\"\",IF(OR(CIS!$L78=\"\",CIS!$L78=\"S\"),\"\",CIS!$H78))",
+    "cached": null
+  },
+  {
+    "addr": "C79",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G79",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K79",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O79",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S79",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T79",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U79",
+    "f": "IF(S79=\"\",\"\",IF(S79>=24,\"\",H79-G79))",
+    "cached": null
+  },
+  {
+    "addr": "V79",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W79",
+    "f": "IF(OR(S79=\"\",U79=\"\"),\"\",IF(SUM(S79+U79)>=24,\"\",L79-K79))",
+    "cached": null
+  },
+  {
+    "addr": "X79",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y79",
+    "f": "IF(OR(S79=\"\",U79=\"\",W79=\"\"),\"\",IF(SUM(S79+U79+W79)>=24,\"\",P79-O79))",
+    "cached": null
+  },
+  {
+    "addr": "Z79",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA79",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB79",
+    "f": "IF(CIS!$H78=\"\",\"\",CIS!$H78)",
+    "cached": null
+  },
+  {
+    "addr": "A80",
+    "f": "IF(CIS!$H79=\"\",\"\",IF(OR(CIS!$L79=\"\",CIS!$L79=\"S\"),\"\",CIS!$H79))",
+    "cached": null
+  },
+  {
+    "addr": "C80",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G80",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K80",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O80",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S80",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T80",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U80",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V80",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W80",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X80",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y80",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z80",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA80",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB80",
+    "f": "IF(CIS!$H79=\"\",\"\",CIS!$H79)",
+    "cached": null
+  },
+  {
+    "addr": "A81",
+    "f": "IF(CIS!$H80=\"\",\"\",IF(OR(CIS!$L80=\"\",CIS!$L80=\"S\"),\"\",CIS!$H80))",
+    "cached": null
+  },
+  {
+    "addr": "C81",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G81",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K81",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O81",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S81",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T81",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U81",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V81",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W81",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X81",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y81",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z81",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA81",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB81",
+    "f": "IF(CIS!$H80=\"\",\"\",CIS!$H80)",
+    "cached": null
+  },
+  {
+    "addr": "A82",
+    "f": "IF(CIS!$H81=\"\",\"\",IF(OR(CIS!$L81=\"\",CIS!$L81=\"S\"),\"\",CIS!$H81))",
+    "cached": null
+  },
+  {
+    "addr": "C82",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G82",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K82",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O82",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S82",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T82",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U82",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V82",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W82",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X82",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y82",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z82",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA82",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB82",
+    "f": "IF(CIS!$H81=\"\",\"\",CIS!$H81)",
+    "cached": null
+  },
+  {
+    "addr": "A83",
+    "f": "IF(CIS!$H82=\"\",\"\",IF(OR(CIS!$L82=\"\",CIS!$L82=\"S\"),\"\",CIS!$H82))",
+    "cached": null
+  },
+  {
+    "addr": "C83",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G83",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K83",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O83",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S83",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T83",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U83",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V83",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W83",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X83",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y83",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z83",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA83",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB83",
+    "f": "IF(CIS!$H82=\"\",\"\",CIS!$H82)",
+    "cached": null
+  },
+  {
+    "addr": "A84",
+    "f": "IF(CIS!$H83=\"\",\"\",IF(OR(CIS!$L83=\"\",CIS!$L83=\"S\"),\"\",CIS!$H83))",
+    "cached": null
+  },
+  {
+    "addr": "C84",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G84",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K84",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O84",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S84",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T84",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U84",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V84",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W84",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X84",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y84",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z84",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA84",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB84",
+    "f": "IF(CIS!$H83=\"\",\"\",CIS!$H83)",
+    "cached": null
+  },
+  {
+    "addr": "A85",
+    "f": "IF(CIS!$H84=\"\",\"\",IF(OR(CIS!$L84=\"\",CIS!$L84=\"S\"),\"\",CIS!$H84))",
+    "cached": null
+  },
+  {
+    "addr": "C85",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G85",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K85",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O85",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S85",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T85",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U85",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V85",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W85",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X85",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y85",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z85",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA85",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB85",
+    "f": "IF(CIS!$H84=\"\",\"\",CIS!$H84)",
+    "cached": null
+  },
+  {
+    "addr": "A86",
+    "f": "IF(CIS!$H85=\"\",\"\",IF(OR(CIS!$L85=\"\",CIS!$L85=\"S\"),\"\",CIS!$H85))",
+    "cached": null
+  },
+  {
+    "addr": "C86",
+    "f": "{shared ref=None si=16}",
+    "cached": null
+  },
+  {
+    "addr": "G86",
+    "f": "{shared ref=None si=17}",
+    "cached": null
+  },
+  {
+    "addr": "K86",
+    "f": "{shared ref=None si=18}",
+    "cached": null
+  },
+  {
+    "addr": "O86",
+    "f": "{shared ref=None si=19}",
+    "cached": null
+  },
+  {
+    "addr": "S86",
+    "f": "{shared ref=None si=25}",
+    "cached": null
+  },
+  {
+    "addr": "T86",
+    "f": "{shared ref=None si=20}",
+    "cached": "0"
+  },
+  {
+    "addr": "U86",
+    "f": "{shared ref=None si=26}",
+    "cached": null
+  },
+  {
+    "addr": "V86",
+    "f": "{shared ref=None si=21}",
+    "cached": "0"
+  },
+  {
+    "addr": "W86",
+    "f": "{shared ref=None si=27}",
+    "cached": null
+  },
+  {
+    "addr": "X86",
+    "f": "{shared ref=None si=22}",
+    "cached": "0"
+  },
+  {
+    "addr": "Y86",
+    "f": "{shared ref=None si=28}",
+    "cached": null
+  },
+  {
+    "addr": "Z86",
+    "f": "{shared ref=None si=23}",
+    "cached": "0"
+  },
+  {
+    "addr": "AA86",
+    "f": "{shared ref=None si=24}",
+    "cached": null
+  },
+  {
+    "addr": "AB86",
+    "f": "IF(CIS!$H85=\"\",\"\",CIS!$H85)",
+    "cached": null
+  }
+]

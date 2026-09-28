@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}PI Summary Report{% endblock %}
+{% block content %}
+<h1>PI Summary Report</h1>
+<p class="lede">Consolidated phosphorus index assessment for all fields in your plan. Scores and application methods are displayed below.</p>
+
+<div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--muted); padding: 1rem; background: #fafafa; border: 1px solid var(--line);">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+    <div>
+      <p><strong>Printed on:</strong> <span id="print-date"></span></p>
+      <p><strong>Client Name:</strong> {{ plan.farm_name or "—" }}</p>
+      <p><strong>Planner:</strong> {{ plan.planner_name or "—" }}</p>
+    </div>
+    <div>
+      <p><strong>Date:</strong> {{ plan.date or "—" }}</p>
+      <p><strong>Location:</strong> {{ plan.county or "—" }}</p>
+      <p><strong>Rainfall:</strong> {{ plan.rainfall_class or "—" }}</p>
+    </div>
+  </div>
+</div>
+
+{% if plan.pi_fields %}
+  <div style="overflow-x: auto; margin-bottom: 1rem;">
+    <table class="pi-report" style="font-size: 0.75rem; width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: var(--maroon); color: #fff;">
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 2rem;">No.</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 10rem;">LMU or Fields</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 8rem;">Crop</th>
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 5rem;">Slope</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 8rem;">Runoff Curve</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 8rem;">Soil Test P Level</th>
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 8rem;">Inorganic P2O5 Rate</th>
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 8rem;">Organic P2O5 Rate</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 10rem;">Inorganic Method & Timing</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 10rem;">Organic Method & Timing</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 10rem;">Proximity to Stream</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 8rem;">Runoff Class</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 8rem;">Soil Erosion</th>
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 8rem; font-weight: bold;">Total Points</th>
+          <th style="padding: 0.4rem; text-align: left; border: 1px solid #999; min-width: 10rem;">P Runoff Potential</th>
+          <th style="padding: 0.4rem; text-align: center; border: 1px solid #999; min-width: 8rem;">Soil Test Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in plan.pi_fields %}
+          <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd;">{{ loop.index }}</td>
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">{{ row.lmu or "—" }}</td>
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">{{ row.crop or "—" }}</td>
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd;">{{ row.slope or "—" }}</td>
+            
+            <!-- Runoff Curve (from PI factors) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">
+              {% set runoff = row.factors|selectattr('key', 'equalto', 'runoff')|first %}
+              {{ runoff.choice if runoff else "—" }}
+            </td>
+            
+            <!-- Soil Test P Level (from PI factors) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">
+              {% set soil_p = row.factors|selectattr('key', 'equalto', 'soil_test_p')|first %}
+              {{ soil_p.choice if soil_p else "—" }}
+            </td>
+            
+            <!-- Inorganic P2O5 Rate (to be filled) -->
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd; background: #fafafa;">—</td>
+            
+            <!-- Organic P2O5 Rate (to be filled) -->
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd; background: #fafafa;">—</td>
+            
+            <!-- Inorganic Method & Timing (to be filled) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd; background: #fafafa;">—</td>
+            
+            <!-- Organic Method & Timing (to be filled) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd; background: #fafafa;">—</td>
+            
+            <!-- Proximity to Stream (to be filled) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd; background: #fafafa;">—</td>
+            
+            <!-- Runoff Class (from PI factors) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">
+              {% set runoff_class = row.factors|selectattr('key', 'equalto', 'runoff_class')|first %}
+              {{ runoff_class.choice if runoff_class else "—" }}
+            </td>
+            
+            <!-- Soil Erosion (from PI factors) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">
+              {% set erosion = row.factors|selectattr('key', 'equalto', 'erosion')|first %}
+              {{ erosion.choice if erosion else "—" }}
+            </td>
+            
+            <!-- Total Index Points (calculated) -->
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd; font-weight: bold; background: #fffacd;">{{ row.total }}</td>
+            
+            <!-- P Runoff Potential (classification) -->
+            <td style="padding: 0.4rem; border: 1px solid #ddd;">{{ row.classification }}</td>
+            
+            <!-- Soil Test Date (to be filled) -->
+            <td style="padding: 0.4rem; text-align: center; border: 1px solid #ddd; background: #fafafa;">—</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">Cells with light gray background will be populated as you complete other sections of the plan. You can print this report for your records.</p>
+{% else %}
+  <div style="padding: 2rem; background: #fafafa; border: 1px solid var(--line); text-align: center;">
+    <p style="color: var(--muted); margin: 0;">No fields scored yet. <a href="/plan/pi">Go to Phosphorus Index Evaluation</a> to score your first field.</p>
+  </div>
+{% endif %}
+
+<div class="actions">
+  <button type="button" onclick="window.print()" class="btn">Print Report</button>
+  <a class="btn secondary" href="/plan/manure">Continue to Nutrients</a>
+</div>
+
+<script>
+  // Set the "Printed on" date to today
+  document.getElementById('print-date').textContent = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+</script>
+{% endblock %}

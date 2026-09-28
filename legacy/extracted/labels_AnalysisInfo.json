@@ -1,0 +1,198 @@
+[
+  {
+    "addr": "A2",
+    "v": "Enter Data as Requested"
+  },
+  {
+    "addr": "A3",
+    "v": "Effluent / Manure Analysis Data"
+  },
+  {
+    "addr": "A4",
+    "v": "What will be Applied to Fields on this Farm?"
+  },
+  {
+    "addr": "D4",
+    "v": "(Must use dropdown box)"
+  },
+  {
+    "addr": "G4",
+    "v": "Beef Feedlot Waste Storage Pond"
+  },
+  {
+    "addr": "J4",
+    "v": "Beef Feedlot Solids"
+  },
+  {
+    "addr": "A5",
+    "v": "Effluent Information:"
+  },
+  {
+    "addr": "F5",
+    "v": "Yes"
+  },
+  {
+    "addr": "G5",
+    "v": "Dairy Lagoon "
+  },
+  {
+    "addr": "J5",
+    "v": "Dairy Lagoon Sludge Solid"
+  },
+  {
+    "addr": "A6",
+    "v": "Date of Analysis:"
+  },
+  {
+    "addr": "F6",
+    "v": "No"
+  },
+  {
+    "addr": "G6",
+    "v": "Dairy Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "J6",
+    "v": "Dairy Solids"
+  },
+  {
+    "addr": "A7",
+    "v": "Manure Source:"
+  },
+  {
+    "addr": "D7",
+    "v": "(Must use dropdown box)"
+  },
+  {
+    "addr": "G7",
+    "v": "Dairy Storage Pond (Agitated)"
+  },
+  {
+    "addr": "J7",
+    "v": "Layer Lagoon Sludge Solid"
+  },
+  {
+    "addr": "A8",
+    "v": "Nitrogen % From Analysis:"
+  },
+  {
+    "addr": "G8",
+    "v": "Dairy Storage Pond (Not Agitated)"
+  },
+  {
+    "addr": "J8",
+    "v": "Layer Solids"
+  },
+  {
+    "addr": "A9",
+    "v": "Phosphorus % From  Analysis:"
+  },
+  {
+    "addr": "G9",
+    "v": "Layer Lagoon"
+  },
+  {
+    "addr": "J9",
+    "v": "Swine Lagoon Sludge Solid"
+  },
+  {
+    "addr": "A10",
+    "v": "Potassium % From Analysis:"
+  },
+  {
+    "addr": "G10",
+    "v": "Layer Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "J10",
+    "v": "Swine Solids"
+  },
+  {
+    "addr": "A11",
+    "v": "Moisture % From  Analysis:                                       (100 - % Dry Matter on Analysis)"
+  },
+  {
+    "addr": "D11",
+    "v": "Moisture use: 99.5%, for lagoon effluent, Layer scraped 70%, 97% storage pond effluent and 91% swine (slats) respectively, if not reported on analysis.  Liquid sludge ranges 83 - 92% moisture or less. Consult testing lab to determine if it "
+  },
+  {
+    "addr": "G11",
+    "v": "Layer Storage Pond (Agitated)"
+  },
+  {
+    "addr": "J11",
+    "v": "Other Solids"
+  },
+  {
+    "addr": "A12",
+    "v": "Manure / Solids Information:"
+  },
+  {
+    "addr": "G12",
+    "v": "Layer Undercage Scraped"
+  },
+  {
+    "addr": "A13",
+    "v": "Date of Analysis:"
+  },
+  {
+    "addr": "G13",
+    "v": "Swine (Slats)"
+  },
+  {
+    "addr": "A14",
+    "v": "Manure Source:"
+  },
+  {
+    "addr": "D14",
+    "v": "(Must use dropdown box)"
+  },
+  {
+    "addr": "G14",
+    "v": "Swine Lagoon "
+  },
+  {
+    "addr": "A15",
+    "v": "Nitrogen % From  Analysis:"
+  },
+  {
+    "addr": "G15",
+    "v": "Swine Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "J15",
+    "v": "Both Effluent and Solids"
+  },
+  {
+    "addr": "A16",
+    "v": "Phosphorus % From Analysis:"
+  },
+  {
+    "addr": "G16",
+    "v": "Swine Storage Pond (Agitated)"
+  },
+  {
+    "addr": "J16",
+    "v": "Solids Only"
+  },
+  {
+    "addr": "A17",
+    "v": "Potassium % From  Analysis:"
+  },
+  {
+    "addr": "G17",
+    "v": "Other Effluent"
+  },
+  {
+    "addr": "J17",
+    "v": "Effluent Only"
+  },
+  {
+    "addr": "A18",
+    "v": "Moisture % From  Analysis:                                       (100 - % Dry Matter on Analysis)"
+  },
+  {
+    "addr": "D18",
+    "v": "Use 45% moisture for Beef feedlot, 35% for Dairy solids, 82% for swine if not reported on analysis.  Solid sludge ranges 63 - 81% moisture or less. Consult testing lab to determine if it is run as a liquid or a solid."
+  }
+]

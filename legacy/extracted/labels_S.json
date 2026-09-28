@@ -1,0 +1,630 @@
+[
+  {
+    "addr": "B1",
+    "v": "LITTER"
+  },
+  {
+    "addr": "F1",
+    "v": "CAKE"
+  },
+  {
+    "addr": "L1",
+    "v": "Both"
+  },
+  {
+    "addr": "A2",
+    "v": "Type"
+  },
+  {
+    "addr": "B2",
+    "v": "Pounds litter /bird /flock"
+  },
+  {
+    "addr": "D2",
+    "v": "P2O5"
+  },
+  {
+    "addr": "E2",
+    "v": "K2O"
+  },
+  {
+    "addr": "F2",
+    "v": "Pounds litter /lb bird /flock"
+  },
+  {
+    "addr": "H2",
+    "v": "P2O5"
+  },
+  {
+    "addr": "I2",
+    "v": "K2O"
+  },
+  {
+    "addr": "J2",
+    "v": "CAKE"
+  },
+  {
+    "addr": "K2",
+    "v": "Source"
+  },
+  {
+    "addr": "L2",
+    "v": "Pounds litter /lb bird /flock"
+  },
+  {
+    "addr": "N2",
+    "v": "P2O5"
+  },
+  {
+    "addr": "O2",
+    "v": "K2O"
+  },
+  {
+    "addr": "P2",
+    "v": "Both"
+  },
+  {
+    "addr": "A3",
+    "v": "Breeder"
+  },
+  {
+    "addr": "B3",
+    "v": "35"
+  },
+  {
+    "addr": "A4",
+    "v": "Broiler"
+  },
+  {
+    "addr": "K4",
+    "v": "TAMU study"
+  },
+  {
+    "addr": "Q4",
+    "v": "Litter numbers are in lb/lb bird/flock"
+  },
+  {
+    "addr": "A5",
+    "v": "Brooder Turkey"
+  },
+  {
+    "addr": "A6",
+    "v": "Light Breeder"
+  },
+  {
+    "addr": "B6",
+    "v": "18"
+  },
+  {
+    "addr": "A7",
+    "v": "Heavy Broiler"
+  },
+  {
+    "addr": "K7",
+    "v": "Modified based on TAMU study"
+  },
+  {
+    "addr": "Q7",
+    "v": "These numbers are in lb/lb bird/flock"
+  },
+  {
+    "addr": "A8",
+    "v": "Heavy Turkey"
+  },
+  {
+    "addr": "B8",
+    "v": "18.2"
+  },
+  {
+    "addr": "A9",
+    "v": "Laying Hen"
+  },
+  {
+    "addr": "B9",
+    "v": "50"
+  },
+  {
+    "addr": "A10",
+    "v": "Light Turkey"
+  },
+  {
+    "addr": "B10",
+    "v": "7.7"
+  },
+  {
+    "addr": "A11",
+    "v": "Med. Turkey"
+  },
+  {
+    "addr": "B11",
+    "v": "12.95"
+  },
+  {
+    "addr": "A12",
+    "v": "Pullet "
+  },
+  {
+    "addr": "A13",
+    "v": "Roaster"
+  },
+  {
+    "addr": "B13",
+    "v": "2.9"
+  },
+  {
+    "addr": "D16",
+    "v": "P2O5"
+  },
+  {
+    "addr": "E16",
+    "v": "K2O"
+  },
+  {
+    "addr": "C17",
+    "v": "Includes 20% application loss"
+  },
+  {
+    "addr": "F17",
+    "v": "Source liquid"
+  },
+  {
+    "addr": "A18",
+    "v": "Beef Feedlot Waste Storage Pond"
+  },
+  {
+    "addr": "B18",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F18",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G18",
+    "v": " (solids @ 45% moisture)"
+  },
+  {
+    "addr": "A19",
+    "v": "Dairy Lagoon "
+  },
+  {
+    "addr": "B19",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F19",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G19",
+    "v": "(anaerobic lagoon)"
+  },
+  {
+    "addr": "A20",
+    "v": "Dairy Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "B20",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F20",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G20",
+    "v": "Range on dairy lagoon sludge N (3 to 42), P2O5 (2 to 64), K2O (2 to 20)"
+  },
+  {
+    "addr": "A21",
+    "v": "Dairy Storage Pond (Agitated)"
+  },
+  {
+    "addr": "B21",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F21",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G21",
+    "v": "(Flush water recycled) Range on dairy storage pond N (8 to 50), P2O5 (0.22 to 38), K2O 0.7 to 50)"
+  },
+  {
+    "addr": "A22",
+    "v": "Dairy Storage Pond (Not Agitated)"
+  },
+  {
+    "addr": "B22",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F22",
+    "v": "Est."
+  },
+  {
+    "addr": "A23",
+    "v": "Layer Lagoon"
+  },
+  {
+    "addr": "B23",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F23",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G23",
+    "v": "(anaerobic lagoon)"
+  },
+  {
+    "addr": "A24",
+    "v": "Layer Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "B24",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F24",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G24",
+    "v": "(anaerobic lagoon)"
+  },
+  {
+    "addr": "A25",
+    "v": "Layer Storage Pond (Agitated)"
+  },
+  {
+    "addr": "B25",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F25",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G25",
+    "v": "Flush water recycled"
+  },
+  {
+    "addr": "A26",
+    "v": "Layer Undercage Scraped"
+  },
+  {
+    "addr": "B26",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F26",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G26",
+    "v": "(70% moisture)"
+  },
+  {
+    "addr": "A27",
+    "v": "Other Effluent"
+  },
+  {
+    "addr": "B27",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "A28",
+    "v": "Swine (Slats)"
+  },
+  {
+    "addr": "B28",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F28",
+    "v": "NRCS"
+  },
+  {
+    "addr": "A29",
+    "v": "Swine Lagoon "
+  },
+  {
+    "addr": "B29",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F29",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G29",
+    "v": "(anaerobic lagoon)"
+  },
+  {
+    "addr": "A30",
+    "v": "Swine Lagoon Sludge Liquid"
+  },
+  {
+    "addr": "B30",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F30",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G30",
+    "v": "(anaerobic lagoon)"
+  },
+  {
+    "addr": "A31",
+    "v": "Swine Storage Pond (Agitated)"
+  },
+  {
+    "addr": "B31",
+    "v": "# / 1000 gal"
+  },
+  {
+    "addr": "F31",
+    "v": "NCSU"
+  },
+  {
+    "addr": "G31",
+    "v": "Flush water recycled"
+  },
+  {
+    "addr": "D34",
+    "v": "P2O5"
+  },
+  {
+    "addr": "E34",
+    "v": "K2O"
+  },
+  {
+    "addr": "C35",
+    "v": "Includes 20% application loss                     lb/ton"
+  },
+  {
+    "addr": "D35",
+    "v": "lb/ton"
+  },
+  {
+    "addr": "E35",
+    "v": "lb/ton"
+  },
+  {
+    "addr": "F35",
+    "v": "Source dry"
+  },
+  {
+    "addr": "A36",
+    "v": "Beef Feedlot Solids"
+  },
+  {
+    "addr": "F36",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G36",
+    "v": "(solids @ 45% moisture)"
+  },
+  {
+    "addr": "A37",
+    "v": "Dairy Lagoon Sludge Solid"
+  },
+  {
+    "addr": "F37",
+    "v": "est"
+  },
+  {
+    "addr": "G37",
+    "v": "81% moisture"
+  },
+  {
+    "addr": "A38",
+    "v": "Dairy Solids"
+  },
+  {
+    "addr": "F38",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G38",
+    "v": "(Solids @ 35% M)"
+  },
+  {
+    "addr": "A39",
+    "v": "Layer Lagoon Sludge Solid"
+  },
+  {
+    "addr": "F39",
+    "v": "est"
+  },
+  {
+    "addr": "G39",
+    "v": "71% moisture"
+  },
+  {
+    "addr": "A40",
+    "v": "Layer solids"
+  },
+  {
+    "addr": "F40",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G40",
+    "v": "(solids @ 65% M)"
+  },
+  {
+    "addr": "A41",
+    "v": "Other Solids"
+  },
+  {
+    "addr": "A42",
+    "v": "Swine Lagoon Sludge Solid"
+  },
+  {
+    "addr": "F42",
+    "v": "est"
+  },
+  {
+    "addr": "G42",
+    "v": "63% Moisture"
+  },
+  {
+    "addr": "A43",
+    "v": "Swine solids"
+  },
+  {
+    "addr": "F43",
+    "v": "TAMU"
+  },
+  {
+    "addr": "G43",
+    "v": "(solids @ 82% M)"
+  },
+  {
+    "addr": "D45",
+    "v": "P2O5"
+  },
+  {
+    "addr": "E45",
+    "v": "K2O"
+  },
+  {
+    "addr": "A46",
+    "v": "Lime Stablilized"
+  },
+  {
+    "addr": "A47",
+    "v": "Other"
+  },
+  {
+    "addr": "A48",
+    "v": "1=1"
+  },
+  {
+    "addr": "B48",
+    "v": "4=2"
+  },
+  {
+    "addr": "C48",
+    "v": "12=3"
+  },
+  {
+    "addr": "D48",
+    "v": "13=4"
+  },
+  {
+    "addr": "E48",
+    "v": "14=5"
+  },
+  {
+    "addr": "F48",
+    "v": "15=6"
+  },
+  {
+    "addr": "G48",
+    "v": "16=7"
+  },
+  {
+    "addr": "H48",
+    "v": "17=8"
+  },
+  {
+    "addr": "I48",
+    "v": "18=9"
+  },
+  {
+    "addr": "J48",
+    "v": "25=10"
+  },
+  {
+    "addr": "K48",
+    "v": "26=11"
+  },
+  {
+    "addr": "C49",
+    "v": "Max. Appl. Broiler Cake Only"
+  },
+  {
+    "addr": "I49",
+    "v": "Max. Appl. Broiler Both Cake and Litter"
+  },
+  {
+    "addr": "B50",
+    "v": "Solids                                                                                            Max. P using P runoff potential (<200/350 ppm) not to exceed N"
+  },
+  {
+    "addr": "C50",
+    "v": "Solids           Max. P using P runoff potential (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "D50",
+    "v": "Max. P using P runoff potential (<200/350 ppm) not to exceed N"
+  },
+  {
+    "addr": "E50",
+    "v": "Max. P using P runoff potential (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "F50",
+    "v": "Liquids              Max. P using P runoff potential (<200/350 ppm) not to exceed N"
+  },
+  {
+    "addr": "G50",
+    "v": "Liquids           Max. P using P runoff potential (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "H50",
+    "v": "Solids           Max. P                   (>= 500 ppm)                      not to exceed N Removal Rate"
+  },
+  {
+    "addr": "I50",
+    "v": "Liquids           Max. P                  (>= 500 ppm)                 not to exceed N Removal Rate"
+  },
+  {
+    "addr": "J50",
+    "v": "Max. P using P runoff potential (<200/350 ppm) not to exceed N"
+  },
+  {
+    "addr": "K50",
+    "v": "Max. P using P runoff potential (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "L50",
+    "v": "Liquids               TMDL Max. P; 1X P removal (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "M50",
+    "v": "Solids               TMDL Max. P; 1X P removal (>=200/350 ppm) not to exceed N Removal Rate"
+  },
+  {
+    "addr": "N50",
+    "v": "Solids NMP Max for biennial application"
+  },
+  {
+    "addr": "A1414",
+    "v": "Dead birds will be collected daily and reduced to ash by use of an approved poultry incinerator.  The poultry incinerator will be operated in accordance with the manufacturer's recommendations and appropriate state regulations.  The small a"
+  },
+  {
+    "addr": "A1422",
+    "v": "Dead birds will be collected daily and deposited in approved poultry freezer units.  Frozen dead birds will be collected regularly by the integrator.  Sufficient number of freezer units will be installed to accomodate mortality losses."
+  },
+  {
+    "addr": "A1427",
+    "v": "Dead birds will be collected daily and deposited into an approved composting facility.  Contact the local Soil and Water Conservation District or USDA/NRCS office for design specifications for approved composters.  Land application of compo"
+  },
+  {
+    "addr": "A1435",
+    "v": "Dead birds will be collected daily and deposited into a varmint-proof receptacle to prevent odor, leakage, or spillage.  Dead birds may not be stored in the receptacles for more than 72 hours as per TCEQ rules before being transported to a "
+  },
+  {
+    "addr": "A1443",
+    "v": "Dead birds will be collected daily and deposited into a varmint-proof receptacle to prevent odor, leakage, or spillage.  Dead birds may not be stored in the receptacles for more than 72 hours before being transported to a plant for processi"
+  }
+]

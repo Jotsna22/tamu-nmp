@@ -1,0 +1,730 @@
+[
+  {
+    "addr": "A2",
+    "v": "Use the Cover Type, Hydrologic Condition and Hydrologic Group to get the Curve Number.  Go down to the Second Table and use the Curve Number and % Slope of the Field to get the Runoff Class"
+  },
+  {
+    "addr": "A3",
+    "v": "Partial Listing of Curve Numbers 1/"
+  },
+  {
+    "addr": "A4",
+    "v": "Cover Type"
+  },
+  {
+    "addr": "B4",
+    "v": "Hydrologic Condition 2/"
+  },
+  {
+    "addr": "C4",
+    "v": "Soil Hydrologic Group"
+  },
+  {
+    "addr": "A6",
+    "v": "Pasture"
+  },
+  {
+    "addr": "B6",
+    "v": "poor"
+  },
+  {
+    "addr": "C6",
+    "v": "68"
+  },
+  {
+    "addr": "D6",
+    "v": "79"
+  },
+  {
+    "addr": "E6",
+    "v": "86"
+  },
+  {
+    "addr": "F6",
+    "v": "89"
+  },
+  {
+    "addr": "H6",
+    "v": "1/  All curve numbers shown assume average runoff conditions. "
+  },
+  {
+    "addr": "B7",
+    "v": "fair"
+  },
+  {
+    "addr": "C7",
+    "v": "49"
+  },
+  {
+    "addr": "D7",
+    "v": "69"
+  },
+  {
+    "addr": "E7",
+    "v": "79"
+  },
+  {
+    "addr": "F7",
+    "v": "84"
+  },
+  {
+    "addr": "H7",
+    "v": "Refer to Texas NRCS Engineering Technical Note - Hydrology, No. 210-18-TX5"
+  },
+  {
+    "addr": "B8",
+    "v": "good"
+  },
+  {
+    "addr": "C8",
+    "v": "39"
+  },
+  {
+    "addr": "D8",
+    "v": "61"
+  },
+  {
+    "addr": "E8",
+    "v": "74"
+  },
+  {
+    "addr": "F8",
+    "v": "80"
+  },
+  {
+    "addr": "H8",
+    "v": "Estimating Runoff for Conservation Practices - 10/90 "
+  },
+  {
+    "addr": "A9",
+    "v": "3/ Hayland not grazed"
+  },
+  {
+    "addr": "C9",
+    "v": "30"
+  },
+  {
+    "addr": "D9",
+    "v": "58"
+  },
+  {
+    "addr": "E9",
+    "v": "71"
+  },
+  {
+    "addr": "F9",
+    "v": "78"
+  },
+  {
+    "addr": "H9",
+    "v": "for information on runoff curve numbers."
+  },
+  {
+    "addr": "A10",
+    "v": "Fallow - bare soil"
+  },
+  {
+    "addr": "C10",
+    "v": "77"
+  },
+  {
+    "addr": "D10",
+    "v": "86"
+  },
+  {
+    "addr": "E10",
+    "v": "91"
+  },
+  {
+    "addr": "F10",
+    "v": "94"
+  },
+  {
+    "addr": "A11",
+    "v": "Fallow w/crop residue (CR)"
+  },
+  {
+    "addr": "B11",
+    "v": "poor"
+  },
+  {
+    "addr": "C11",
+    "v": "76"
+  },
+  {
+    "addr": "D11",
+    "v": "85"
+  },
+  {
+    "addr": "E11",
+    "v": "90"
+  },
+  {
+    "addr": "F11",
+    "v": "93"
+  },
+  {
+    "addr": "H11",
+    "v": "2/ For pasture the hydrologic condition is interpreted as follows:"
+  },
+  {
+    "addr": "B12",
+    "v": "good"
+  },
+  {
+    "addr": "C12",
+    "v": "74"
+  },
+  {
+    "addr": "D12",
+    "v": "83"
+  },
+  {
+    "addr": "E12",
+    "v": "88"
+  },
+  {
+    "addr": "F12",
+    "v": "90"
+  },
+  {
+    "addr": "H12",
+    "v": "Poor:"
+  },
+  {
+    "addr": "I12",
+    "v": "<50% ground cover or heavily grazed with no mulch"
+  },
+  {
+    "addr": "A13",
+    "v": "Row Crop - Straight Row "
+  },
+  {
+    "addr": "B13",
+    "v": "poor"
+  },
+  {
+    "addr": "C13",
+    "v": "72"
+  },
+  {
+    "addr": "D13",
+    "v": "81"
+  },
+  {
+    "addr": "E13",
+    "v": "88"
+  },
+  {
+    "addr": "F13",
+    "v": "91"
+  },
+  {
+    "addr": "H13",
+    "v": "Fair:"
+  },
+  {
+    "addr": "I13",
+    "v": "50 - 70% ground cover not heavily grazed"
+  },
+  {
+    "addr": "B14",
+    "v": "good"
+  },
+  {
+    "addr": "C14",
+    "v": "67"
+  },
+  {
+    "addr": "D14",
+    "v": "78"
+  },
+  {
+    "addr": "E14",
+    "v": "85"
+  },
+  {
+    "addr": "F14",
+    "v": "89"
+  },
+  {
+    "addr": "H14",
+    "v": "Good:"
+  },
+  {
+    "addr": "I14",
+    "v": ">70% ground cover and lightly or occasionally grazed"
+  },
+  {
+    "addr": "A15",
+    "v": "Row Crop -               Straight Row + CR"
+  },
+  {
+    "addr": "B15",
+    "v": "poor"
+  },
+  {
+    "addr": "C15",
+    "v": "71"
+  },
+  {
+    "addr": "D15",
+    "v": "80"
+  },
+  {
+    "addr": "E15",
+    "v": "87"
+  },
+  {
+    "addr": "F15",
+    "v": "90"
+  },
+  {
+    "addr": "H15",
+    "v": "2/ For cropland the hydrologic condition is based on a combination of factors that"
+  },
+  {
+    "addr": "B16",
+    "v": "good"
+  },
+  {
+    "addr": "C16",
+    "v": "64"
+  },
+  {
+    "addr": "D16",
+    "v": "75"
+  },
+  {
+    "addr": "E16",
+    "v": "82"
+  },
+  {
+    "addr": "F16",
+    "v": "85"
+  },
+  {
+    "addr": "H16",
+    "v": "effect infiltration and runoff."
+  },
+  {
+    "addr": "A17",
+    "v": "Row crops contoured & terraced"
+  },
+  {
+    "addr": "B17",
+    "v": "poor"
+  },
+  {
+    "addr": "C17",
+    "v": "66"
+  },
+  {
+    "addr": "D17",
+    "v": "74"
+  },
+  {
+    "addr": "E17",
+    "v": "80"
+  },
+  {
+    "addr": "F17",
+    "v": "82"
+  },
+  {
+    "addr": "H17",
+    "v": "a)"
+  },
+  {
+    "addr": "I17",
+    "v": "Density and canopy of vegetative areas"
+  },
+  {
+    "addr": "B18",
+    "v": "good"
+  },
+  {
+    "addr": "C18",
+    "v": "62"
+  },
+  {
+    "addr": "D18",
+    "v": "71"
+  },
+  {
+    "addr": "E18",
+    "v": "78"
+  },
+  {
+    "addr": "F18",
+    "v": "81"
+  },
+  {
+    "addr": "H18",
+    "v": "b)"
+  },
+  {
+    "addr": "I18",
+    "v": "Amount of year-round cover"
+  },
+  {
+    "addr": "A19",
+    "v": "Small grain - Straight Row "
+  },
+  {
+    "addr": "B19",
+    "v": "poor"
+  },
+  {
+    "addr": "C19",
+    "v": "65"
+  },
+  {
+    "addr": "D19",
+    "v": "76"
+  },
+  {
+    "addr": "E19",
+    "v": "84"
+  },
+  {
+    "addr": "F19",
+    "v": "88"
+  },
+  {
+    "addr": "H19",
+    "v": "c)"
+  },
+  {
+    "addr": "I19",
+    "v": "Amount of grass or close seeded crops in the rotation"
+  },
+  {
+    "addr": "B20",
+    "v": "good"
+  },
+  {
+    "addr": "C20",
+    "v": "63"
+  },
+  {
+    "addr": "D20",
+    "v": "75"
+  },
+  {
+    "addr": "E20",
+    "v": "83"
+  },
+  {
+    "addr": "F20",
+    "v": "87"
+  },
+  {
+    "addr": "H20",
+    "v": "d)"
+  },
+  {
+    "addr": "I20",
+    "v": "Percent residue cover (good > or = 20%)"
+  },
+  {
+    "addr": "A21",
+    "v": "Small grain -               Straight Row + CR "
+  },
+  {
+    "addr": "B21",
+    "v": "poor"
+  },
+  {
+    "addr": "C21",
+    "v": "64"
+  },
+  {
+    "addr": "D21",
+    "v": "75"
+  },
+  {
+    "addr": "E21",
+    "v": "83"
+  },
+  {
+    "addr": "F21",
+    "v": "86"
+  },
+  {
+    "addr": "H21",
+    "v": "e)"
+  },
+  {
+    "addr": "I21",
+    "v": "Degree of surface roughness"
+  },
+  {
+    "addr": "B22",
+    "v": "good"
+  },
+  {
+    "addr": "C22",
+    "v": "60"
+  },
+  {
+    "addr": "D22",
+    "v": "72"
+  },
+  {
+    "addr": "E22",
+    "v": "80"
+  },
+  {
+    "addr": "F22",
+    "v": "84"
+  },
+  {
+    "addr": "H22",
+    "v": "Poor:"
+  },
+  {
+    "addr": "I22",
+    "v": "Factors impair infiltration and tend to increase runoff."
+  },
+  {
+    "addr": "A23",
+    "v": "Small grain - Contoured and terraced "
+  },
+  {
+    "addr": "B23",
+    "v": "poor"
+  },
+  {
+    "addr": "C23",
+    "v": "61"
+  },
+  {
+    "addr": "D23",
+    "v": "72"
+  },
+  {
+    "addr": "E23",
+    "v": "79"
+  },
+  {
+    "addr": "F23",
+    "v": "82"
+  },
+  {
+    "addr": "H23",
+    "v": "Good:"
+  },
+  {
+    "addr": "I23",
+    "v": "Factors encourage average or better infiltration and"
+  },
+  {
+    "addr": "B24",
+    "v": "good"
+  },
+  {
+    "addr": "C24",
+    "v": "59"
+  },
+  {
+    "addr": "D24",
+    "v": "70"
+  },
+  {
+    "addr": "E24",
+    "v": "78"
+  },
+  {
+    "addr": "F24",
+    "v": "81"
+  },
+  {
+    "addr": "I24",
+    "v": "tend to decrease runoff."
+  },
+  {
+    "addr": "A25",
+    "v": "Drilled or broadcast legumes, rotational meadow - contoured & terraced"
+  },
+  {
+    "addr": "B25",
+    "v": "poor"
+  },
+  {
+    "addr": "C25",
+    "v": "63"
+  },
+  {
+    "addr": "D25",
+    "v": "73"
+  },
+  {
+    "addr": "E25",
+    "v": "80"
+  },
+  {
+    "addr": "F25",
+    "v": "83"
+  },
+  {
+    "addr": "H25",
+    "v": "3/ The term \"Meadow\" appears in the referenced document, this"
+  },
+  {
+    "addr": "B26",
+    "v": "good"
+  },
+  {
+    "addr": "C26",
+    "v": "51"
+  },
+  {
+    "addr": "D26",
+    "v": "67"
+  },
+  {
+    "addr": "E26",
+    "v": "76"
+  },
+  {
+    "addr": "F26",
+    "v": "80"
+  },
+  {
+    "addr": "I26",
+    "v": "term should be considered equivalent to the Hayland."
+  },
+  {
+    "addr": "A28",
+    "v": "Runoff Class Based on Field Slope and Runoff Curve Number"
+  },
+  {
+    "addr": "A29",
+    "v": "Slope %"
+  },
+  {
+    "addr": "C29",
+    "v": "         Runoff Curve Number"
+  },
+  {
+    "addr": "B30",
+    "v": "<50"
+  },
+  {
+    "addr": "C30",
+    "v": "50 to 60"
+  },
+  {
+    "addr": "D30",
+    "v": ">60 - 70"
+  },
+  {
+    "addr": "E30",
+    "v": ">70 to 80"
+  },
+  {
+    "addr": "F30",
+    "v": "> 80"
+  },
+  {
+    "addr": "A31",
+    "v": "< 1"
+  },
+  {
+    "addr": "A32",
+    "v": "1 to 2"
+  },
+  {
+    "addr": "D32",
+    "v": "VL"
+  },
+  {
+    "addr": "A33",
+    "v": "> 2 to 4"
+  },
+  {
+    "addr": "A34",
+    "v": "> 4 to 8"
+  },
+  {
+    "addr": "C34",
+    "v": "VL"
+  },
+  {
+    "addr": "F34",
+    "v": "VH"
+  },
+  {
+    "addr": "A35",
+    "v": "> 8 to 16"
+  },
+  {
+    "addr": "B35",
+    "v": "VL"
+  },
+  {
+    "addr": "E35",
+    "v": "VH"
+  },
+  {
+    "addr": "F35",
+    "v": "VH"
+  },
+  {
+    "addr": "A36",
+    "v": "> 16"
+  },
+  {
+    "addr": "B36",
+    "v": "VL"
+  },
+  {
+    "addr": "E36",
+    "v": "VH"
+  },
+  {
+    "addr": "F36",
+    "v": "VH"
+  },
+  {
+    "addr": "A38",
+    "v": "Reference: "
+  },
+  {
+    "addr": "A39",
+    "v": "Texas NRCS Engineering Technical Note - Hydrology, No. 210-18-TX5"
+  },
+  {
+    "addr": "A40",
+    "v": "Estimating Runoff for Conservation Practices - 10/90 "
+  },
+  {
+    "addr": "A41",
+    "v": "for information on runoff curve numbers."
+  },
+  {
+    "addr": "B43",
+    "v": "N = Negligible"
+  },
+  {
+    "addr": "B44",
+    "v": "VL = Very Low"
+  },
+  {
+    "addr": "B45",
+    "v": "L = Low"
+  },
+  {
+    "addr": "B46",
+    "v": "M = Moderate"
+  },
+  {
+    "addr": "B47",
+    "v": "H = High"
+  },
+  {
+    "addr": "B48",
+    "v": "VH = Very High"
+  }
+]

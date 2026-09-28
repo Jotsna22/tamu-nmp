@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}General Data{% endblock %}
+{% block content %}
+<h1>General Data</h1>
+<p class="lede">Every entry here is carried through to the rest of the plan. Your county sets the 30-year average rainfall, which decides whether your fields are scored on the East or West Texas Phosphorus Index.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+  <label>Date</label>
+  <input name="date" value="{{ plan.date }}" />
+
+  <h2 class="form-head">Farm</h2>
+  <label>Farm Name</label>
+  <input name="farm_name" value="{{ plan.farm_name }}" />
+  <label>Farm 911 Street Address</label>
+  <input name="farm_address" value="{{ plan.farm_address }}" />
+  <div class="row">
+    <div>
+      <label>Farm City, State</label>
+      <input name="farm_city_state" value="{{ plan.farm_city_state }}" />
+    </div>
+    <div>
+      <label>Farm Phone Number(s)</label>
+      <input name="farm_phone" value="{{ plan.farm_phone }}" />
+    </div>
+  </div>
+
+  <h2 class="form-head">Owner</h2>
+  <label>Owner</label>
+  <input name="owner" value="{{ plan.owner }}" />
+  <label>Owner Address</label>
+  <input name="owner_address" value="{{ plan.owner_address }}" />
+  <label>Owner Address</label>
+  <input name="owner_address2" value="{{ plan.owner_address2 }}" />
+  <label>Owner Phone Number(s)</label>
+  <input name="owner_phone" value="{{ plan.owner_phone }}" />
+
+  <h2 class="form-head">Operator</h2>
+  <p class="note">If there is no separate operator, leave these four lines blank.</p>
+  <label>Operator</label>
+  <input name="operator" value="{{ plan.operator }}" />
+  <label>Operator Address</label>
+  <input name="operator_address" value="{{ plan.operator_address }}" />
+  <label>Operator Address</label>
+  <input name="operator_address2" value="{{ plan.operator_address2 }}" />
+  <label>Operator Phone Number(s)</label>
+  <input name="operator_phone" value="{{ plan.operator_phone }}" />
+
+  <h2 class="form-head">Planner</h2>
+  <div class="row">
+    <div>
+      <label>Planner&rsquo;s Name</label>
+      <input name="planner_name" value="{{ plan.planner_name }}" />
+    </div>
+    <div>
+      <label>Your Position</label>
+      <input name="planner_position" value="{{ plan.planner_position }}" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Certificate Number</label>
+      <input name="certificate_number" value="{{ plan.certificate_number }}" />
+    </div>
+    <div>
+      <label>Expiration Date</label>
+      <input name="expiration_date" value="{{ plan.expiration_date }}" />
+    </div>
+  </div>
+  <label>Your Employer</label>
+  <input name="employer" value="{{ plan.employer }}" />
+  <label>Your Mailing Address</label>
+  <input name="planner_mailing" value="{{ plan.planner_mailing }}" />
+  <div class="row">
+    <div>
+      <label>Your Town, ST, Zip</label>
+      <input name="planner_city" value="{{ plan.planner_city }}" />
+    </div>
+    <div>
+      <label>Phone Number</label>
+      <input name="planner_phone" value="{{ plan.planner_phone }}" />
+    </div>
+  </div>
+
+  <h2 class="form-head">Land and plan type</h2>
+  <div class="row">
+    <div>
+      <label>County in which the Land is located <span class="req-hint">(must use the drop down menu)</span></label>
+      <select name="county" required>
+        <option value="">Select county</option>
+        {% for c in counties %}
+          <option value="{{ c }}" {% if plan.county == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Type of Nutrient Plan <span class="req-hint">(must use the drop down menu)</span></label>
+      <select name="waste_type" required>
+        <option value="">Select plan type</option>
+        {% for w in waste_types %}
+          <option value="{{ w }}" {% if plan.waste_type == w %}selected{% endif %}>{{ w }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Is this plan in a TMDL watershed for nutrients?</label>
+      <select name="tmdl">
+        <option value=""></option>
+        <option value="Yes" {% if plan.tmdl == 'Yes' %}selected{% endif %}>Yes</option>
+        <option value="No" {% if plan.tmdl == 'No' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+    <div>
+      <label>Is any field PERMITTED by TCEQ?</label>
+      <select name="tceq_permitted" id="tceq_permitted">
+        <option value=""></option>
+        <option value="Yes" {% if plan.tceq_permitted == 'Yes' %}selected{% endif %}>Yes</option>
+        <option value="No" {% if plan.tceq_permitted == 'No' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+  </div>
+  <p class="note">A TMDL watershed is one TCEQ has designated as impaired due to agricultural non-point source nutrients or organics.</p>
+  <div id="permit_row" {% if plan.tceq_permitted != 'Yes' %}hidden{% endif %}>
+    <label>Permit #</label>
+    <input name="permit_number" value="{{ plan.permit_number }}" />
+  </div>
+  {% if rainfall %}
+    <p class="note">Rainfall for {{ plan.county }}: {{ rainfall }} &rarr; {{ region|upper }} Texas Phosphorus Index.</p>
+  {% endif %}
+  <div class="actions">
+    <button type="submit">Next Entry</button>
+    <a class="btn ghost" href="/">Back to Opening Page</a>
+  </div>
+</form>
+<script>
+  // General!A31 shows the Permit # label only when B30 = "Yes"
+  document.getElementById('tceq_permitted').addEventListener('change', function (e) {
+    document.getElementById('permit_row').hidden = e.target.value !== 'Yes';
+  });
+</script>
+{% endblock %}

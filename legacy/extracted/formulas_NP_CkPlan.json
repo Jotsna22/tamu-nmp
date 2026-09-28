@@ -1,0 +1,142 @@
+[
+  {
+    "addr": "G1",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "H1",
+    "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$28=\"Other AFO-CAFO Waste Plan\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7)))",
+    "cached": null
+  },
+  {
+    "addr": "Q1",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "R1",
+    "f": "NP_CkPlan!$H$1",
+    "cached": null
+  },
+  {
+    "addr": "Z1",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "AA1",
+    "f": "NP_CkPlan!$H$1",
+    "cached": null
+  },
+  {
+    "addr": "B2",
+    "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+    "cached": null
+  },
+  {
+    "addr": "E34",
+    "f": "IF(General!$B$28<>\"Dry Poultry\",\"\",General!B27)",
+    "cached": null
+  },
+  {
+    "addr": "C48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "H48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "K48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "Q48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "U48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "AA48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "G49",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "H49",
+    "f": "ChickenPlan!$H$1",
+    "cached": null
+  },
+  {
+    "addr": "Q49",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "R49",
+    "f": "NP_CkPlan!H1",
+    "cached": null
+  },
+  {
+    "addr": "Z49",
+    "f": "ChickenPlan!$G$1",
+    "cached": null
+  },
+  {
+    "addr": "AA49",
+    "f": "NP_CkPlan!$H$1",
+    "cached": null
+  },
+  {
+    "addr": "V86",
+    "f": "IF(General!$B$28=\"Dry Poultry\",General!$B$19,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "AA86",
+    "f": "IF(General!$B$28=\"Dry Poultry\",NOW(),\"\")",
+    "cached": null
+  },
+  {
+    "addr": "C96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "H96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "K96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "Q96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "U96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "AA96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  }
+]

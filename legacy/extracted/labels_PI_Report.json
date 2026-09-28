@@ -1,0 +1,382 @@
+[
+  {
+    "addr": "A2",
+    "v": "PI Summary Report"
+  },
+  {
+    "addr": "B3",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "D3",
+    "v": "This plan is based on:"
+  },
+  {
+    "addr": "B4",
+    "v": "Client Name:"
+  },
+  {
+    "addr": "N4",
+    "v": "Date:"
+  },
+  {
+    "addr": "B5",
+    "v": "Planner:"
+  },
+  {
+    "addr": "N5",
+    "v": "Location:"
+  },
+  {
+    "addr": "N6",
+    "v": "Rainfall:"
+  },
+  {
+    "addr": "A7",
+    "v": "Do Not delete data in this column when editing"
+  },
+  {
+    "addr": "B7",
+    "v": "LMU or Fields"
+  },
+  {
+    "addr": "C7",
+    "v": "Crop"
+  },
+  {
+    "addr": "D7",
+    "v": "Slope"
+  },
+  {
+    "addr": "E7",
+    "v": "Runoff Curve"
+  },
+  {
+    "addr": "F7",
+    "v": "Soil Test P Level"
+  },
+  {
+    "addr": "G7",
+    "v": "Inorganic P2O5      Appl Rate"
+  },
+  {
+    "addr": "H7",
+    "v": "Organic P2O5 Appl Rate"
+  },
+  {
+    "addr": "I7",
+    "v": "Inorganic Method & Timing"
+  },
+  {
+    "addr": "J7",
+    "v": "Organic Method & Timing"
+  },
+  {
+    "addr": "K7",
+    "v": "Proximity of Appl to Named Stream"
+  },
+  {
+    "addr": "L7",
+    "v": "Runoff Class"
+  },
+  {
+    "addr": "M7",
+    "v": "Soil Erosion"
+  },
+  {
+    "addr": "N7",
+    "v": "Total Index Points"
+  },
+  {
+    "addr": "O7",
+    "v": "P Runoff Potential"
+  },
+  {
+    "addr": "P7",
+    "v": "Soil Test Date:"
+  },
+  {
+    "addr": "A17",
+    "v": "10"
+  },
+  {
+    "addr": "A18",
+    "v": "11"
+  },
+  {
+    "addr": "A19",
+    "v": "12"
+  },
+  {
+    "addr": "A20",
+    "v": "13"
+  },
+  {
+    "addr": "A21",
+    "v": "14"
+  },
+  {
+    "addr": "A22",
+    "v": "15"
+  },
+  {
+    "addr": "A23",
+    "v": "16"
+  },
+  {
+    "addr": "A24",
+    "v": "17"
+  },
+  {
+    "addr": "A25",
+    "v": "18"
+  },
+  {
+    "addr": "A26",
+    "v": "19"
+  },
+  {
+    "addr": "A27",
+    "v": "20"
+  },
+  {
+    "addr": "A28",
+    "v": "21"
+  },
+  {
+    "addr": "A29",
+    "v": "22"
+  },
+  {
+    "addr": "A30",
+    "v": "23"
+  },
+  {
+    "addr": "A31",
+    "v": "24"
+  },
+  {
+    "addr": "A32",
+    "v": "25"
+  },
+  {
+    "addr": "A33",
+    "v": "26"
+  },
+  {
+    "addr": "A34",
+    "v": "27"
+  },
+  {
+    "addr": "A35",
+    "v": "28"
+  },
+  {
+    "addr": "A36",
+    "v": "29"
+  },
+  {
+    "addr": "A37",
+    "v": "30"
+  },
+  {
+    "addr": "A38",
+    "v": "31"
+  },
+  {
+    "addr": "A39",
+    "v": "32"
+  },
+  {
+    "addr": "A40",
+    "v": "33"
+  },
+  {
+    "addr": "A41",
+    "v": "34"
+  },
+  {
+    "addr": "A42",
+    "v": "35"
+  },
+  {
+    "addr": "A43",
+    "v": "36"
+  },
+  {
+    "addr": "A44",
+    "v": "37"
+  },
+  {
+    "addr": "A45",
+    "v": "38"
+  },
+  {
+    "addr": "A46",
+    "v": "39"
+  },
+  {
+    "addr": "A47",
+    "v": "40"
+  },
+  {
+    "addr": "A48",
+    "v": "41"
+  },
+  {
+    "addr": "A49",
+    "v": "42"
+  },
+  {
+    "addr": "A50",
+    "v": "43"
+  },
+  {
+    "addr": "A51",
+    "v": "44"
+  },
+  {
+    "addr": "A52",
+    "v": "45"
+  },
+  {
+    "addr": "A53",
+    "v": "46"
+  },
+  {
+    "addr": "A54",
+    "v": "47"
+  },
+  {
+    "addr": "A55",
+    "v": "48"
+  },
+  {
+    "addr": "A56",
+    "v": "49"
+  },
+  {
+    "addr": "A57",
+    "v": "50"
+  },
+  {
+    "addr": "A58",
+    "v": "51"
+  },
+  {
+    "addr": "A59",
+    "v": "52"
+  },
+  {
+    "addr": "A60",
+    "v": "53"
+  },
+  {
+    "addr": "A61",
+    "v": "54"
+  },
+  {
+    "addr": "A62",
+    "v": "55"
+  },
+  {
+    "addr": "A63",
+    "v": "56"
+  },
+  {
+    "addr": "A64",
+    "v": "57"
+  },
+  {
+    "addr": "A65",
+    "v": "58"
+  },
+  {
+    "addr": "A66",
+    "v": "59"
+  },
+  {
+    "addr": "A67",
+    "v": "60"
+  },
+  {
+    "addr": "A68",
+    "v": "61"
+  },
+  {
+    "addr": "A69",
+    "v": "62"
+  },
+  {
+    "addr": "A70",
+    "v": "63"
+  },
+  {
+    "addr": "A71",
+    "v": "64"
+  },
+  {
+    "addr": "A72",
+    "v": "65"
+  },
+  {
+    "addr": "A73",
+    "v": "66"
+  },
+  {
+    "addr": "A74",
+    "v": "67"
+  },
+  {
+    "addr": "A75",
+    "v": "68"
+  },
+  {
+    "addr": "A76",
+    "v": "69"
+  },
+  {
+    "addr": "A77",
+    "v": "70"
+  },
+  {
+    "addr": "A78",
+    "v": "71"
+  },
+  {
+    "addr": "A79",
+    "v": "72"
+  },
+  {
+    "addr": "A80",
+    "v": "73"
+  },
+  {
+    "addr": "A81",
+    "v": "74"
+  },
+  {
+    "addr": "A82",
+    "v": "75"
+  },
+  {
+    "addr": "A83",
+    "v": "76"
+  },
+  {
+    "addr": "A84",
+    "v": "77"
+  },
+  {
+    "addr": "A85",
+    "v": "78"
+  },
+  {
+    "addr": "A86",
+    "v": "79"
+  },
+  {
+    "addr": "A87",
+    "v": "80"
+  }
+]

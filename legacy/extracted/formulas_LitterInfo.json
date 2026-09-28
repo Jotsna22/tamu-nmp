@@ -1,0 +1,127 @@
+[
+  {
+    "addr": "C1",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "E2",
+    "f": "General!$B$28",
+    "cached": "0"
+  },
+  {
+    "addr": "F4",
+    "f": "IF(S!A3=\"\",\"\",S!A3)",
+    "cached": "Breeder"
+  },
+  {
+    "addr": "F5",
+    "f": "IF(S!A4=\"\",\"\",S!A4)",
+    "cached": "Broiler"
+  },
+  {
+    "addr": "C6",
+    "f": "IF($B$13=\"Yes\",\"      (must use dropdown box)\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F6",
+    "f": "IF(S!A5=\"\",\"\",S!A5)",
+    "cached": "Brooder Turkey"
+  },
+  {
+    "addr": "E7",
+    "f": "IF($B$6=\"Yes\",\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F7",
+    "f": "IF(S!A6=\"\",\"\",S!A6)",
+    "cached": "Light Breeder"
+  },
+  {
+    "addr": "E8",
+    "f": "IF($B$6=\"Yes\",\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F8",
+    "f": "IF(S!A7=\"\",\"\",S!A7)",
+    "cached": "Heavy Broiler"
+  },
+  {
+    "addr": "E9",
+    "f": "IF($B$6=\"Yes\",\"n/a\",\"\")",
+    "cached": null
+  },
+  {
+    "addr": "F9",
+    "f": "IF(S!A8=\"\",\"\",S!A8)",
+    "cached": "Heavy Turkey"
+  },
+  {
+    "addr": "F10",
+    "f": "IF(S!A9=\"\",\"\",S!A9)",
+    "cached": "Laying Hen"
+  },
+  {
+    "addr": "B11",
+    "f": "SUM(100-B10)",
+    "cached": "100"
+  },
+  {
+    "addr": "F11",
+    "f": "IF(S!A10=\"\",\"\",S!A10)",
+    "cached": "Light Turkey"
+  },
+  {
+    "addr": "F12",
+    "f": "IF(S!A11=\"\",\"\",S!A11)",
+    "cached": "Med. Turkey"
+  },
+  {
+    "addr": "F13",
+    "f": "IF(S!A12=\"\",\"\",S!A12)",
+    "cached": "Pullet "
+  },
+  {
+    "addr": "F14",
+    "f": "IF(S!A13=\"\",\"\",S!A13)",
+    "cached": "Roaster"
+  },
+  {
+    "addr": "E17",
+    "f": "E7",
+    "cached": null
+  },
+  {
+    "addr": "E18",
+    "f": "E8",
+    "cached": null
+  },
+  {
+    "addr": "E19",
+    "f": "E9",
+    "cached": null
+  },
+  {
+    "addr": "E20",
+    "f": "IF($B$16=\"\",\"\",IF($B$16=\"No\",55,\"\"))",
+    "cached": null
+  },
+  {
+    "addr": "B21",
+    "f": "SUM(100-B20)",
+    "cached": "100"
+  },
+  {
+    "addr": "E21",
+    "f": "IF($B$16=\"\",\"\",IF(B16=\"Yes\",\"\",SUM(100-E20)))",
+    "cached": null
+  },
+  {
+    "addr": "E22",
+    "f": "IF($B$16=\"\",\"\",IF($B$16=\"No\",0,\"\"))",
+    "cached": null
+  }
+]

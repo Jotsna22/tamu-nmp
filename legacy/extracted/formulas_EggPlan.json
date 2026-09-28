@@ -1,0 +1,227 @@
+[
+  {
+    "addr": "F1",
+    "f": "IF(General!$B$31=\"\",\"\",\"Permit #:\")",
+    "cached": null
+  },
+  {
+    "addr": "G1",
+    "f": "IF(General!$B$28=\"\",\"\",IF(General!$B$31<>\"\",General!$B$31,General!$B$7))",
+    "cached": null
+  },
+  {
+    "addr": "O1",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "P1",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "Y1",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "Z1",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "AH1",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "AI1",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "AQ1",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "AR1",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "B2",
+    "f": "IF(General!$B$30<>\"Yes\",\"\",\"This Nutrient Management Plan has fields that meet NUPs requirements.\")",
+    "cached": null
+  },
+  {
+    "addr": "E34",
+    "f": "IF(General!$B$28=\"Egg Operation\",General!$B$27,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "AM38",
+    "f": "IF(General!$B$28=\"Egg Operation\",General!$B$19,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "AR38",
+    "f": "IF(General!$B$28=\"Egg Operation\",NOW(),\"\")",
+    "cached": null
+  },
+  {
+    "addr": "D41",
+    "f": "IF(General!$B$28=\"Egg Operation\",AFOInfo!$B$4,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "B43",
+    "f": "IF(General!$B$28=\"Egg Operation\",AFOInfo!$B$6,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "G43",
+    "f": "IF(General!$B$28=\"Egg Operation\",AFOInfo!$B$7,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "E44",
+    "f": "IF(General!$B$28=\"Egg Operation\",AFOInfo!$B$8,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "G44",
+    "f": "IF(General!$B$28=\"Egg Operation\",AFOInfo!$B$9,\"\")",
+    "cached": null
+  },
+  {
+    "addr": "C48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "G48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "J48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "P48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "T48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "Z48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "AC48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "AI48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "AL48",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "AR48",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "F49",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "G49",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "O49",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "P49",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "Y49",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "Z49",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "AH49",
+    "f": "$F$1",
+    "cached": null
+  },
+  {
+    "addr": "AI49",
+    "f": "$G$1",
+    "cached": null
+  },
+  {
+    "addr": "C96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "G96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "J96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "P96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "T96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "Z96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  },
+  {
+    "addr": "AC96",
+    "f": "NOW()",
+    "cached": "41872.362031481483"
+  },
+  {
+    "addr": "AI96",
+    "f": "CONCATENATE(Welcome!$G$13,\" \",Welcome!$H$15,Welcome!$I$15)",
+    "cached": "590 Organic Nutrient Management Plan V 5.0"
+  }
+]

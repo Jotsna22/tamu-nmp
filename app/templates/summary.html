@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Plan summary{% endblock %}
+{% block content %}
+<h1>Plan summary</h1>
+<p class="lede">Cover-sheet view of what you have entered. Printed CNMP tables (Tables / ChickenPlan / WetPlan / DryPlan) still calculate in Excel; destination below is the sheet the VBA would have opened.</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Operation</h2>
+    <table>
+      <tr><th>Farm</th><td>{{ plan.farm_name or "—" }}</td></tr>
+      <tr><th>Owner</th><td>{{ plan.owner or "—" }}</td></tr>
+      <tr><th>County</th><td>{{ plan.county or "—" }}</td></tr>
+      <tr><th>Rainfall class</th><td>{{ rainfall or "—" }}</td></tr>
+      <tr><th>P Index region</th><td>{{ region or "—" }}</td></tr>
+      <tr><th>Plan type</th><td>{{ plan.waste_type or "—" }}</td></tr>
+      <tr><th>TMDL</th><td>{{ plan.tmdl or "—" }}</td></tr>
+      <tr><th>TCEQ permit</th><td>{{ plan.permit_number or plan.tceq_permitted or "—" }}</td></tr>
+      <tr><th>Excel destination sheet</th><td><strong>{{ destination or "—" }}</strong></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Still in Excel (next SDLC increment)</h2>
+    <p>These sheets hold the remaining rate math (VLOOKUP + nested IF, ~20k formulas):</p>
+    <table>
+      <tr><th>Sheet</th><th>Formulas</th></tr>
+      <tr><td>S (590 standard / S_Crops link)</td><td>16,816</td></tr>
+      <tr><td>Tables</td><td>8,247</td></tr>
+      <tr><td>AdjSolids</td><td>4,189</td></tr>
+      <tr><td>ChickenPlan</td><td>3,906</td></tr>
+      <tr><td>AdjEff</td><td>2,918</td></tr>
+      <tr><td>AWC</td><td>1,204</td></tr>
+      <tr><td>CIS (crops)</td><td>1,133</td></tr>
+    </table>
+  </div>
+</div>
+
+{% if plan.pi_fields %}
+  <h2>Posted P Index fields</h2>
+  <table>
+    <tr><th>Field</th><th>Crop</th><th>Points</th><th>Class</th></tr>
+    {% for row in plan.pi_fields %}
+      <tr>
+        <td>{{ row.lmu }}</td>
+        <td>{{ row.crop }}</td>
+        <td>{{ row.total }}</td>
+        <td>{{ row.classification }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+<div class="actions">
+  <a class="btn" href="/plan/general">Edit general data</a>
+  <form method="post" action="/reset"><button class="btn ghost" type="submit">Clear all data</button></form>
+</div>
+{% endblock %}

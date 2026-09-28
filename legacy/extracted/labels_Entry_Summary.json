@@ -1,0 +1,418 @@
+[
+  {
+    "addr": "A1",
+    "v": "590 Organic Nutrient Management Plan V_5.0_ Last Revised 9/10/12"
+  },
+  {
+    "addr": "B1",
+    "v": "General Data"
+  },
+  {
+    "addr": "A2",
+    "v": "Date :"
+  },
+  {
+    "addr": "A3",
+    "v": "Farmer Name :"
+  },
+  {
+    "addr": "A4",
+    "v": "County in which the Land is located :"
+  },
+  {
+    "addr": "A5",
+    "v": "Type of Waste Plan :"
+  },
+  {
+    "addr": "A6",
+    "v": "Is this plan in a TMDL watershed for nutrients?                        Yes or No :  "
+  },
+  {
+    "addr": "A7",
+    "v": "Is any field PERMITTED by TCEQ?                                             Yes or No :"
+  },
+  {
+    "addr": "A8",
+    "v": "Permit # :"
+  },
+  {
+    "addr": "A10",
+    "v": "All other entries on General Page appear on the Cover Page"
+  },
+  {
+    "addr": "B12",
+    "v": "Litter Information"
+  },
+  {
+    "addr": "A13",
+    "v": "Date of Litter Analysis :"
+  },
+  {
+    "addr": "A14",
+    "v": "Source of Litter :"
+  },
+  {
+    "addr": "A15",
+    "v": "Is this a new oper. with no litter or cake to test? :"
+  },
+  {
+    "addr": "A16",
+    "v": "Nitrogen % From Analysis :"
+  },
+  {
+    "addr": "A17",
+    "v": "Phosphorus % From Analysis :"
+  },
+  {
+    "addr": "A18",
+    "v": "Potassium % From Analysis :"
+  },
+  {
+    "addr": "A19",
+    "v": "Dry Matter % From Analysis :"
+  },
+  {
+    "addr": "A20",
+    "v": "Calculated Moisture % :"
+  },
+  {
+    "addr": "A21",
+    "v": "Tons of Litter Used for Feed :"
+  },
+  {
+    "addr": "A22",
+    "v": "Is this Farm a part of a Poultry Operation? :"
+  },
+  {
+    "addr": "B23",
+    "v": "Cake Information"
+  },
+  {
+    "addr": "A24",
+    "v": "Date of  CAKE Analysis :"
+  },
+  {
+    "addr": "A25",
+    "v": "Is Cake being applied to any field? :"
+  },
+  {
+    "addr": "A26",
+    "v": "Nitrogen % From Analysis :"
+  },
+  {
+    "addr": "A27",
+    "v": "Phosphorus % From Analysis :"
+  },
+  {
+    "addr": "A28",
+    "v": "Potassium % From Analysis :"
+  },
+  {
+    "addr": "A29",
+    "v": "Dry Matter % From Analysis :"
+  },
+  {
+    "addr": "A30",
+    "v": "Calculated Moisture % :"
+  },
+  {
+    "addr": "A31",
+    "v": "Tons of Litter Used for Feed :"
+  },
+  {
+    "addr": "B33",
+    "v": "Bird Information"
+  },
+  {
+    "addr": "A34",
+    "v": "Market Bird Weight:"
+  },
+  {
+    "addr": "A35",
+    "v": "Weeks per Batch:"
+  },
+  {
+    "addr": "A36",
+    "v": "Number Batches per yr.:"
+  },
+  {
+    "addr": "A37",
+    "v": "Number Winter Batches:"
+  },
+  {
+    "addr": "A38",
+    "v": "Number Summer Batches:"
+  },
+  {
+    "addr": "A39",
+    "v": "Number Days/yr Birds in Houses:"
+  },
+  {
+    "addr": "A40",
+    "v": "Average Mortality %:"
+  },
+  {
+    "addr": "A41",
+    "v": "Number of Houses:"
+  },
+  {
+    "addr": "A42",
+    "v": "Average Size of Houses:"
+  },
+  {
+    "addr": "A43",
+    "v": "Number Birds per House per Batch - Winter:"
+  },
+  {
+    "addr": "A44",
+    "v": "Number Birds per House per Batch - Summer:"
+  },
+  {
+    "addr": "A45",
+    "v": "Dead Bird Disposal Method:"
+  },
+  {
+    "addr": "A49",
+    "v": "This plan is based on:"
+  },
+  {
+    "addr": "A50",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "B51",
+    "v": "General Data"
+  },
+  {
+    "addr": "A52",
+    "v": "Date :"
+  },
+  {
+    "addr": "A53",
+    "v": "Farmer Name :"
+  },
+  {
+    "addr": "A54",
+    "v": "County in which the Land is located :"
+  },
+  {
+    "addr": "A55",
+    "v": "Type of Waste Plan :"
+  },
+  {
+    "addr": "A56",
+    "v": "Is this plan in a TMDL watershed for nutrients?                        Yes or No :  "
+  },
+  {
+    "addr": "A57",
+    "v": "Is any field PERMITTED by TCEQ?                                             Yes or No :"
+  },
+  {
+    "addr": "A58",
+    "v": "Permit # :"
+  },
+  {
+    "addr": "A60",
+    "v": "All other entries on General Page appear on the Cover Page"
+  },
+  {
+    "addr": "B62",
+    "v": "Animal Information"
+  },
+  {
+    "addr": "A63",
+    "v": "Plan Year :"
+  },
+  {
+    "addr": "A64",
+    "v": "Are you receiving waste from another producer? "
+  },
+  {
+    "addr": "A65",
+    "v": "Number of animals :"
+  },
+  {
+    "addr": "A66",
+    "v": "Approximate Weight :"
+  },
+  {
+    "addr": "A67",
+    "v": "Days per year in confinement :"
+  },
+  {
+    "addr": "A68",
+    "v": "Hours per day confined :"
+  },
+  {
+    "addr": "A69",
+    "v": "ACRE FEET of effluent to be irrigated* :"
+  },
+  {
+    "addr": "A70",
+    "v": "Estimated annual gallons of effluent to be irrigated/applied annually :"
+  },
+  {
+    "addr": "A71",
+    "v": "For effluent, do you want application rates shown in gallons or acre inches? :"
+  },
+  {
+    "addr": "A72",
+    "v": "Estimated Tons Solids to be Land Applied Annually (on or off site)* :"
+  },
+  {
+    "addr": "A73",
+    "v": "Is this the first Year of the AFO-CAFO Operation? :"
+  },
+  {
+    "addr": "B75",
+    "v": "Analysis Information"
+  },
+  {
+    "addr": "B77",
+    "v": "Effluent Information"
+  },
+  {
+    "addr": "A78",
+    "v": "Date of Analysis:"
+  },
+  {
+    "addr": "A79",
+    "v": "Manure Source:"
+  },
+  {
+    "addr": "A80",
+    "v": "Nitrogen % From Analysis:"
+  },
+  {
+    "addr": "A81",
+    "v": "Phosphorus % From  Analysis:"
+  },
+  {
+    "addr": "A82",
+    "v": "Potassium % From Analysis:"
+  },
+  {
+    "addr": "A83",
+    "v": "Moisture % From  Analysis:"
+  },
+  {
+    "addr": "B87",
+    "v": "Manure / Solids Information"
+  },
+  {
+    "addr": "A89",
+    "v": "Date of Analysis:"
+  },
+  {
+    "addr": "A90",
+    "v": "Manure Source:"
+  },
+  {
+    "addr": "A91",
+    "v": "Nitrogen % From  Analysis:"
+  },
+  {
+    "addr": "A92",
+    "v": "Phosphorus % From Analysis:"
+  },
+  {
+    "addr": "A93",
+    "v": "Potassium % From  Analysis:"
+  },
+  {
+    "addr": "A94",
+    "v": "Moisture % From  Analysis:"
+  },
+  {
+    "addr": "A95",
+    "v": "What will be Applied to Fields on this Farm?"
+  },
+  {
+    "addr": "A96",
+    "v": "Is this Farm part of an AFO-CAFO?"
+  },
+  {
+    "addr": "A98",
+    "v": "This plan is based on:"
+  },
+  {
+    "addr": "A99",
+    "v": "Printed on:"
+  },
+  {
+    "addr": "B101",
+    "v": "General Data"
+  },
+  {
+    "addr": "A102",
+    "v": "Date :"
+  },
+  {
+    "addr": "A103",
+    "v": "Farmer Name :"
+  },
+  {
+    "addr": "A104",
+    "v": "County in which the Land is located :"
+  },
+  {
+    "addr": "A105",
+    "v": "Type of Waste Plan :"
+  },
+  {
+    "addr": "A106",
+    "v": "Is this plan in a TMDL watershed for nutrients?                        Yes or No :  "
+  },
+  {
+    "addr": "A107",
+    "v": "Is any field PERMITTED by TCEQ?                                             Yes or No :"
+  },
+  {
+    "addr": "A108",
+    "v": "Permit # :"
+  },
+  {
+    "addr": "A110",
+    "v": "All other entries on General Page appear on the Cover Page"
+  },
+  {
+    "addr": "B112",
+    "v": "Biosolids Information"
+  },
+  {
+    "addr": "A113",
+    "v": "Plan Year :"
+  },
+  {
+    "addr": "A114",
+    "v": "Biosolid Type :"
+  },
+  {
+    "addr": "A115",
+    "v": "Analysis Date:"
+  },
+  {
+    "addr": "A116",
+    "v": "Nitrogen % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A117",
+    "v": "Phosphorus % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A118",
+    "v": "Potassium % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A119",
+    "v": "Moisture % From Biosolids Analysis:"
+  },
+  {
+    "addr": "A129",
+    "v": "This plan is based on:"
+  },
+  {
+    "addr": "A130",
+    "v": "Printed on:"
+  }
+]

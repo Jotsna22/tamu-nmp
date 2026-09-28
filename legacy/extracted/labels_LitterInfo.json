@@ -1,0 +1,142 @@
+[
+  {
+    "addr": "A2",
+    "v": "Enter the Data as Requested"
+  },
+  {
+    "addr": "A3",
+    "v": "Litter Information"
+  },
+  {
+    "addr": "A4",
+    "v": "Date of Litter Analysis :"
+  },
+  {
+    "addr": "C4",
+    "v": "leave blank if new operation"
+  },
+  {
+    "addr": "D4",
+    "v": "Yes"
+  },
+  {
+    "addr": "A5",
+    "v": "Source of Litter :"
+  },
+  {
+    "addr": "C5",
+    "v": "      (must use dropdown box)"
+  },
+  {
+    "addr": "D5",
+    "v": "No"
+  },
+  {
+    "addr": "A6",
+    "v": "Is this a new oper. with no litter or cake to test? :"
+  },
+  {
+    "addr": "D6",
+    "v": "no chickens"
+  },
+  {
+    "addr": "A7",
+    "v": "Nitrogen % From Analysis :"
+  },
+  {
+    "addr": "C7",
+    "v": "leave blank if no litter applied"
+  },
+  {
+    "addr": "A8",
+    "v": "Phosphorus % From Analysis :"
+  },
+  {
+    "addr": "C8",
+    "v": "leave blank if no litter applied"
+  },
+  {
+    "addr": "A9",
+    "v": "Potassium % From Analysis :"
+  },
+  {
+    "addr": "C9",
+    "v": "leave blank if no litter applied"
+  },
+  {
+    "addr": "A10",
+    "v": "Dry Matter % From Analysis :"
+  },
+  {
+    "addr": "C10",
+    "v": "Use 75% if not reported on analysis"
+  },
+  {
+    "addr": "A11",
+    "v": "Calculated Moisture % :"
+  },
+  {
+    "addr": "A12",
+    "v": "Tons of Litter Used for Feed :"
+  },
+  {
+    "addr": "C12",
+    "v": "Use 0 if none"
+  },
+  {
+    "addr": "A13",
+    "v": "Is this Farm a part of a Poultry Operation? :"
+  },
+  {
+    "addr": "C13",
+    "v": "      (must use dropdown box)"
+  },
+  {
+    "addr": "A14",
+    "v": "Cake Information                                                                                                                                                                                                          "
+  },
+  {
+    "addr": "A15",
+    "v": "Date of  CAKE Analysis :"
+  },
+  {
+    "addr": "A16",
+    "v": "Is Cake being applied to any field? :"
+  },
+  {
+    "addr": "C16",
+    "v": "      (must use dropdown box)"
+  },
+  {
+    "addr": "A17",
+    "v": "Nitrogen % From Analysis :"
+  },
+  {
+    "addr": "A18",
+    "v": "Phosphorus % From Analysis :"
+  },
+  {
+    "addr": "A19",
+    "v": "Potassium % From Analysis :"
+  },
+  {
+    "addr": "A20",
+    "v": "Dry Matter % From Analysis :"
+  },
+  {
+    "addr": "C20",
+    "v": "Use 55% if not reported on analysis"
+  },
+  {
+    "addr": "A21",
+    "v": "Calculated Moisture % :"
+  },
+  {
+    "addr": "A22",
+    "v": "Tons of Litter Used for Feed :"
+  },
+  {
+    "addr": "C22",
+    "v": "Use 0 if none"
+  }
+]
