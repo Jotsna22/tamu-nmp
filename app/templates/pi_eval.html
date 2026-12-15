@@ -6,14 +6,7 @@
   <div class="pi-sheet">
     <div class="pi-sheet-title">
       <h1>PHOSPHORUS INDEX WORKSHEET for {{ region_label }}</h1>
-      <p class="pi-sheet-kicker">{{ table_title }}</p>
     </div>
-
-    <p class="pi-sheet-help">
-      Enter the Data Requested. For Runoff Curve Number and Runoff Class, consult the
-      <a href="/plan/runoff?from={{ from_key }}">Runoff</a> page.
-      When finished, POST to the PI Report and print the PI Report.
-    </p>
 
     {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
