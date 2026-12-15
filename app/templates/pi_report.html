@@ -54,9 +54,12 @@
 
   .header-row span {
     padding: 0.5rem 0;
-    border-bottom: 1px solid #999;
     font-size: 0.95rem;
     color: #555;
+  }
+
+  .header-row span.filled {
+    border-bottom: 1px solid #999;
   }
 
   .table-wrapper {
@@ -179,35 +182,45 @@
     <p>Nutrient Management Plan V 5.0 – Phosphorus Index Assessment</p>
   </div>
 
-  <!-- Header Information -->
+  <!-- Header Information: omit unfilled fields (no blank lines / underscores) -->
   <div class="report-header-info">
     <div>
       <div class="header-row">
         <strong>Printed on:</strong>
-        <span id="print-date"></span>
+        <span id="print-date" class="filled"></span>
       </div>
+      {% if plan.farm_name %}
       <div class="header-row">
         <strong>Client Name:</strong>
-        <span>{{ plan.farm_name or "" }}</span>
+        <span class="filled">{{ plan.farm_name }}</span>
       </div>
+      {% endif %}
+      {% if plan.planner_name %}
       <div class="header-row">
         <strong>Planner:</strong>
-        <span>{{ plan.planner_name or "" }}</span>
+        <span class="filled">{{ plan.planner_name }}</span>
       </div>
+      {% endif %}
     </div>
     <div>
+      {% if plan.date %}
       <div class="header-row">
         <strong>Report Date:</strong>
-        <span>{{ plan.date or "_______________" }}</span>
+        <span class="filled">{{ plan.date }}</span>
       </div>
+      {% endif %}
+      {% if plan.county %}
       <div class="header-row">
         <strong>Location:</strong>
-        <span>{{ plan.county or "_______________" }}</span>
+        <span class="filled">{{ plan.county }}</span>
       </div>
+      {% endif %}
+      {% if plan.rainfall_class %}
       <div class="header-row">
         <strong>Rainfall Zone:</strong>
-        <span>{{ plan.rainfall_class or "_______________" }}</span>
+        <span class="filled">{{ plan.rainfall_class }}</span>
       </div>
+      {% endif %}
     </div>
   </div>
 
