@@ -145,17 +145,6 @@ th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; colo
   text-align: center;
   text-transform: uppercase;
 }
-.pi-sheet-kicker {
-  margin: 0.2rem 0 0.75rem;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-.pi-sheet-help {
-  margin: 0 0 0.85rem;
-  font-size: 0.86rem;
-  line-height: 1.4;
-}
 .pi-meta-grid {
   width: 100%;
   border-collapse: collapse;

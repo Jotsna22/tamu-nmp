@@ -746,11 +746,6 @@ def _pi_page_context(region: str, current: dict[str, str], error=None, result=No
         "step": "pi",
         "region": region,
         "region_label": "East Texas" if east else "West Texas",
-        "table_title": (
-            "TABLE 1. PHOSPHORUS INDEX WORKSHEET FOR EAST TEXAS"
-            if east
-            else "TABLE 2. PHOSPHORUS INDEX WORKSHEET FOR WEST TEXAS"
-        ),
         "rainfall_hint": ">25.0 inches" if east else "<25.0 inches",
         "from_key": "pi_east" if east else "pi_west",
         "factors": factors_for_region(region),
