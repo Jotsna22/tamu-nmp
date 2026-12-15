@@ -183,45 +183,35 @@
     <p>Nutrient Management Plan V 5.0 – Phosphorus Index Assessment</p>
   </div>
 
-  <!-- Header Information: omit unfilled fields entirely (no blank rows / underlines) -->
+  <!-- Header Information: keep labels; show values only when filled (no blank underlines) -->
   <div class="report-header-info">
     <div>
       <div class="header-row">
         <strong>Printed on:</strong>
         <span id="print-date" class="filled"></span>
       </div>
-      {% if plan.farm_name %}
       <div class="header-row">
         <strong>Client Name:</strong>
-        <span class="filled">{{ plan.farm_name }}</span>
+        {% if plan.farm_name %}<span class="filled">{{ plan.farm_name }}</span>{% endif %}
       </div>
-      {% endif %}
-      {% if plan.planner_name %}
       <div class="header-row">
         <strong>Planner:</strong>
-        <span class="filled">{{ plan.planner_name }}</span>
+        {% if plan.planner_name %}<span class="filled">{{ plan.planner_name }}</span>{% endif %}
       </div>
-      {% endif %}
     </div>
     <div>
-      {% if plan.date %}
       <div class="header-row">
         <strong>Report Date:</strong>
-        <span class="filled">{{ plan.date }}</span>
+        {% if plan.date %}<span class="filled">{{ plan.date }}</span>{% endif %}
       </div>
-      {% endif %}
-      {% if plan.county %}
       <div class="header-row">
         <strong>Location:</strong>
-        <span class="filled">{{ plan.county }}</span>
+        {% if plan.county %}<span class="filled">{{ plan.county }}</span>{% endif %}
       </div>
-      {% endif %}
-      {% if plan.rainfall_class %}
       <div class="header-row">
         <strong>Rainfall Zone:</strong>
-        <span class="filled">{{ plan.rainfall_class }}</span>
+        {% if plan.rainfall_class %}<span class="filled">{{ plan.rainfall_class }}</span>{% endif %}
       </div>
-      {% endif %}
     </div>
   </div>
 
