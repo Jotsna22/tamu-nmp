@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}Nutrient Management Plan - Biosolids{% endblock %}
+{% block content %}
+<style>
+  .nmp-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .nmp-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .nmp-title h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+    color: #333;
+  }
+
+  .nmp-subtitle {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  .nmp-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-left: 4px solid #500000;
+    border-radius: 4px;
+  }
+
+  .nmp-section h2 {
+    margin: 0 0 1rem 0;
+    color: #500000;
+    font-size: 1.2rem;
+  }
+
+  .nmp-section p {
+    margin: 0.75rem 0;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .nmp-section ul {
+    margin: 1rem 0;
+    padding-left: 2rem;
+  }
+
+  .nmp-section li {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .info-box {
+    background: #fffcf7;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+  }
+
+  .signature-section {
+    margin: 3rem 0 0 0;
+    padding-top: 2rem;
+    border-top: 2px solid #ddd;
+  }
+
+  .signature-line {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    align-items: end;
+  }
+
+  .signature-line strong {
+    font-weight: 700;
+  }
+
+  .signature-blank {
+    border-bottom: 1px solid #333;
+    height: 30px;
+  }
+
+  .date-field {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .date-blank {
+    border-bottom: 1px solid #333;
+    width: 150px;
+    height: 25px;
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .page-break {
+    page-break-after: always;
+    margin: 3rem 0;
+    padding-bottom: 2rem;
+    border-bottom: 2px dashed #ccc;
+  }
+</style>
+
+<div class="nmp-container">
+  <!-- Page 1: Location and Purpose -->
+  <div class="nmp-title">
+    <h1>LOCATION AND PURPOSE OF THE PLAN</h1>
+    <p class="nmp-subtitle">590 Organic Nutrient Management Plan V 5.0</p>
+  </div>
+
+  <div class="nmp-section">
+    <p><strong>Located in:</strong> {{ plan.county or "_______________" }} County</p>
+  </div>
+
+  <div class="nmp-section">
+    <p>See plan map for location. The purpose of this plan is to outline the details of land application of biosolids on this land. This plan, when applied, will meet the requirements of the Natural Resources Conservation Service Nutrient Management Standard (590) and Waste Utilization Standard (633). When the appropriate land treatment practices needed to reduce runoff are fully implemented and maintained in each field the plan will provide the more comprehensive benefits of minimizing the effects of the land application of biosolids on the air, soil, water, and animal resources in and around the application area. Annual maximum application rates are determined using <strong>Table 2 & 2a</strong> depending on the current soil test P level and P index result for each field receiving biosolids.</p>
+  </div>
+
+  <div class="nmp-section">
+    <p><strong>Table 3</strong> provides an estimate of the nutrients removed in the harvested portion of the crop at the planned yield goal for hay, grain, and fiber crops. The values used for grazed crops are the estimated amount of nutrients taken up in the above ground portion of the plants.</p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Page 2: Nutrient Availability -->
+  <div class="nmp-title">
+    <h2>ESTIMATED NUTRIENT AVAILABILITY</h2>
+  </div>
+
+  <div class="nmp-section">
+    <p>Refer to <strong>Table 4</strong> for field specific maximum biosolids application rates. Values in <strong>Table 4</strong> are based on the data in <strong>Table 1</strong>. Application will be based on biosolids analysis. Applying biosolids at <strong>MAXIMUM</strong> rates shown in <strong>Table 4</strong> will result in a more rapid build-up of phosphorus than if applied at lower rates. Phosphorus will build up more rapidly on a pastured land than on a cultivated land. Soil testing is a much smaller amount of nutrients are removed from the farm by grazing animals. Biosolids may be applied to the same acreage every year, but if the soil test P level exceeds the critical level, or the Texas P Index result changes the rates of application will have to be reduced in accordance with Texas NRCS Nutrient Management Standard (590). This plan is valid only if the annual application of biosolids to the crops listed in <strong>Table 4</strong> does not exceed the per acre rates by more than 10%. If the yield of a crop does not meet the expected goal, the application rate should be adjusted accordingly the following year.</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>SUPPLEMENTAL NUTRIENTS TO MEET YIELD GOAL</h2>
+    <p><strong>Table 5</strong> shows the estimated amount of nutrients that are applied in pounds per acre for each field where biosolids are applied using actual rates shown in <strong>Table 4</strong>. Supplemental nutrient (N) and potassium (K2O) will be applied to achieve the yield goals noted in <strong>Table 5</strong>, when recommended based on soil analysis and the annual biosolids application does not meet the requirements as detailed in <strong>Table 5</strong>.</p>
+    <p>Deep soil sampling is recommended on application areas where loamy to clayey soils are present and biosolids have been applied previously. If this deep testing reveals accumulated nitrate N in the root zone, it should be deducted from any supplemental N to be applied to meet the planned yield goal. Sampling in 6 inch increments to a depth of 3 feet is sufficient for most crops.</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>ADJUSTMENTS TO APPLY LESS THAN THE MAXIMUM RATES</h2>
+    <p>In situations where more land is available than is needed to utilize the maximum application rate on each field, the application rates in <strong>Table 6</strong> can be reduced down to the level that does not exceed the amount of solids available. <strong>Table 7</strong> indicates the amount of nutrients provided and, if needed, the supplemental nutrients which must be applied when the application is based on these reduced rates. The amount of supplemental nutrients in <strong>Table 7</strong> are based on the actual amount of waste available rather than the maximum rate that "could" be applied.</p>
+    <p>The second line from the bottom of <strong>Table 6</strong> on the right has a box that will be "YES" or "NO". When the reduced rates uses all solids to be produced in a year, this box will be "Yes". If the percentages are too low, it will be "No". If "No", either more acreage is needed on which to apply the solids or the solids will need to be transported off-site.</p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Page 3: Filter Strips and Application -->
+  <div class="nmp-title">
+    <h2>FILTER STRIPS, ETC</h2>
+  </div>
+
+  <div class="nmp-section">
+    <p>Acres of biosolids exclusion zones are noted in <strong>Table 8</strong>. Location of buffers and other exclusion zones are found on the application area map.</p>
+    <p>Filter Strips will meet the Texas USDA/NRCS standard (393). A minimum 100 foot wide grassed and/or wooded buffer providing at least 70% ground cover will be maintained between the application area and all water courses, ponds, lakes, wetlands, etc.</p>
+    <p>Riparian Forested Buffers (if used) will meet the Texas USDA/NRCS Standard (391). When planned, a minimum 50 foot wide wooded buffer will be maintained between the application area and the edge of streams, creeks, rivers, etc. to protect water quality, decrease water temperature, improve aquatic organism habitat, reduce sediment and nutrient loading, and reduce erosion. Select harvesting within this zone may be done in accordance with guidelines of the Texas Forest Service. If the wooded buffer is only 50 feet wide, there must be a minimum 100 feet between biosolids application area and stream bank. Another vegetated buffer will be established or maintained to account for the remaining distance. Biosolids will not be applied within 100 feet of any waterway, stream, creek, pond, lake, or wetlands.</p>
+    <p>The minimum application distance from private or public wells will be 150 feet and 500 feet respectively. Private wells that are located within a field where biosolids are applied and are part of a center pivot irrigation system are exempt from the setback requirement. The minimum suggested application distance from schools, institutions, and densely populated residential, business, or similar development is 1000 feet.</p>
+    <p><em>Biosolids will not be applied to any buffer areas or any frequently flooded areas, as designated by county soil survey.</em></p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>PLANNED METHOD OF APPLICATION</h2>
+    <p>Biosolids may be surface applied uniformly, injected, or incorporated below the surface of the soil within the root zone of the planned crop. To reduce soil compaction, applications should only be made when soil conditions are favorable. Biosolids should not be spread if heavy rains are forecast to occur within 1 day of a proposed application date.</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>ODOR MANAGEMENT</h2>
+    <p>The following steps should be taken when spreading biosolids to reduce problems associated with odor.</p>
+    <ol>
+      <li>Avoid spreading biosolids when wind will blow odors toward populated areas.</li>
+      <li>Avoid spreading biosolids immediately before weekends or holidays, if people are likely to be engaged in nearby outdoor activities.</li>
+      <li>Avoid spreading biosolids near heavily traveled highways.</li>
+      <li>Make biosolids applications in the morning when the air is warming, rather than in the late afternoon.</li>
+    </ol>
+  </div>
+
+  <div class="nmp-section">
+    <h2>BIOSOLIDS TESTING</h2>
+    <p>If your biosolids application area is permitted by the Texas Commission on Environmental Quality (TCEQ), follow the sampling and testing requirements of your permit. For applications not permitted by TCEQ, the biosolids need to be analyzed for percent moisture, total nitrogen, total phosphorus, and total potassium.</p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Page 4: Storage and Sampling -->
+  <div class="nmp-title">
+    <h2>BIOSOLIDS STORAGE</h2>
+  </div>
+
+  <div class="nmp-section">
+    <p>Biosolids may be temporarily stockpiled and covered with durable plastic or other suitable tarp material. Stockpiled biosolids must be sited on suitable soil, geology, and topography to prevent contamination of waterways. Runoff from stockpiled biosolids must be retained on-site by use of berms or other adequate structures where there is potential for transport of biosolids into waterways.</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>COLLECTING SOIL SAMPLES FOR ANALYSIS</h2>
+    <p>If your biosolids application area is permitted by the Texas Commission on Environmental Quality (TCEQ), follow the sampling requirements of your permit. If application area is not regulated by TCEQ:</p>
+    <p>Collect a composite sample for each field (or area of similar soils and management not more than about 40 acres) comprised of 10 - 15 randomly selected cores. Each core should represent 0 - 6 inches below the surface. Thoroughly mix each set of core samples, and select about a pint of the mixture as the sample for analysis. Label each sample for the field that it represents. Request that the samples be analyzed for nitrate nitrogen, available phosphorus, potassium, sodium, magnesium, calcium, sulfur, boron, conductivity, and pH. Also note on the samples that they are from a biosolids application area.</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>SOIL ANALYSIS</h2>
+    <p>If your biosolids application area is permitted by the Texas Commission on Environmental Quality (TCEQ), follow the sampling requirements of your permit. If application area is not regulated by TCEQ:</p>
+    <p>A base line soil analysis will be completed for all areas to be used for biosolids application. The area will be tested every year that biosolids are applied to monitor P build up. If soil test values rise to a higher category, i.e., Low to Medium, contact the local Soil and Water Conservation District or USDA/NRCS office to revise the Waste Utilization Plan and to assist in development of a plan to reduce P in the field(s).</p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>RECORD KEEPING</h2>
+    <p>If your biosolids application area is permitted by the Texas Commission on Environmental Quality (TCEQ), follow the record keeping requirements of your permit. If application area is not regulated by TCEQ:</p>
+    <p>Detailed records should be maintained for all applications of biosolids for a period of at least 5 years. Records should include date, time, location, and amount of application; they could also include weather conditions, estimated wind speed and direction, etc. <strong>Keep all soil and biosolids analyses for the same period.</strong></p>
+  </div>
+
+  <div class="nmp-section">
+    <h2>OPERATION AND MAINTENANCE</h2>
+    <p>Application equipment should be maintained in good working order, and it should be calibrated at least once a year, so that the desired rate and amount of biosolids will be applied. Any changes in this system must be discussed with Texas Commission on Environmental Quality (TCEQ) prior to their initiation on permitted sites. If your site is not permitted by TCEQ, contact your local NRCS office for updates and assistance.</p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Page 5: Signature Page -->
+  <div class="nmp-title">
+    <h2>SIGNATURE PAGE</h2>
+  </div>
+
+  <div class="signature-section">
+    <div class="signature-line">
+      <div>
+        <strong>Plan Prepared by:</strong><br>
+        <span style="font-size: 0.9rem; color: #666;">{{ plan.planner_name or "Name" }}</span>
+      </div>
+      <div style="text-align: right;">
+        <strong>Date:</strong> {{ plan.date or "________" }}
+      </div>
+    </div>
+
+    <div class="signature-line">
+      <div>
+        <strong>Plan Approved by:</strong><br>
+        <span style="font-size: 0.9rem; color: #666;">___________________________</span>
+      </div>
+      <div style="text-align: right;">
+        <strong>Date:</strong> _______________
+      </div>
+    </div>
+
+    <div class="signature-line">
+      <div>
+        <strong>Producer Signature:</strong><br>
+        <span style="font-size: 0.9rem; color: #666;">___________________________</span>
+      </div>
+      <div style="text-align: right;">
+        <strong>Date:</strong> _______________
+      </div>
+    </div>
+
+    <div class="info-box">
+      <p><em>The producer's signature indicates that this plan has been discussed with him/her. If this plan is not signed by the producer, indicate how the plan was provided to the producer.</em></p>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 2rem 0; color: #999; font-size: 0.85rem;">
+    <p>Plan is based on: 590 Organic Nutrient Management Plan V 5.0</p>
+  </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="actions">
+  <button type="button" onclick="window.print()" class="btn">🖨️ Print NMP</button>
+  <a class="btn secondary" href="/plan/pi-report">← Back to PI Report</a>
+</div>
+
+{% endblock %}

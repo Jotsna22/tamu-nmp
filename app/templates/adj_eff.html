@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+{% block title %}Adjustment - Effluent Application{% endblock %}
+{% block content %}
+<style>
+  .page-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .page-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 1rem 0;
+    text-align: center;
+  }
+
+  .header-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .header-info strong {
+    color: #333;
+  }
+
+  .instruction-box {
+    background: #C6EFCE;
+    border: 2px solid #70AD47;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    color: #333;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .instruction-box strong {
+    color: #C00000;
+  }
+
+  .content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .left-section {
+    min-width: 0;
+  }
+
+  .right-section {
+    min-width: 0;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    background: #E8E8E8;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #999;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #999;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .data-table thead {
+    background: #E8E8E8;
+    color: #000;
+  }
+
+  .data-table th {
+    padding: 0.6rem;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #999;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+  }
+
+  .data-table td {
+    padding: 0.5rem;
+    border: 1px solid #999;
+    text-align: center;
+  }
+
+  .data-table td.text-left {
+    text-align: left;
+  }
+
+  .data-table input {
+    width: 100%;
+    padding: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: transparent;
+    text-align: center;
+  }
+
+  .data-table select {
+    width: 100%;
+    padding: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: transparent;
+  }
+
+  .data-table input:focus,
+  .data-table select:focus {
+    outline: none;
+    background: #FFFF99;
+  }
+
+  .yellow-bg {
+    background-color: #FFFF99;
+  }
+
+  .nutrients-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .nutrients-table thead {
+    background: #E8E8E8;
+    color: #000;
+  }
+
+  .nutrients-table th {
+    padding: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #999;
+    font-size: 0.75rem;
+  }
+
+  .nutrients-table td {
+    padding: 0.4rem;
+    border: 1px solid #999;
+    text-align: center;
+    background-color: #fff;
+  }
+
+  .note-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-left: 4px solid #16A085;
+    border-radius: 4px;
+  }
+
+  .note-section label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .note-section textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  .note-section textarea:focus {
+    outline: none;
+    border-color: #16A085;
+    box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 1200px) {
+    .content-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Effluent - Set the Planned Application Rates</h1>
+    
+    <div class="header-info">
+      <div>
+        <strong>Printed on:</strong> <span id="print-date"></span>
+      </div>
+      <div>
+        <strong>Plan is based on:</strong> 590 Organic Nutrient Management Plan V 5.0
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instruction-box">
+    <p><strong>Use this sheet to set the PLANNED Application Rates.</strong> In situations where more land is available than is needed to utilize the maximum application rate on each field, you can reduce the application rates on individual fields.</p>
+  </div>
+
+  <form method="POST" action="/plan/adj-eff">
+    <div class="content-wrapper">
+      <!-- LEFT SECTION: Effluent Input Table -->
+      <div class="left-section">
+        <div class="section-title">Effluent - Set the Planned Application Rates</div>
+        
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="min-width: 70px;">LMU or<br>Field #</th>
+                <th style="min-width: 70px;">Acres</th>
+                <th style="min-width: 100px;">Crop Management<br>and FI cerif<br>parental</th>
+                <th style="min-width: 100px;">Current Soil<br>Test P<br>(ppm)</th>
+                <th style="min-width: 90px;">Crop<br>Yield<br>Target</th>
+                <th style="min-width: 110px;">Max Effluent<br>Application<br>Rate</th>
+                <th style="min-width: 110px;">Planned<br>Effluent<br>Rate (%)</th>
+                <th style="min-width: 130px;">Planned Effluent<br>Application<br>(gallons/acre or in)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="yellow-bg text-left"><input type="text" name="lmu_field" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="acres" step="0.01" placeholder=""></td>
+                <td class="yellow-bg text-left"><input type="text" name="crop_name" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="soil_test_p" step="0.1" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="crop_yield" step="0.1" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="max_eff_rate" step="0.1" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="planned_eff_percent" min="0" max="100" step="1" placeholder=""></td>
+                <td class="yellow-bg"><input type="number" name="planned_eff_amount" step="0.1" placeholder=""></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION: Nutrients Tables -->
+      <div class="right-section">
+        <!-- Nutrients Applied at Planned Rates -->
+        <div>
+          <div class="section-title">Nutrients Applied at Planned Rates</div>
+          <div class="table-wrapper">
+            <table class="nutrients-table">
+              <thead>
+                <tr>
+                  <th>N (lbs/ac)</th>
+                  <th>P (lbs/ac)</th>
+                  <th>K (lbs/ac)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Supplemental Nutrients Needed at Planned Rates -->
+        <div>
+          <div class="section-title">Supplemental Nutrients Needed at Planned Rates</div>
+          <div class="table-wrapper">
+            <table class="nutrients-table">
+              <thead>
+                <tr>
+                  <th>N (lbs/ac)</th>
+                  <th>P (lbs/ac)</th>
+                  <th>K (lbs/ac)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                  <td><input type="number" step="0.1" placeholder="0" readonly></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="note-section">
+      <label>Application Notes</label>
+      <textarea name="effluent_notes" rows="3" placeholder="Any additional notes about effluent application..."></textarea>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button type="submit" class="btn">Save & Continue →</button>
+      <a class="btn secondary" href="/plan/awc">← Back to AWC</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Set printed date
+  const now = new Date();
+  const dateStr = String(now.getMonth() + 1).padStart(2, '0') + '/' + 
+                  String(now.getDate()).padStart(2, '0') + '/' + 
+                  now.getFullYear() + ' ' +
+                  String(now.getHours() % 12 || 12).padStart(2, '0') + ':' +
+                  String(now.getMinutes()).padStart(2, '0') + ' ' +
+                  (now.getHours() >= 12 ? 'PM' : 'AM');
+  document.getElementById('print-date').textContent = dateStr;
+</script>
+
+{% endblock %}

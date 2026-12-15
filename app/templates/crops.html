@@ -1,0 +1,490 @@
+{% extends "base.html" %}
+{% block title %}Soil Test, Crop Information and Plant Analysis{% endblock %}
+{% block content %}
+<style>
+  .page-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .page-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 1rem 0;
+    text-align: center;
+  }
+
+  .header-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .header-info strong {
+    color: #333;
+  }
+
+  .instruction-box {
+    background: #C6EFCE;
+    border: 2px solid #70AD47;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    color: #333;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .instruction-box strong {
+    color: #C00000;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    background: #E8E8E8;
+    padding: 0.75rem;
+    margin: 1.5rem 0 0.5rem 0;
+    border: 1px solid #999;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid #999;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .data-table thead {
+    background: #E8E8E8;
+    color: #000;
+  }
+
+  .data-table th {
+    padding: 0.6rem;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #999;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+  }
+
+  .data-table td {
+    padding: 0.4rem;
+    border: 1px solid #999;
+    text-align: center;
+  }
+
+  .data-table td.text-left {
+    text-align: left;
+  }
+
+  .data-table input {
+    width: 100%;
+    padding: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: transparent;
+    text-align: center;
+  }
+
+  .data-table select {
+    width: 100%;
+    padding: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: transparent;
+  }
+
+  .data-table input:focus,
+  .data-table select:focus {
+    outline: none;
+    background: #FFFF99;
+  }
+
+  .yellow-bg {
+    background-color: #FFFF99;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .note-box {
+    background: #FFF2CC;
+    border-left: 4px solid #FFC000;
+    padding: 0.75rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  @media (max-width: 1024px) {
+    .header-info {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">SOIL TEST, CROP INFORMATION and PLANT ANALYSIS</h1>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instruction-box">
+    <p><strong>Enter the data in the Yellow Cells.</strong> You must answer Y / N in Plant Analysis, but leave % & Yield section blank unless you have this data. <span style="color: #C00000;"><strong>If you have plant analysis for the vegetation, enter the results for each applicable field.</strong></span> Enter the Yield in pounds per acre. Should obtained records such as yield monitor data, weight tickets, etc to support the yields align with the plant analysis reports for each field.</p>
+  </div>
+
+  <form method="POST" action="/plan/crops">
+    <!-- MAIN DATA ENTRY TABLE -->
+    <div class="section-title">Soil Test Analysis & Crop Information</div>
+    
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th colspan="4">Soil Test Analysis</th>
+            <th id="dry-poultry-header" class="hidden">Dry Poultry<br>(Cake/Litter/Both)</th>
+            <th colspan="3">Field Information</th>
+            <th>Index Runoff<br>Potential<br>VL-L;M;H;VH</th>
+            <th id="effluent-solids-header" class="hidden">E/S<br>(Effluent/Solids)</th>
+            <th>Plant<br>Analysis<br>Y / N</th>
+            <th>Waste Type</th>
+          </tr>
+          <tr>
+            <th style="min-width: 60px;">N (ppm)</th>
+            <th style="min-width: 60px;">P (ppm)</th>
+            <th style="min-width: 60px;">K (ppm)</th>
+            <th style="min-width: 80px;">Lime</th>
+            <th id="dry-poultry-col-header" class="hidden" style="min-width: 90px;"></th>
+            <th style="min-width: 70px;">LMU or<br>Field #</th>
+            <th style="min-width: 70px;">Appl<br>Area<br>Acres</th>
+            <th style="min-width: 100px;">Crop/<br>Land-Use</th>
+            <th style="min-width: 70px;"></th>
+            <th id="effluent-solids-col-header" class="hidden" style="min-width: 70px;"></th>
+            <th style="min-width: 70px;"></th>
+            <th style="min-width: 90px;"></th>
+          </tr>
+        </thead>
+        <tbody id="data-rows">
+          <tr>
+            <td class="yellow-bg"><input type="number" name="soil_n" step="0.1" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="soil_p" step="0.1" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="soil_k" step="0.1" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="lime" step="0.1" placeholder=""></td>
+            <td class="yellow-bg hidden dry-poultry-cell">
+              <select name="dry_poultry_type" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">--Select--</option>
+                <option value="Cake">Cake</option>
+                <option value="Litter">Litter</option>
+                <option value="Both">Both</option>
+              </select>
+            </td>
+            <td class="yellow-bg"><input type="text" name="lmu_field" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="appl_area_acres" step="0.01" placeholder=""></td>
+            <td class="yellow-bg"><input type="text" name="crop_name" placeholder=""></td>
+            <td class="yellow-bg"><input type="text" name="runoff_potential" placeholder="VL/L/M/H/VH"></td>
+            <td class="yellow-bg hidden effluent-solids-cell">
+              <select name="effluent_solids_type" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">--Select--</option>
+                <option value="E">E</option>
+                <option value="S">S</option>
+              </select>
+            </td>
+            <td class="yellow-bg">
+              <select id="plant_analysis_select" name="plant_analysis" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">--Select--</option>
+                <option value="Y">Y</option>
+                <option value="N">N</option>
+              </select>
+            </td>
+            <td class="yellow-bg">
+              <select id="waste_type_select" name="waste_use" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">--Select--</option>
+                <option value="Dry Poultry">Dry Poultry</option>
+                <option value="Biosolids">Biosolids</option>
+                <option value="Egg Operation">Egg Operation</option>
+                <option value="Other AFO-CAFO">Other AFO-CAFO</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Row Button -->
+    <div style="margin: 1.5rem 0;">
+      <button type="button" id="add-row-btn" onclick="addDataRow(event)" style="padding: 0.75rem 1.5rem; background: #16A085; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.95rem; font-weight: 600;">+ Add Another Field</button>
+    </div>
+
+    <!-- PLANT ANALYSIS TABLE (Conditional) -->
+    <div id="plant-analysis-section" class="hidden">
+      <div class="section-title">Plant Analysis & Yield</div>
+      
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width: 70px;">% N</th>
+              <th style="min-width: 70px;">% P</th>
+              <th style="min-width: 70px;">% K</th>
+              <th style="min-width: 120px;">Yield<br>Air Dry<br>(bu/ac/yr)</th>
+              <th style="min-width: 80px;">Yield<br>Unit</th>
+            </tr>
+          </thead>
+          <tbody id="plant-analysis-rows">
+            <tr>
+              <td class="yellow-bg"><input type="number" name="percent_n" step="0.01" placeholder=""></td>
+              <td class="yellow-bg"><input type="number" name="percent_p" step="0.01" placeholder=""></td>
+              <td class="yellow-bg"><input type="number" name="percent_k" step="0.01" placeholder=""></td>
+              <td class="yellow-bg"><input type="number" name="yield_value" step="0.1" placeholder=""></td>
+              <td class="yellow-bg">
+                <select name="yield_unit" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                  <option value="">--Select--</option>
+                  <option value="bu/ac">bu/ac</option>
+                  <option value="ton/ac">ton/ac</option>
+                  <option value="lb/ac">lb/ac</option>
+                  <option value="yr">per year</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Row Button for Plant Analysis -->
+      <div style="margin: 1.5rem 0;">
+        <button type="button" id="add-plant-row-btn" onclick="addPlantAnalysisRow(event)" style="padding: 0.75rem 1.5rem; background: #16A085; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.95rem; font-weight: 600;">+ Add Another Plant Analysis Row</button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button type="submit" class="btn">Save & Continue →</button>
+      <a class="btn secondary" href="/plan/pi-report">← Back to PI Report</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Handle conditional columns and plant analysis visibility
+  const wasteTypeSelect = document.getElementById('waste_type_select');
+  const plantAnalysisSelect = document.getElementById('plant_analysis_select');
+  const plantAnalysisSection = document.getElementById('plant-analysis-section');
+  
+  const dryPoultryHeader = document.getElementById('dry-poultry-header');
+  const dryPoultryColHeader = document.getElementById('dry-poultry-col-header');
+  const effluentSolidsHeader = document.getElementById('effluent-solids-header');
+  const effluentSolidsColHeader = document.getElementById('effluent-solids-col-header');
+
+  function updateConditionalColumns() {
+    const wasteType = wasteTypeSelect.value;
+    const isDryPoultry = wasteType.toLowerCase().includes('poultry');
+    const isOtherAFO = wasteType.toLowerCase().includes('other afo');
+
+    // Show/Hide Dry Poultry column (only for Dry Poultry, not Other AFO-CAFO)
+    const dryPoultryRows = document.querySelectorAll('.dry-poultry-cell');
+    if (isDryPoultry) {
+      dryPoultryHeader.classList.remove('hidden');
+      dryPoultryColHeader.classList.remove('hidden');
+      dryPoultryRows.forEach(cell => cell.classList.remove('hidden'));
+    } else {
+      dryPoultryHeader.classList.add('hidden');
+      dryPoultryColHeader.classList.add('hidden');
+      dryPoultryRows.forEach(cell => cell.classList.add('hidden'));
+    }
+
+    // Show/Hide E/S column (for both Dry Poultry AND Other AFO-CAFO)
+    const effluentSolidsRows = document.querySelectorAll('.effluent-solids-cell');
+    if (isDryPoultry || isOtherAFO) {
+      effluentSolidsHeader.classList.remove('hidden');
+      effluentSolidsColHeader.classList.remove('hidden');
+      effluentSolidsRows.forEach(cell => cell.classList.remove('hidden'));
+    } else {
+      effluentSolidsHeader.classList.add('hidden');
+      effluentSolidsColHeader.classList.add('hidden');
+      effluentSolidsRows.forEach(cell => cell.classList.add('hidden'));
+    }
+  }
+
+  function updatePlantAnalysisVisibility() {
+    const plantAnalysisValue = plantAnalysisSelect.value;
+    if (plantAnalysisValue === 'Y') {
+      plantAnalysisSection.classList.remove('hidden');
+    } else {
+      plantAnalysisSection.classList.add('hidden');
+    }
+  }
+
+  wasteTypeSelect.addEventListener('change', updateConditionalColumns);
+  plantAnalysisSelect.addEventListener('change', updatePlantAnalysisVisibility);
+
+  // Initialize
+  updateConditionalColumns();
+  updatePlantAnalysisVisibility();
+
+  // Add Row Functionality
+  function addDataRow(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const dataRows = document.getElementById('data-rows');
+    
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
+      <td class="yellow-bg hidden dry-poultry-cell">
+        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+          <option value="">--Select--</option>
+          <option value="Cake">Cake</option>
+          <option value="Litter">Litter</option>
+          <option value="Both">Both</option>
+        </select>
+      </td>
+      <td class="yellow-bg"><input type="text" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
+      <td class="yellow-bg"><input type="text" placeholder=""></td>
+      <td class="yellow-bg"><input type="text" placeholder=""></td>
+      <td class="yellow-bg hidden effluent-solids-cell">
+        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+          <option value="">--Select--</option>
+          <option value="E">E</option>
+          <option value="S">S</option>
+        </select>
+      </td>
+      <td class="yellow-bg">
+        <select class="plant-analysis-row-select" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+          <option value="">--Select--</option>
+          <option value="Y">Y</option>
+          <option value="N">N</option>
+        </select>
+      </td>
+      <td class="yellow-bg">
+        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+          <option value="">--Select--</option>
+          <option value="Dry Poultry">Dry Poultry</option>
+          <option value="Biosolids">Biosolids</option>
+          <option value="Egg Operation">Egg Operation</option>
+          <option value="Other AFO-CAFO">Other AFO-CAFO</option>
+        </select>
+      </td>
+    `;
+    
+    dataRows.appendChild(newRow);
+    
+    // Add event listener to plant analysis dropdown in new row
+    const plantAnalysisSelect = newRow.querySelector('.plant-analysis-row-select');
+    plantAnalysisSelect.addEventListener('change', updatePlantAnalysisVisibility);
+    
+    // Apply conditional visibility
+    updateConditionalColumnsForAllRows();
+  }
+
+  // Update all rows when waste type changes
+  function updateConditionalColumnsForAllRows() {
+    const wasteType = wasteTypeSelect.value;
+    const isDryPoultry = wasteType.toLowerCase().includes('poultry');
+    const isOtherAFO = wasteType.toLowerCase().includes('other afo');
+    
+    const dryPoultryRows = document.querySelectorAll('.dry-poultry-cell');
+    const effluentSolidsRows = document.querySelectorAll('.effluent-solids-cell');
+    
+    // Show/Hide Dry Poultry column (only for Dry Poultry)
+    dryPoultryRows.forEach(cell => {
+      if (isDryPoultry) {
+        cell.classList.remove('hidden');
+      } else {
+        cell.classList.add('hidden');
+      }
+    });
+    
+    // Show/Hide E/S column (for both Dry Poultry AND Other AFO-CAFO)
+    effluentSolidsRows.forEach(cell => {
+      if (isDryPoultry || isOtherAFO) {
+        cell.classList.remove('hidden');
+      } else {
+        cell.classList.add('hidden');
+      }
+    });
+    
+    // Also update headers
+    if (isDryPoultry) {
+      dryPoultryHeader.classList.remove('hidden');
+      dryPoultryColHeader.classList.remove('hidden');
+    } else {
+      dryPoultryHeader.classList.add('hidden');
+      dryPoultryColHeader.classList.add('hidden');
+    }
+    
+    if (isDryPoultry || isOtherAFO) {
+      effluentSolidsHeader.classList.remove('hidden');
+      effluentSolidsColHeader.classList.remove('hidden');
+    } else {
+      effluentSolidsHeader.classList.add('hidden');
+      effluentSolidsColHeader.classList.add('hidden');
+    }
+  }
+
+  // Replace the original event listener with the updated function
+  wasteTypeSelect.addEventListener('change', updateConditionalColumnsForAllRows);
+
+  // Add Plant Analysis Row Functionality
+  function addPlantAnalysisRow(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const plantAnalysisRows = document.getElementById('plant-analysis-rows');
+    
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
+      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
+      <td class="yellow-bg">
+        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+          <option value="">--Select--</option>
+          <option value="bu/ac">bu/ac</option>
+          <option value="ton/ac">ton/ac</option>
+          <option value="lb/ac">lb/ac</option>
+          <option value="yr">per year</option>
+        </select>
+      </td>
+    `;
+    
+    plantAnalysisRows.appendChild(newRow);
+  }
+</script>
+
+{% endblock %}

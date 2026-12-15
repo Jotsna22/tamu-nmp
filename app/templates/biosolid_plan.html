@@ -1,0 +1,444 @@
+{% extends "base.html" %}
+{% block title %}Bio-Solid Plan{% endblock %}
+{% block bodyclass %}biosolid-plan-page{% endblock %}
+{% block content %}
+<style>
+  .bp-screen { margin-bottom: 1rem; }
+  .bp-doc {
+    background: #fff; color: #111; border: 1px solid #ccc;
+    padding: 1.25rem 1.5rem 2rem; max-width: 58rem;
+    font-size: 0.92rem; line-height: 1.45;
+  }
+  .bp-doc h1 { text-align: center; font-size: 1.15rem; margin: 0 0 0.75rem; font-weight: 700; }
+  .bp-doc h2 {
+    font-size: 0.98rem; margin: 1.35rem 0 0.45rem; color: #500000;
+    border-bottom: 1px solid #ddd; padding-bottom: 0.2rem;
+  }
+  .bp-doc h3 { font-size: 0.92rem; margin: 1rem 0 0.35rem; }
+  .bp-doc p { margin: 0.45rem 0; }
+  .bp-doc ol, .bp-doc ul { margin: 0.4rem 0 0.6rem 1.2rem; padding: 0; }
+  .bp-doc li { margin: 0.25rem 0; }
+  .bp-meta {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+    font-size: 0.82rem; color: #444; margin-bottom: 0.75rem;
+  }
+  .bp-page { margin: 1.5rem 0; padding-top: 0.5rem; border-top: 1px dashed #ccc; }
+  .bp-page:first-of-type { border-top: none; padding-top: 0; }
+  .bp-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.82rem; }
+  .bp-table th, .bp-table td { border: 1px solid #888; padding: 0.28rem 0.4rem; vertical-align: top; }
+  .bp-table th { background: #f3eee6; font-weight: 600; text-align: left; }
+  .bp-table td.num, .bp-table th.num { text-align: right; white-space: nowrap; }
+  .bp-table tfoot td { font-weight: 600; background: #faf7f2; }
+  .bp-box { border: 1px solid #999; padding: 0.65rem 0.8rem; margin: 0.6rem 0; background: #fafafa; }
+  .bp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; }
+  .bp-sig { margin-top: 1.5rem; }
+  .bp-sig .line { border-bottom: 1px solid #333; min-height: 1.4rem; margin: 0.35rem 0 0.15rem; }
+  .bp-sig label { font-size: 0.82rem; color: #444; }
+  .bp-footnote { font-size: 0.8rem; color: #444; margin-top: 0.75rem; }
+  .bp-fill { font-weight: 600; color: #500000; }
+  @media (max-width: 800px) { .bp-grid2 { grid-template-columns: 1fr; } }
+  @media print {
+    .bp-screen, .topbar, .steps, .footer, .actions { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .bp-doc { border: none; padding: 0; max-width: none; font-size: 10pt; }
+    .bp-page { page-break-before: always; border: none; }
+    .bp-page:first-of-type { page-break-before: auto; }
+    .bp-doc h2, .bp-fill { color: #000; }
+  }
+</style>
+
+<div class="bp-screen">
+  <h1 class="cover-screen-title">Bio-Solid Plan</h1>
+  <p class="lede">
+    Waste Utilization and Nutrient Management Plan for biosolids (Excel BiosolidPlan).
+    Values come from General, BioInfo, Buffers, PI, and AdjSolids.
+  </p>
+</div>
+
+<article class="bp-doc" aria-label="Biosolids printed plan">
+  <div class="bp-meta">
+    <span><strong>Farm:</strong> {{ doc.farm_name }}</span>
+    <span><strong>County:</strong> {{ doc.county }}</span>
+    {% if doc.permit_number and doc.permit_number != "0" %}
+      <span><strong>Permit:</strong> {{ doc.permit_number }}</span>
+    {% endif %}
+    <span><strong>Printed:</strong> {{ doc.printed_at }}</span>
+  </div>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>EXECUTIVE SUMMARY</h2>
+    <h3>LOCATION AND PURPOSE OF THE PLAN</h3>
+    <p><strong>Located in:</strong> <span class="bp-fill">{{ doc.county }}</span> County</p>
+    <p>
+      See plan map for location. The purpose of this plan is to outline the details of land
+      application of biosolids on this land. This plan, when applied, will meet the requirements of
+      the Natural Resources Conservation Service Nutrient Management Standard (590) and Waste
+      Utilization Standard (633). When the appropriate land treatment practices needed to reduce
+      runoff are fully implemented and maintained in each field the plan will provide the more
+      comprehensive benefits of minimizing the effects of the land application of biosolids on the
+      air, soil, water, and animal resources in and around the application area. Annual maximum
+      application rates are determined using Table 2 &amp; 2a depending on the current soil test P
+      level and P index result for each field receiving biosolids.
+    </p>
+    <p>
+      Table 3 provides an estimate of the nutrients removed in the harvested portion of the crop at
+      the planned yield goal for hay, grain, and fiber crops. The values used for grazed crops are the
+      estimated amount of nutrients taken up in the above ground portion of the plants.
+    </p>
+    <p>Biosolids type: <span class="bp-fill">{{ doc.biosolid_type }}</span></p>
+  </section>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>ESTIMATED NUTRIENT AVAILABILITY</h2>
+    <div class="bp-box">
+      <p><strong>Table 1 — Biosolids analysis</strong> (lb / wet ton)</p>
+      <table class="bp-table">
+        <thead><tr><th></th><th class="num">Analysis %</th><th class="num">lb / ton</th></tr></thead>
+        <tbody>
+          <tr><th>N</th><td class="num">{{ doc.biosolid_n }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_n) }}</td></tr>
+          <tr><th>P<sub>2</sub>O<sub>5</sub></th><td class="num">{{ doc.biosolid_p }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_p2o5) }}</td></tr>
+          <tr><th>K<sub>2</sub>O</th><td class="num">{{ doc.biosolid_k }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_k2o) }}</td></tr>
+        </tbody>
+      </table>
+      <p>Moisture %: <span class="bp-fill">{{ doc.biosolid_moisture }}</span>
+         · Dry tons annually: <span class="bp-fill">{{ doc.biosolid_dry_tons }}</span></p>
+    </div>
+
+    <p>
+      Refer to Table 4 for field specific maximum biosolids application rates. Values in Table 4 are
+      based on the data in Table 1. Application will be based on biosolids analysis. Applying
+      biosolids at MAXIMUM rates shown in Table 4 will result in a more rapid build-up of phosphorus
+      than if applied at lower rates. Phosphorus will build up more rapidly on pastureland than on
+      hayland or cropland, since a much smaller amount of nutrients are actually removed from the farm
+      by grazing animals. Biosolids may be applied to the same acreage every year, but if the soil
+      test P level exceeds the critical level, or the Texas P Index result changes, the rates of
+      application will have to be reduced in accordance with Texas NRCS Nutrient Management Standard
+      (590). This plan is valid only if the annual application of biosolids to the crops listed in
+      Table 4 does not exceed the per acre rates by more than 10%.
+    </p>
+
+    <h3>SUPPLEMENTAL NUTRIENTS TO MEET YIELD GOAL</h3>
+    <p>
+      Table 5 shows the estimated amount of nutrients that are applied in pounds per acre for each
+      field where biosolids are applied using per acre amounts shown in Table 4. Supplemental nitrogen
+      (N) and potassium (K<sub>2</sub>O) will be applied to achieve the yield goals noted in Table 5,
+      when recommended based on soil analysis and the annual biosolids application does not meet the
+      requirements as detailed in Table 5.
+    </p>
+
+    <h3>ADJUSTMENTS TO APPLY LESS THAN THE MAXIMUM RATES</h3>
+    <p>
+      In situations where more land is available than is needed to utilize the maximum application
+      rate on each field, the application rates in Table 6 can be reduced down to the level that does
+      not exceed the amount of solids available. Table 7 indicates the amount of nutrients provided
+      and, if needed, the supplemental nutrients which must be applied when the application is based
+      on these reduced rates.
+    </p>
+  </section>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 3 — Crop Removal Rates (For Information Only)</h2>
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop and P Index Level</th>
+          <th class="num">N lbs/Ac/Yr</th>
+          <th class="num">P<sub>2</sub>O<sub>5</sub> lbs/Ac/Yr</th>
+          <th class="num">K<sub>2</sub>O lbs/Ac/Yr</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · PI {{ f.pi_class }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 4 — Maximum Biosolids Application Rates</h2>
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop / PI</th>
+          <th class="num">Soil Test P (ppm)</th>
+          <th>A/B</th>
+          <th class="num">Max tons/Ac</th>
+          <th class="num">Total / Field (tons)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · {{ f.pi_class }}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_field) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="7">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total Application Acres: {{ "%.2f"|format(doc.total_app_acres) }}</td>
+          <td colspan="4">Max biosolids on-site (tons): {{ "%.2f"|format(doc.total_max_tons) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>TABLE 5 — Nutrients at Maximum Rates</h2>
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">Supp. N</th><th class="num">Supp. K<sub>2</sub>O</th>
+          <th class="num">Lime T/Ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td>
+            <td class="num">{{ plan.lime or "0" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="7">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 6 — Planned Application Rates · TABLE 7 — Nutrients at Planned Rates</h2>
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th class="num">Max tons/ac</th>
+          <th class="num">Planned tons/ac</th>
+          <th class="num">Planned tons/field</th>
+          <th class="num">% of Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_tons_field) }}</td>
+            <td class="num">{{ "%.0f"|format(f.pct_of_max) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6">Total Planned: {{ "%.2f"|format(doc.total_planned_tons) }} tons</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>TABLE 8 — Exclusion / Buffer Acres</h2>
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Application acres</th>
+          <th class="num">Buffer / exclusion acres</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td class="num">{{ "%.2f"|format(f.buffer_acres) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="3">None entered</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Totals</td>
+          <td class="num">{{ "%.2f"|format(doc.total_app_acres) }}</td>
+          <td class="num">{{ "%.2f"|format(doc.total_buffer_acres) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>FILTER STRIPS, ETC</h2>
+    <p>
+      Acres of biosolids exclusion zones are noted in Table 8. Location of buffers and other exclusion
+      zones are found on the application area map.
+    </p>
+    <p>
+      Filter Strips will meet the Texas USDA/NRCS standard (393). A minimum 100 foot wide grassed
+      and/or wooded buffer providing at least 70% ground cover will be maintained between the
+      application area and all water courses, ponds, lakes, wetlands, etc.
+    </p>
+    <p>
+      Riparian Forested Buffers (if used) will meet the Texas USDA/NRCS Standard (391). When planned,
+      a minimum 50 foot wide wooded buffer will be maintained between the application area and the
+      edge of streams, creeks, rivers, etc. If the wooded buffer is only 50 feet wide, there still must
+      be a minimum 100 feet between biosolids application area and stream bank. Biosolids will not be
+      applied within 100 feet of any waterway, stream, creek, pond, lake, or wetlands.
+    </p>
+    <p>
+      The minimum application distance from private or public wells will be 150 feet and 500 feet
+      respectively. Private wells that are located within a field where biosolids are applied and are
+      part of a center pivot irrigation system are exempt from the set-back requirement. The minimum
+      suggested application distance from schools, institutions, and densely populated residential,
+      business, or similar development is 1000 feet.
+    </p>
+    <p><em>Biosolids will not be applied to any buffer areas or any frequently flooded areas, as designated by county soil survey.</em></p>
+
+    <h2>PLANNED METHOD OF APPLICATION</h2>
+    <p>
+      Biosolids may be surface applied uniformly, injected, or incorporated below the surface of the
+      soil within the root zone of the planned crop. To reduce soil compaction, applications should
+      only be made when soil conditions are favorable. Biosolids should not be spread if heavy rains
+      are forecast to occur within 1 day of a proposed application date.
+    </p>
+
+    <h2>ODOR MANAGEMENT</h2>
+    <ol>
+      <li>Avoid spreading biosolids when wind will blow odors toward populated areas.</li>
+      <li>Avoid spreading biosolids immediately before weekends or holidays, if people are likely to be engaged in nearby outdoor activities.</li>
+      <li>Avoid spreading biosolids near heavily traveled highways.</li>
+      <li>Make biosolids applications in the morning when the air is warming, rather than in the late afternoon.</li>
+    </ol>
+
+    <h2>BIOSOLIDS TESTING</h2>
+    <p>
+      If your biosolids application area is permitted by the Texas Commission on Environmental Quality
+      (TCEQ), follow the sampling and testing requirements of your permit. For applications not
+      permitted by TCEQ, the biosolids need to be analyzed for percent moisture, total nitrogen, total
+      phosphorus, and total potassium.
+    </p>
+  </section>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>BIOSOLIDS STORAGE</h2>
+    <p>
+      Biosolids may be temporarily stockpiled and covered with durable plastic or other suitable tarp
+      material. Stockpiled biosolids must be sited on suitable soil, geology, and topography to prevent
+      contamination of waterways. Runoff from stockpiled biosolids must be retained on-site by use of
+      berms or other adequate structures where there is potential for transport of biosolids into
+      waterways.
+    </p>
+
+    <h2>COLLECTING SOIL SAMPLES FOR ANALYSIS</h2>
+    <p>
+      If your biosolids application area is permitted by TCEQ, follow the sampling requirements of your
+      permit. If not regulated by TCEQ: Collect a composite sample for each field (or area of similar
+      soils and management not more than about 40 acres) comprised of 10–15 randomly selected cores
+      (0–6 inches). Request analysis for nitrate nitrogen, available phosphorus, potassium, sodium,
+      magnesium, calcium, sulfur, boron, conductivity, and pH. Note that samples are from a biosolids
+      application area.
+    </p>
+
+    <h2>SOIL ANALYSIS</h2>
+    <p>
+      A base line soil analysis will be completed for all areas to be used for biosolids application.
+      The area will be tested every year that biosolids are applied to monitor P build up. If soil test
+      values rise to a higher category, contact the local SWCD or USDA/NRCS office to revise the Waste
+      Utilization Plan.
+      {% if doc.tmdl and doc.tmdl != "0" %}
+        TMDL status: <span class="bp-fill">{{ doc.tmdl }}</span>.
+      {% endif %}
+    </p>
+
+    <h2>RECORD KEEPING</h2>
+    <p>
+      Detailed records should be maintained for all applications of biosolids for a period of at least
+      5 years. Records should include date, time, location, and amount of application; they could also
+      include weather conditions, estimated wind speed and direction, etc.
+      <strong>Keep all soil and biosolids analyses for the same period.</strong>
+    </p>
+
+    <h2>OPERATION AND MAINTENANCE</h2>
+    <p>
+      Application equipment should be maintained in good working order, and it should be calibrated at
+      least once a year, so that the desired rate and amount of biosolids will be applied. Any changes
+      in this system must be discussed with TCEQ prior to their initiation on permitted sites. If your
+      site is not permitted by TCEQ, contact your local NRCS office for updates and assistance.
+    </p>
+  </section>
+
+  <section class="bp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>SIGNATURE PAGE</h2>
+    <div class="bp-sig bp-grid2">
+      <div>
+        <label>Plan Prepared by:</label>
+        <div class="line">{{ doc.planner_name if doc.planner_name != "0" else "" }}</div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+      <div>
+        <label>Plan Approved by:</label>
+        <div class="line"></div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+    </div>
+    <div class="bp-sig" style="margin-top:2rem;">
+      <label>Producer Signature:</label>
+      <div class="line"></div>
+      <label>Date:</label>
+      <div class="line" style="max-width:12rem;"></div>
+      <p class="bp-footnote">
+        The producer's signature indicates that this plan has been discussed with him/her.
+        If this plan is not signed by the producer, indicate how the plan was provided to the producer.
+      </p>
+      <div class="line" style="min-height:2.5rem;"></div>
+    </div>
+    <p class="bp-footnote" style="margin-top:2rem;">
+      Plan is based on: {{ doc.plan_based_on }} · Printed on: {{ doc.printed_at }}
+    </p>
+  </section>
+</article>
+
+<div class="actions">
+  <button type="button" class="btn" onclick="window.print()">Print plan</button>
+  <a class="btn secondary" href="/sheet/cover">Cover Page</a>
+  <a class="btn secondary" href="/plan/bio">BioSolids Information</a>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

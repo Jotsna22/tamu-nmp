@@ -1,106 +1,254 @@
 {% extends "base.html" %}
-{% block title %}Runoff Curve Number Calculation{% endblock %}
+{% block title %}Runoff{% endblock %}
+{% block bodyclass %}runoff-page{% endblock %}
 {% block content %}
-<h1>Runoff Curve Number Calculation</h1>
-<p class="lede">Calculate the runoff curve number for your fields. This is used in the Phosphorus Index evaluation. Select the appropriate characteristics for each field.</p>
+<form method="post" class="runoff-form" id="runoff-form">
+  <input type="hidden" name="came_from" value="{{ came_from or 'pi_report' }}" />
+  <input type="hidden" name="cover_type" id="cover_type" value="{{ plan.cover_type or '' }}" />
+  <input type="hidden" name="hydrologic_condition" id="hydrologic_condition" value="{{ plan.hydrologic_condition or '' }}" />
+  <input type="hidden" name="soil_group" id="soil_group" value="{{ plan.soil_group or '' }}" />
+  <input type="hidden" name="field_slope" id="field_slope" value="{{ plan.field_slope or '' }}" />
 
-<form method="post">
-  <div class="row">
-    <div><label>LMU or Field(s)</label><input name="runoff_lmu" value="{{ plan.pi_lmu }}" /></div>
-    <div><label>Crop</label><input name="runoff_crop" value="{{ plan.pi_crop }}" /></div>
+  <div class="runoff-sheet">
+    <div class="runoff-banner">USDA-NRCS-TX</div>
+
+    <p class="runoff-help">
+      Use the Cover Type, Hydrologic Condition and Hydrologic Group to get the Curve Number.
+      Go down to the Second Table and use the Curve Number and % Slope of the Field to get the Runoff Class.
+    </p>
+
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <h1>Partial Listing of Curve Numbers <sup>1/</sup></h1>
+
+    <div class="runoff-scroll">
+      <table class="runoff-cn-table" aria-label="Partial Listing of Curve Numbers">
+        <thead>
+          <tr>
+            <th rowspan="2">Cover Type</th>
+            <th rowspan="2">Hydrologic<br />Condition <sup>2/</sup></th>
+            <th colspan="4">Soil Hydrologic Group</th>
+          </tr>
+          <tr>
+            {% for g in soil_groups %}
+              <th class="runoff-group">{{ g }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in curve_table_rows %}
+            <tr>
+              {% if row.show_cover %}
+                <th scope="row" class="runoff-cover" rowspan="{{ row.rowspan }}">{{ row.cover }}</th>
+              {% endif %}
+              <td class="runoff-cond">{{ row.condition }}</td>
+              {% for g in soil_groups %}
+                {% set cn = row.cells[g] %}
+                <td class="runoff-cn-cell">
+                  <button
+                    type="button"
+                    class="runoff-cn-btn{% if plan.cover_type == row.cover and (plan.hydrologic_condition or '') == (row.condition or '') and plan.soil_group == g %} is-selected{% endif %}"
+                    data-cover="{{ row.cover }}"
+                    data-condition="{{ row.condition }}"
+                    data-group="{{ g }}"
+                    data-cn="{{ cn }}"
+                  >{{ cn }}</button>
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="runoff-selected">
+      <div><strong>Curve Number:</strong> <span id="cn-display">{{ plan.curve_number or '—' }}</span></div>
+      <div><strong>Runoff Class:</strong> <span id="runoff-display">{{ plan.runoff_class or '—' }}</span></div>
+    </div>
+
+    <h2>Runoff Class Based on Field Slope and Runoff Curve Number</h2>
+    <div class="runoff-scroll">
+      <table class="runoff-class-table" aria-label="Runoff Class Based on Field Slope and Runoff Curve Number">
+        <thead>
+          <tr>
+            <th rowspan="2">Slope %</th>
+            <th colspan="5">Runoff Curve Number</th>
+          </tr>
+          <tr>
+            {% for header in cn_range_headers %}
+              <th>{{ header }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in runoff_class_table %}
+            <tr>
+              <th scope="row">{{ row.slope }}</th>
+              {% for cls in row.codes %}
+                {% set range_key = cn_range_keys[loop.index0] %}
+                <td>
+                  <button
+                    type="button"
+                    class="runoff-class-btn{% if plan.field_slope == row.slope_key %} is-slope{% endif %}"
+                    data-slope="{{ row.slope_key }}"
+                    data-range="{{ range_key }}"
+                    data-class="{{ cls }}"
+                  >{{ cls }}</button>
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="runoff-legend">
+      {% for code, label in runoff_legend %}
+        <li><strong>{{ code }}</strong> = {{ label }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Notes</h2>
+    <ol class="runoff-notes">
+      <li>
+        All curve numbers shown assume average runoff conditions.
+        Refer to Texas NRCS Engineering Technical Note - Hydrology, No. 210-18-TX5
+        Estimating Runoff for Conservation Practices - 10/90
+        for information on runoff curve numbers.
+      </li>
+      <li>
+        <p>For pasture the hydrologic condition is interpreted as follows:</p>
+        <ul>
+          <li><strong>Poor:</strong> &lt;50% ground cover or heavily grazed with no mulch</li>
+          <li><strong>Fair:</strong> 50 - 70% ground cover not heavily grazed</li>
+          <li><strong>Good:</strong> &gt;70% ground cover and lightly or occasionally grazed</li>
+        </ul>
+        <p>For cropland the hydrologic condition is based on a combination of factors that effect infiltration and runoff.</p>
+        <ol type="a">
+          <li>Density and canopy of vegetative areas</li>
+          <li>Amount of year-round cover</li>
+          <li>Amount of grass or close seeded crops in the rotation</li>
+          <li>Percent residue cover (good &gt; or = 20%)</li>
+          <li>Degree of surface roughness</li>
+        </ol>
+        <ul>
+          <li><strong>Poor:</strong> Factors impair infiltration and tend to increase runoff.</li>
+          <li><strong>Good:</strong> Factors encourage average or better infiltration and tend to decrease runoff.</li>
+        </ul>
+      </li>
+      <li>
+        The term &ldquo;Meadow&rdquo; appears in the referenced document, this
+        term should be considered equivalent to the Hayland.
+      </li>
+    </ol>
+
+    <div class="runoff-ref">
+      <strong>Reference:</strong><br />
+      Texas NRCS Engineering Technical Note - Hydrology, No. 210-18-TX5<br />
+      Estimating Runoff for Conservation Practices - 10/90<br />
+      for information on runoff curve numbers.
+    </div>
   </div>
-
-  {% if error %}<div class="error">{{ error }}</div>{% endif %}
-
-  <table class="pi-grid" style="margin-top:1rem;">
-    <thead>
-      <tr>
-        <th>Runoff Characteristic</th>
-        <th colspan="5">Choose one option per row</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Hydrologic Soil Group</strong></td>
-        <td>
-          <label>
-            <input type="radio" name="hsg" value="A" />
-            A (High infiltration)
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="hsg" value="B" />
-            B (Moderate infiltration)
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="hsg" value="C" />
-            C (Slow infiltration)
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="hsg" value="D" />
-            D (Very slow infiltration)
-          </label>
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Land Use / Cover</strong></td>
-        <td>
-          <label>
-            <input type="radio" name="land_use" value="cultivated" />
-            Cultivated
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="land_use" value="pasture" />
-            Pasture
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="land_use" value="forest" />
-            Forest
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="land_use" value="urban" />
-            Urban
-          </label>
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Treatment / Practice</strong></td>
-        <td>
-          <label>
-            <input type="radio" name="treatment" value="poor" />
-            Poor
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="treatment" value="fair" />
-            Fair
-          </label>
-        </td>
-        <td>
-          <label>
-            <input type="radio" name="treatment" value="good" />
-            Good
-          </label>
-        </td>
-      </tr>
-    </tbody>
-  </table>
 
   <div class="actions">
-    <button type="submit">Calculate CN</button>
-    <a class="btn ghost" href="/plan/pi-report">Done - Go to PI Report</a>
+    <button type="submit">Save and continue</button>
+    {% if came_from == 'pi_west' %}
+      <a class="btn ghost" href="/plan/pi-west">Back to West TX PI</a>
+    {% elif came_from == 'pi_east' %}
+      <a class="btn ghost" href="/plan/pi-east">Back to East TX PI</a>
+    {% else %}
+      <a class="btn ghost" href="/plan/pi-report">Done - Go to PI Report</a>
+    {% endif %}
   </div>
 </form>
+{% endblock %}
+
+{% block footer %}
+<script>
+(function () {
+  var form = document.getElementById("runoff-form");
+  if (!form) return;
+
+  var coverInput = document.getElementById("cover_type");
+  var condInput = document.getElementById("hydrologic_condition");
+  var groupInput = document.getElementById("soil_group");
+  var slopeInput = document.getElementById("field_slope");
+  var cnDisplay = document.getElementById("cn-display");
+  var classDisplay = document.getElementById("runoff-display");
+  var selectedCn = null;
+
+  function cnRangeKey(cn) {
+    if (cn < 50) return "<50";
+    if (cn <= 60) return "50-60";
+    if (cn <= 70) return "60-70";
+    if (cn <= 80) return "70-80";
+    return ">80";
+  }
+
+  function refreshClassHighlight() {
+    var range = selectedCn == null ? null : cnRangeKey(selectedCn);
+    var slope = slopeInput.value;
+    var matched = false;
+    form.querySelectorAll(".runoff-class-btn").forEach(function (btn) {
+      var on = range && slope &&
+        btn.getAttribute("data-range") === range &&
+        btn.getAttribute("data-slope") === slope;
+      btn.classList.toggle("is-selected", !!on);
+      if (on) {
+        classDisplay.textContent = btn.getAttribute("data-class");
+        matched = true;
+      }
+    });
+    if (!matched) {
+      classDisplay.textContent = slope ? (classDisplay.textContent || "—") : "—";
+      if (!slope) classDisplay.textContent = "—";
+    }
+  }
+
+  form.querySelectorAll(".runoff-cn-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      form.querySelectorAll(".runoff-cn-btn").forEach(function (b) { b.classList.remove("is-selected"); });
+      btn.classList.add("is-selected");
+      coverInput.value = btn.getAttribute("data-cover") || "";
+      condInput.value = btn.getAttribute("data-condition") || "";
+      groupInput.value = btn.getAttribute("data-group") || "";
+      selectedCn = parseInt(btn.getAttribute("data-cn"), 10);
+      cnDisplay.textContent = isNaN(selectedCn) ? "—" : String(selectedCn);
+      refreshClassHighlight();
+    });
+  });
+
+  form.querySelectorAll(".runoff-class-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var slope = btn.getAttribute("data-slope") || "";
+      slopeInput.value = slope;
+      if (selectedCn != null) {
+        var needed = cnRangeKey(selectedCn);
+        if (btn.getAttribute("data-range") !== needed) {
+          var match = form.querySelector(
+            '.runoff-class-btn[data-slope="' + slope + '"][data-range="' + needed + '"]'
+          );
+          if (match) {
+            refreshClassHighlight();
+            match.classList.add("is-selected");
+            classDisplay.textContent = match.getAttribute("data-class");
+            return;
+          }
+        }
+      }
+      refreshClassHighlight();
+    });
+  });
+
+  var current = form.querySelector(".runoff-cn-btn.is-selected");
+  if (current) {
+    selectedCn = parseInt(current.getAttribute("data-cn"), 10);
+    if (isNaN(selectedCn)) selectedCn = null;
+  } else if (cnDisplay.textContent && cnDisplay.textContent !== "—") {
+    selectedCn = parseInt(cnDisplay.textContent, 10);
+    if (isNaN(selectedCn)) selectedCn = null;
+  }
+  refreshClassHighlight();
+})();
+</script>
 {% endblock %}

@@ -1,0 +1,527 @@
+{% extends "base.html" %}
+{% block title %}Tables{% endblock %}
+{% block bodyclass %}tables-page{% endblock %}
+{% block content %}
+<div class="tb-toolbar no-print">
+  <div>
+    <h1>Tables</h1>
+  </div>
+  <div class="actions" style="margin-top:0;">
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <a class="btn ghost" href="/">Welcome</a>
+  </div>
+</div>
+
+<article class="tb-doc" aria-label="Waste Utilization and Nutrient Management Plan Tables">
+
+  {# ── Table 1 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 1 - Estimated Effluent and Solids Quantities Produced</h2>
+
+    <div class="tb-meta-row">
+      <div>
+        <div class="tb-label">Avg. Number of Animals</div>
+        <div class="tb-box">{{ doc.animal_count }}</div>
+      </div>
+      <div>
+        <div class="tb-label">Type of Waste</div>
+        <div class="tb-box">{{ doc.waste_type }}</div>
+      </div>
+    </div>
+    <p class="tb-note">
+      Contact the local Soil and Water Conservation District or USDA Natural Resources Conservation
+      Service office if the total number of animals change by more than 10% so your plan can be revised.
+    </p>
+
+    <div class="tb-est-grid">
+      <div>
+        <div class="tb-label">Estimated Acre Inches of Effluent to be Available Annually*</div>
+        <div class="tb-box">{{ doc.effluent_acre_inches }}</div>
+      </div>
+      <div>
+        <div class="tb-label">Estimated Acre Inches of Effluent to be Irrigated Annually</div>
+        <div class="tb-box">{{ doc.effluent_irrigated }}</div>
+      </div>
+      <div>
+        <div class="tb-label">Estimated Tons Solids to be Land Applied Annually (on or off site)*</div>
+        <div class="tb-box">{{ doc.solids_tons }}</div>
+      </div>
+    </div>
+    <p class="tb-footnote">*From engineering design.</p>
+
+    <h3>Estimated Nutrient Availabilty</h3>
+    <table class="tb-table tb-nutrient">
+      <thead>
+        <tr>
+          <th rowspan="2"></th>
+          <th colspan="3">Effluent</th>
+          <th colspan="2">Solids</th>
+        </tr>
+        <tr>
+          <th>pounds/yr</th>
+          <th>Pounds / 1000 gal</th>
+          <th>Pounds / Acre Inch</th>
+          <th>pounds / ton</th>
+          <th>pounds / yr</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>N **</th>
+          <td>{{ doc.effluent_n_yr }}</td>
+          <td>{{ doc.effluent_n_1000 }}</td>
+          <td>{{ doc.effluent_n_ac_in }}</td>
+          <td>{{ doc.solids_n_ton }}</td>
+          <td>{{ doc.solids_n_yr }}</td>
+        </tr>
+        <tr>
+          <th>P<sub>2</sub>O<sub>5</sub></th>
+          <td>{{ doc.effluent_p_yr }}</td>
+          <td>{{ doc.effluent_p_1000 }}</td>
+          <td>{{ doc.effluent_p_ac_in }}</td>
+          <td>{{ doc.solids_p_ton }}</td>
+          <td>{{ doc.solids_p_yr }}</td>
+        </tr>
+        <tr>
+          <th>K<sub>2</sub>O</th>
+          <td>{{ doc.effluent_k_yr }}</td>
+          <td>{{ doc.effluent_k_1000 }}</td>
+          <td>{{ doc.effluent_k_ac_in }}</td>
+          <td>{{ doc.solids_k_ton }}</td>
+          <td>{{ doc.solids_k_yr }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="tb-footnote">** Effluent Values Based on Analysis &nbsp;&nbsp; ** Solids Values Based on Analysis</p>
+    <p class="tb-warn">Default values were used on all fields for plant removal of nutrients and yield levels.</p>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 2 / 2a ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>TABLE 2. A Nutrient Management Plan (NMP) is required where Soil Test P Level <sup>1/</sup> is:</h2>
+    <ul class="tb-bullets">
+      <li>less than 200 ppm statewide or</li>
+      <li>or &lt; 350 ppm in arid areas <sup>2/</sup> with a named stream &gt; one mile.</li>
+    </ul>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>P – Index Rating</th>
+          <th>Maximum Annual P Application</th>
+          <th>Maximum Biennial Application Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Very Low, Low</td>
+          <td>Annual Nitrogen (N) Requirement</td>
+          <td>2.0 Times Annual N Requirement</td>
+        </tr>
+        <tr>
+          <td>Medium</td>
+          <td>2.0 Times Annual Crop P Requirement <sup>3/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td>
+        </tr>
+        <tr>
+          <td>High <sup>5</sup></td>
+          <td>1.5 Times Annual Crop P Requirement <sup>3/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td>
+        </tr>
+        <tr>
+          <td>Very High <sup>5</sup></td>
+          <td>1.0 Times Annual Crop P Requirement <sup>3/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>TABLE 2a. A Nutrient Utilization Plan (NUP) is required by TCEQ where Soil Test P Level <sup>1/</sup> is:</h2>
+    <ul class="tb-bullets">
+      <li>equal to or greater than 200 ppm in non-arid areas <sup>2/</sup> or</li>
+      <li>equal to or greater than 350 ppm in arid areas <sup>2/</sup> with a named stream greater than one mile or</li>
+      <li>equal to or greater than 200 ppm in arid areas <sup>2/</sup> with a named stream less than one mile.</li>
+    </ul>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>P – Index Rating</th>
+          <th>Maximum Annual P Application</th>
+          <th>Maximum TMDL Annual P Application Rate <sup>5/</sup></th>
+          <th>Maximum Biennial Application Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Very Low, Low</td>
+          <td>1.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>Medium</td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>High <sup>5</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>Very High <sup>5</sup></td>
+          <td>0.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>0.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tb-footnote">
+      <p><strong>Footnotes Applicable to both Tables</strong></p>
+      <p>1/ Soil test P will be Mehlich III by inductively coupled plasma (ICP).</p>
+      <p>
+        2/ Non-arid areas, counties receiving =&gt; 25 inches annual rainfall, will use the 200 ppm P level
+        while arid areas, counties receiving &lt; 25 inches of annual rainfall, will use the 350 ppm P level.
+        See map in TX Agronomy Technical Note 15, Phosphorus Assessment Tool for Texas, for county designations.
+      </p>
+      <p>3/ Not to exceed the annual nitrogen requirement rate.</p>
+      <p>4/ Not to exceed the annual nitrogen removal rate.</p>
+      <p>
+        5/ When soil test phosphorus levels are ≥ 500 ppm, with a P-Index rating of “High” or “Very High”,
+        there will be no additional application of phosphorus to a CMU or field.
+      </p>
+    </div>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 3 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 3 - Crop Removal Rates (For Information Only)</h2>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th>Acres</th>
+          <th>Crop and P Index Level</th>
+          <th>TCEQ Plan Type</th>
+          <th class="tb-vert"><span>Actual Crop Analysis or Default</span></th>
+          <th class="tb-vert"><span>Total Est. N Removal lbs/Ac/Yr</span></th>
+          <th class="tb-vert"><span>Total Est. P<sub>2</sub>O<sub>5</sub> Removal lbs/Ac/Yr</span></th>
+          <th class="tb-vert"><span>Total Est. K<sub>2</sub>O Removal lbs/Ac/Yr</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ f.acres }}</td>
+            <td class="left">{{ f.crop }}{% if f.pi_class %} · {{ f.pi_class }}{% endif %}</td>
+            <td>{{ doc.waste_type if f.field_no else "" }}</td>
+            <td></td>
+            <td class="num"></td>
+            <td class="num"></td>
+            <td class="num"></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="tb-note">
+      NOTE: When crops are used for grazing, only a portion of the nutrients used by the crop are removed from the field
+      in the live weight gain of the livestock, the remainder is returned to the land in manure and urine. The book
+      "Southern Forages" estimates the N, P, &amp; K removed in 100 pounds live weight gain as follows:
+      2.5 lbs N, 0.68 lbs P, 0.15 lbs K
+    </p>
+    <div class="tb-foot">
+      <span>Table 3 - Crop Removal Rates (For Information Only) Rates Based on 1X P<sub>2</sub>O<sub>5</sub> App.</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 4 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 4 - Maximum Solids Application per Field</h2>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th>Acres</th>
+          <th>Crop Management and PI runoff potential</th>
+          <th class="tb-vert"><span>Current Soil Test P Level (ppm)</span></th>
+          <th class="tb-vert"><span>Max Annual P<sub>2</sub>O<sub>5</sub> lbs/acre</span></th>
+          <th class="tb-vert"><span>Annual/Biennial</span></th>
+          <th class="tb-vert"><span>Maximum Solids Allowable Tons/Acre</span></th>
+          <th class="tb-vert"><span>Maximum Allowable Application Per field (Tons)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ f.acres }}</td>
+            <td class="left">{{ f.crop }}{% if f.pi_class %} · {{ f.pi_class }}{% endif %}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td class="num"></td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">{{ f.max_rate }}</td>
+            <td class="num">{{ f.max_field }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Total Solids Application Acres</td>
+          <td class="num" colspan="2">{{ "%.2f"|format(doc.total_app_acres) }}</td>
+          <td colspan="2">Max. Solids Application Allowable on-site (tons)</td>
+          <td class="num" colspan="2"></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 5 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 5 - Nutrients Applied/Needed at Maximum Solids Rates</h2>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th rowspan="2">LMU / Field #</th>
+          <th colspan="3">Nutrients Applied When Application is at Maximum Rates</th>
+          <th colspan="3">Supplemental Nutrients Needed When Application is at Maximum Rates</th>
+          <th rowspan="2" class="tb-vert"><span>Lime T/Ac</span></th>
+          <th rowspan="2" class="tb-vert"><span>Maximum Solids Allowable Tons/Acre</span></th>
+          <th rowspan="2" class="tb-vert"><span>Maximum Allowable Application Per field (Tons)</span></th>
+        </tr>
+        <tr>
+          <th>N Lb/ac</th><th>P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th>K<sub>2</sub>O Lb/ac</th>
+          <th>N Lb/ac</th><th>P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th>K<sub>2</sub>O Lb/ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td></td><td></td><td></td>
+            <td></td><td></td><td></td>
+            <td></td>
+            <td class="num">{{ f.max_rate }}</td>
+            <td class="num">{{ f.max_field }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 6 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 6 - Planned Solids Application Rates</h2>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th>Acres</th>
+          <th>Crop Management and PI runoff potential</th>
+          <th class="tb-vert"><span>Current Soil Test P ppm</span></th>
+          <th class="tb-vert"><span>Annual / Biennial</span></th>
+          <th class="tb-vert"><span>Max Rate tons/ac</span></th>
+          <th class="tb-vert"><span>% of Maximum to apply</span></th>
+          <th class="tb-vert"><span>Planned Solids tons/ac</span></th>
+          <th class="tb-vert"><span>Planned Solids per field (tons)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ f.acres }}</td>
+            <td class="left">{{ f.crop }}{% if f.pi_class %} · {{ f.pi_class }}{% endif %}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">{{ f.max_rate }}</td>
+            <td class="num">{{ f.planned_pct }}</td>
+            <td class="num">{{ f.planned_rate }}</td>
+            <td class="num">{{ f.planned_field }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tb-summary-boxes">
+      <div>Tons of wet solids produced Annually: <strong>{{ doc.solids_tons or "0" }}</strong></div>
+      <div>Tons to be used off-site at planned rates: <strong></strong></div>
+      <div>Will the planned per acre application rates use all of the Solids?</div>
+    </div>
+    <div class="tb-foot">
+      <span>Printed: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 7 ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 7 - Nutrients Applied/Needed at Planned Solids Rates</h2>
+    <p class="tb-warn">Red cells? Proceed to adjustment page and fix.</p>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th rowspan="2">LMU / Field #</th>
+          <th colspan="3">Nutrients Applied at Planned Rates</th>
+          <th colspan="3">Supplemental Nutrients Needed at Planned Rates</th>
+          <th rowspan="2" class="tb-vert"><span>Lime T/Ac</span></th>
+          <th rowspan="2" class="tb-vert"><span>Max Rate tons/ac</span></th>
+          <th rowspan="2" class="tb-vert"><span>Planned Solids tons/ac</span></th>
+          <th rowspan="2" class="tb-vert"><span>Planned Solids per field (tons)</span></th>
+          <th rowspan="2" class="tb-vert"><span>% of Maximum to apply</span></th>
+        </tr>
+        <tr>
+          <th>N Lb/ac</th><th>P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th>K<sub>2</sub>O Lb/ac</th>
+          <th>N Lb/ac</th><th>P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th>K<sub>2</sub>O Lb/ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td></td><td></td><td></td>
+            <td></td><td></td><td></td>
+            <td></td>
+            <td class="num">{{ f.max_rate }}</td>
+            <td class="num">{{ f.planned_rate }}</td>
+            <td class="num">{{ f.planned_field }}</td>
+            <td class="num">{{ f.planned_pct }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 8 / buffers (non-application) ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>Table 8 - Non Application Areas by Field</h2>
+    <p class="tb-note">
+      FS = 393-Filter Strip; FB = 386-Field Border; RFB = 391-Riparian Forest Buffer; OLEA = Other Land Excluded Area
+    </p>
+    <table class="tb-table">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th>FS Acres</th>
+          <th>FB Acres</th>
+          <th>RFB Acres</th>
+          <th>OLEA Acres</th>
+          <th>Total Excluded Acres</th>
+          <th>Field Acres</th>
+          <th>Application Acres</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ f.fs }}</td>
+            <td class="num">{{ f.fb }}</td>
+            <td class="num">{{ f.rfb }}</td>
+            <td class="num">{{ f.olea }}</td>
+            <td class="num">{{ f.buffer_acres }}</td>
+            <td class="num">{{ f.total_acres }}</td>
+            <td class="num">{{ f.acres }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Totals</th>
+          <th colspan="4"></th>
+          <th class="num">{{ "%.2f"|format(doc.total_buffer_acres) }}</th>
+          <th class="num">{{ "%.2f"|format(doc.total_field_acres) }}</th>
+          <th class="num">{{ "%.2f"|format(doc.total_app_acres) }}</th>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="tb-note">
+      Total 590-633 application acres: <strong>{{ "%.2f"|format(doc.total_app_acres) }}</strong>
+      &nbsp;&nbsp; Total 590-633 Field Acres: <strong>{{ "%.2f"|format(doc.total_field_acres) }}</strong>
+    </p>
+    <p class="tb-footnote">See Application Map for location of buffers</p>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+  {# ── Table 12 AWC ── #}
+  <section class="tb-page">
+    <div class="tb-header">Waste Utilization and Nutrient Management Plan</div>
+    <h2>
+      Table 12 - Available Water Capacity to 24 inches (or less) of predominant soil
+      in fields receiving effluent and Texture of the most restrictive soil layer in the upper 24 inches
+    </h2>
+    <table class="tb-table tb-awc">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th>AWC (inches)</th>
+          <th>Restrictive Texture</th>
+          <th>LMU / Field #</th>
+          <th>AWC (inches)</th>
+          <th>Restrictive Texture</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in range(0, doc.fields|length, 2) %}
+          {% set left = doc.fields[i] %}
+          {% set right = doc.fields[i + 1] if i + 1 < doc.fields|length else none %}
+          <tr>
+            <td>{{ left.field_no }}</td>
+            <td class="num">{{ left.awc }}</td>
+            <td>{{ left.texture }}</td>
+            <td>{% if right %}{{ right.field_no }}{% endif %}</td>
+            <td class="num">{% if right %}{{ right.awc }}{% endif %}</td>
+            <td>{% if right %}{{ right.texture }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tb-foot">
+      <span>Printed on: {{ doc.printed_on }}</span>
+      <span>Plan is based on: {{ doc.plan_version }}</span>
+    </div>
+  </section>
+
+</article>
+
+<div class="actions no-print">
+  <button class="btn" type="button" onclick="window.print()">Print</button>
+  <a class="btn ghost" href="/">Welcome</a>
+  {% if destination_path %}
+    <a class="btn secondary" href="{{ destination_path }}">Open printed plan</a>
+  {% endif %}
+</div>
+{% endblock %}

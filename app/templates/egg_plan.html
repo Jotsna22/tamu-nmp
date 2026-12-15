@@ -1,0 +1,616 @@
+{% extends "base.html" %}
+{% block title %}Egg Operation Chicken Plan{% endblock %}
+{% block bodyclass %}egg-plan-page{% endblock %}
+{% block content %}
+<style>
+  .ep-screen { margin-bottom: 1rem; }
+  .ep-doc {
+    background: #fff; color: #111; border: 1px solid #ccc;
+    padding: 1.25rem 1.5rem 2rem; max-width: 58rem;
+    font-size: 0.92rem; line-height: 1.45;
+  }
+  .ep-doc h1 { text-align: center; font-size: 1.15rem; margin: 0 0 0.75rem; font-weight: 700; }
+  .ep-doc h2 {
+    font-size: 0.98rem; margin: 1.35rem 0 0.45rem; color: #500000;
+    border-bottom: 1px solid #ddd; padding-bottom: 0.2rem;
+  }
+  .ep-doc h3 { font-size: 0.92rem; margin: 1rem 0 0.35rem; }
+  .ep-doc p { margin: 0.45rem 0; }
+  .ep-doc ul { margin: 0.4rem 0 0.6rem 1.2rem; padding: 0; }
+  .ep-doc li { margin: 0.25rem 0; }
+  .ep-meta {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+    font-size: 0.82rem; color: #444; margin-bottom: 0.75rem;
+  }
+  .ep-page { margin: 1.5rem 0; padding-top: 0.5rem; border-top: 1px dashed #ccc; }
+  .ep-page:first-of-type { border-top: none; padding-top: 0; }
+  .ep-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.82rem; }
+  .ep-table th, .ep-table td { border: 1px solid #888; padding: 0.28rem 0.4rem; vertical-align: top; }
+  .ep-table th { background: #f3eee6; font-weight: 600; text-align: left; }
+  .ep-table td.num, .ep-table th.num { text-align: right; white-space: nowrap; }
+  .ep-table tfoot td { font-weight: 600; background: #faf7f2; }
+  .ep-box { border: 1px solid #999; padding: 0.65rem 0.8rem; margin: 0.6rem 0; background: #fafafa; }
+  .ep-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; }
+  .ep-sig { margin-top: 1.5rem; }
+  .ep-sig .line { border-bottom: 1px solid #333; min-height: 1.4rem; margin: 0.35rem 0 0.15rem; }
+  .ep-sig label { font-size: 0.82rem; color: #444; }
+  .ep-footnote { font-size: 0.8rem; color: #444; margin-top: 0.75rem; }
+  .ep-fill { font-weight: 600; color: #500000; }
+  @media (max-width: 800px) { .ep-grid2 { grid-template-columns: 1fr; } }
+  @media print {
+    .ep-screen, .topbar, .steps, .footer, .actions { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .ep-doc { border: none; padding: 0; max-width: none; font-size: 10pt; }
+    .ep-page { page-break-before: always; border: none; }
+    .ep-page:first-of-type { page-break-before: auto; }
+    .ep-doc h2, .ep-fill { color: #000; }
+  }
+</style>
+
+<div class="ep-screen">
+  <h1 class="cover-screen-title">Egg Operation Chicken Plan</h1>
+  <p class="lede">
+    Waste Utilization and Nutrient Management Plan for egg operations (effluent and solids).
+    Layout follows the Excel EggPlan printout; values come from General, AFOInfo, AnalysisInfo,
+    Buffers, PI, AWC, and rate adjustments.
+  </p>
+</div>
+
+<article class="ep-doc" aria-label="Egg Operation Chicken Plan printed document">
+  <div class="ep-meta">
+    <span><strong>Farm:</strong> {{ doc.farm_name }}</span>
+    <span><strong>County:</strong> {{ doc.county }}</span>
+    {% if doc.permit_number and doc.permit_number != "0" %}
+      <span><strong>Permit:</strong> {{ doc.permit_number }}</span>
+    {% endif %}
+    <span><strong>Printed:</strong> {{ doc.printed_at }}</span>
+  </div>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>EXECUTIVE SUMMARY</h2>
+    <h3>LOCATION AND PURPOSE OF THE PLAN</h3>
+    <p>
+      This egg operation is located in
+      <span class="ep-fill">{{ doc.county }}</span> County
+      (see attached topo map and plan map for location). The purpose of this plan is to outline the
+      details of the land application of the effluent and solids produced by this operation. When the
+      plan is fully implemented, it should minimize the effects of the land application of animal
+      wastes on the soil, water, air, plant, and animal resources in and around the application area.
+      This plan, when applied, will meet the requirements of the Natural Resources Conservation
+      Service Waste Utilization Standard and Nutrient Management Standard.
+    </p>
+    <p>
+      The plan is for the year of
+      <span class="ep-fill">{{ doc.plan_year }}</span>
+      and will remain in effect until revision based on new soil or manure analysis or crop change
+      (yield or crop) result in a new P-Index rating or plan classification (NMP-NUP). Approximately
+      <span class="ep-fill">{{ doc.animal_count }}</span> head will be confined. The average weight of
+      each bird will be <span class="ep-fill">{{ doc.animal_weight }}</span> pounds. The animals will
+      be confined for <span class="ep-fill">{{ doc.days_confined }}</span> days for
+      <span class="ep-fill">{{ doc.hours_confined }}</span> hours per day.
+    </p>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>SOLIDS APPLICATION</h2>
+    <p>
+      In situations where more land is available than is needed to utilize the maximum application
+      rate on each field, the application rates in Table 6 have been reduced down to the level that
+      does not exceed the amount of solids produced. Table 7 indicates the amount of nutrients
+      provided and, if needed, the supplemental nutrients which must be applied when the application
+      is based on these rates. The amounts of supplemental nutrients in Table 7 are based on the
+      actual amount of waste available rather than the maximum rate that “could” be applied.
+    </p>
+    <p>
+      The second line from the bottom of Table 6 on the right has a box that will be “YES” or “NO”.
+      When the reduced rates use all solids to be produced in a year, this box will be “Yes”. If the
+      percentages are too low, it will be “No”. If “No”, either more acreage is needed on which to
+      apply the solids or the solids will need to be transported off-site.
+    </p>
+    <p>
+      Actual application will be based on the actual quantities produced, as well as current manure
+      analyses. Application at the MAXIMUM rates shown in Table 4 will result in a more rapid
+      build-up of phosphorus than if applied at lower rates. A different percentage may be used as
+      long as the rate does not exceed the maximum shown in Table 4 for the field and the proper
+      amount of supplemental nutrients are applied. The solids may be applied to the same acreage
+      every year according to the P Index rating as long as the soil test P level does not exceed the
+      200/350 ppm level. Rates given are based on Table 2 or 2a as applicable. Annual application
+      rate for fields in a TMDL area with a Soil Test P level equal to or greater than 500 ppm or any
+      field in a TMDL area with P Index Rating of Very High is 0.5 annual crop removal rate.
+    </p>
+
+    <h2>EFFLUENT APPLICATION</h2>
+    <p>
+      The maximum effluent application rates are given in Table 8 for each field. This table provides
+      the current soil test P level, maximum P<sub>2</sub>O<sub>5</sub> application rate, effluent
+      either in gallons per acre or acre inches per acre and the amount of effluent that can be
+      applied per field. The maximum amount of effluent that can be utilized on the fields planned is
+      indicated in a box near the lower left corner of Table 8. When the total application acres are
+      adequate to allow all of the effluent to be applied, “Adequate” will be indicated below this
+      box. If “Not Adequate” is indicated, then the lower box will indicate the amount of effluent
+      that must be utilized off-site unless more fields/acres are added.
+    </p>
+    <p>
+      The estimated amounts of N, P, and K contained in the effluent are provided in Table 9 for the
+      maximum application rate indicated in Table 8. Supplemental N and K<sub>2</sub>O will be
+      applied to achieve the yield goals when recommended by the soil test and the maximum rates of
+      the effluent do not meet the crop requirements. In situations where more land is available than
+      is needed, the application rates in Table 10 have been reduced to the level that does not exceed
+      the amount of effluent produced; Table 11 shows nutrients provided and supplemental nutrients
+      needed at those planned rates.
+    </p>
+    <p>
+      <strong>Maximum Hourly Application Rate</strong> — determined by the texture of the soil layer
+      with the lowest permeability within the upper 24 inches of the predominant soil in each field.
+      The hourly application rate must be low enough to avoid runoff and/or ponding. For effluent
+      with 0.5% solids or less, DO NOT exceed the rates shown in Table 1 of the attached Job Sheet
+      “Waste Utilization, Determining Effluent Application Rates”.
+    </p>
+    <p>
+      <strong>Maximum One Time Application Rate</strong> — the amount that will bring the top 24
+      inches of the soil to 100% field capacity, determined by subtracting the amount of water stored
+      in the soil from the available water holding capacity (AWC). AWC values are given in Table 12.
+    </p>
+    <p>
+      Land application of solids and/or effluent should be made at appropriate times to meet crop
+      needs, but can be made at any time as long as the total annual (or biennial) rate, maximum
+      hourly rate, and the maximum one time application rates are not exceeded. Effluent should be
+      surface applied uniformly. No runoff or ponding should occur during application. Neither
+      effluent nor solids will be applied to slopes &gt;8% with a runoff curve &gt;80, or steeper
+      than 16% slope with a runoff curve of 70 or greater, unless the application is part of an
+      erosion control plan. Waste will not be spread at night, during rainfall events, or on frozen
+      or saturated soils if a potential risk for runoff exists.
+    </p>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 1 — Nutrient Availability</h2>
+    <div class="ep-grid2">
+      <div class="ep-box">
+        <p><strong>Effluent analysis</strong> (lb / acre-inch)</p>
+        <table class="ep-table">
+          <thead><tr><th></th><th class="num">Analysis %</th><th class="num">lb / ac-in</th></tr></thead>
+          <tbody>
+            <tr><th>N</th><td class="num">{{ doc.effluent_n }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_effluent_n) }}</td></tr>
+            <tr><th>P<sub>2</sub>O<sub>5</sub></th><td class="num">{{ doc.effluent_p }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_effluent_p2o5) }}</td></tr>
+            <tr><th>K<sub>2</sub>O</th><td class="num">{{ doc.effluent_k }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_effluent_k2o) }}</td></tr>
+          </tbody>
+        </table>
+        <p>Volume: <span class="ep-fill">{{ doc.effluent_acre_feet }}</span>
+           · Units: <span class="ep-fill">{{ doc.effluent_units }}</span></p>
+      </div>
+      <div class="ep-box">
+        <p><strong>Solids analysis</strong> (lb / wet ton)</p>
+        <table class="ep-table">
+          <thead><tr><th></th><th class="num">Analysis %</th><th class="num">lb / ton</th></tr></thead>
+          <tbody>
+            <tr><th>N</th><td class="num">{{ doc.solids_n }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_solids_n) }}</td></tr>
+            <tr><th>P<sub>2</sub>O<sub>5</sub></th><td class="num">{{ doc.solids_p }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_solids_p2o5) }}</td></tr>
+            <tr><th>K<sub>2</sub>O</th><td class="num">{{ doc.solids_k }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_solids_k2o) }}</td></tr>
+          </tbody>
+        </table>
+        <p>Moisture %: <span class="ep-fill">{{ doc.solids_moisture }}</span>
+           · Dry tons solids: <span class="ep-fill">{{ doc.dry_tons_solids }}</span></p>
+      </div>
+    </div>
+
+    <h2>TABLE 3 — Crop Removal Rates (For Information Only)</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop and P Index Level</th>
+          <th class="num">N lbs/Ac/Yr</th>
+          <th class="num">P<sub>2</sub>O<sub>5</sub> lbs/Ac/Yr</th>
+          <th class="num">K<sub>2</sub>O lbs/Ac/Yr</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · PI {{ f.pi_class }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 4 — Maximum Solids Application Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop / PI</th>
+          <th class="num">Soil Test P (ppm)</th>
+          <th>A/B</th>
+          <th class="num">Max P<sub>2</sub>O<sub>5</sub> lbs/Ac</th>
+          <th class="num">Max Solids tons/Ac</th>
+          <th class="num">Total Solids / Field (tons)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · {{ f.pi_class }}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">0</td>
+            <td class="num">{{ "%.2f"|format(f.max_solids_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_solids_tons_field) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">Total Application Acres: {{ "%.2f"|format(doc.total_app_acres) }}</td>
+          <td colspan="4">Max solids on-site (tons): {{ "%.2f"|format(doc.total_max_solids_tons) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>TABLE 5 — Nutrients at Maximum Solids Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">Supp. N</th><th class="num">Supp. P<sub>2</sub>O<sub>5</sub></th><th class="num">Supp. K<sub>2</sub>O</th>
+          <th class="num">Lime T/Ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">{{ plan.lime or "0" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 6 — Planned Solids Application Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th class="num">Max tons/ac</th>
+          <th class="num">Planned tons/ac</th>
+          <th class="num">Planned tons/field</th>
+          <th class="num">% of Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_solids_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_solids_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_solids_tons_field) }}</td>
+            <td class="num">{{ "%.0f"|format(f.pct_of_max_solids) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6">Total Planned Solids: {{ "%.2f"|format(doc.total_planned_solids_tons) }} tons</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>TABLE 7 — Nutrients at Planned Solids Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">Supp. N</th><th class="num">Supp. P<sub>2</sub>O<sub>5</sub></th><th class="num">Supp. K<sub>2</sub>O</th>
+          <th class="num">Lime T/Ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">{{ plan.lime or "0" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 8 — Maximum Effluent Application Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop / PI</th>
+          <th class="num">Soil Test P (ppm)</th>
+          <th>A/B</th>
+          <th class="num">Max P<sub>2</sub>O<sub>5</sub> lbs/Ac</th>
+          <th class="num">Max Effluent rate</th>
+          <th class="num">Planned Effluent rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · {{ f.pi_class }}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">0</td>
+            <td class="num">{{ "%.2f"|format(f.max_effluent_rate) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_effluent_rate) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 9 — Nutrients at Maximum Effluent Rates</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU / Field #</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">Supp. N</th><th class="num">Supp. P<sub>2</sub>O<sub>5</sub></th><th class="num">Supp. K<sub>2</sub>O</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="7">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 10 — Planned Effluent Application Rates · TABLE 11 — Nutrients at Planned Rates</h2>
+    <p class="ep-footnote">
+      Planned effluent columns mirror Table 8 rates until AdjEff is fully ported. Will the planned
+      rates use all of the effluent? <span class="ep-fill">—</span>
+    </p>
+
+    <h2>TABLE 12 — Available Water Capacity (AWC)</h2>
+    <table class="ep-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th>Soil texture</th>
+          <th class="num">AWC (top 24 in.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td>{{ f.soil_texture }}</td>
+            <td class="num">{{ f.awc }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="3">None entered</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>EFFLUENT AND SOLIDS STORAGE AND TESTING</h2>
+    <p>
+      Effluent and solids will be stored in facilities designed, constructed, and maintained according
+      to USDA NRCS Standards and specifications. Effluent and solids sampling is needed to get a
+      better idea of the nutrients actually being applied. Samples will be collected annually, or in
+      the year of its use if waste is typically stored for more than 1 year, and submitted immediately
+      to a lab for testing. Request analysis for percent dry matter, solids, total nitrogen, total
+      phosphorus, and total potassium. TCEQ sampling rules and testing requirements will be followed
+      on permitted sites.
+    </p>
+
+    <h2>COLLECTING SOIL SAMPLES FOR ANALYSIS</h2>
+    <p>
+      Collect a composite sample for each field (or area of similar soils and management not more
+      than 40 acres) comprised of 10–15 randomly selected cores (0–6 inches, or 3–9 inches when
+      injection is deeper than 6"). Request analysis for nitrate nitrogen, plant-available phosphorus,
+      potassium, sodium, magnesium, calcium, sulfur, boron, conductivity, and pH. Note that samples
+      are from an effluent or solids application area. Soil test method: Mehlich III by ICP. Tested
+      annually to monitor P build-up.
+    </p>
+    <p>
+      When available P is above 200/350 ppm or the field is in a TMDL watershed, the maximum annual
+      application rate is limited to crop P removal not to exceed annual nitrogen removal.
+      {% if doc.tmdl and doc.tmdl != "0" %}
+        TMDL status: <span class="ep-fill">{{ doc.tmdl }}</span>.
+      {% endif %}
+    </p>
+
+    <h2>MORTALITY MANAGEMENT</h2>
+    <p>
+      All mortality will be disposed of properly within 3 days according to TCEQ rules. The preferred
+      method for disposal of routine mortality is by a rendering plant.
+      Routine disposal for this operation:
+      <span class="ep-fill">{{ doc.dead_bird_disposal if doc.dead_bird_disposal != "0" else "—" }}</span>.
+    </p>
+    <p>
+      On-farm disposal of catastrophic mortality may be considered if site conditions permit (burial,
+      composting, incineration). Mortality burial sites shall be located outside the 100-year
+      floodplain and not less than 200 feet from a well, spring, or water course.
+      <strong>A FIELD INVESTIGATION BY A QUALIFIED PROFESSIONAL SHOULD BE MADE BEFORE AN AREA IS
+      USED FOR A BURIAL SITE.</strong> The TCEQ Industrial and Hazardous Waste Permits Section,
+      MC-130 must be contacted before burial of catastrophic mortality
+      (PO Box 13087, Austin, TX 78711-3087 · Phone 512-239-2334).
+    </p>
+
+    <h2>AIR QUALITY / ODOR</h2>
+    <ul>
+      <li>Avoid spreading effluent or solids when wind will blow odors toward populated areas.</li>
+      <li>Avoid spreading immediately before weekends or holidays if people are likely to be engaged in nearby outdoor activities.</li>
+      <li>Avoid spreading near heavily traveled highways.</li>
+      <li>Make applications in the morning when the air is warming, rather than in the late afternoon.</li>
+      <li>All materials will be handled to minimize particulate matter, odors, and greenhouse gas emissions.</li>
+    </ul>
+
+    <h2>RECORD KEEPING</h2>
+    <p>
+      Detailed records should be maintained for all application of animal waste (date, time, location,
+      amount, weather, wind speed and direction, etc.). A rain gauge should be at the application
+      site. All records must be kept for at least 5 years. A copy of the effluent and/or solids
+      analysis and a Waste Utilization Guidelines Sheet should be given to anyone who uses waste
+      off-site.
+    </p>
+    <div class="ep-box">
+      <strong>Record of waste leaving the farm or used as feed</strong>
+      <table class="ep-table" style="margin-top:0.5rem;">
+        <thead><tr><th>Date</th><th>Hauler or Recipient</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>OPERATION AND MAINTENANCE</h2>
+    <p>
+      Application equipment should be maintained in good working order and calibrated annually.
+      Information on calibrating manure spreaders: TCE L-5175. Big gun sprinklers: Arkansas Extension
+      “Calibrating Stationary Big Gun Sprinklers for Manure Application”. Tank spreaders / traveling
+      guns: Nebraska Extension G95-1267-A. Lagoon management: TCE E9. Any changes should be
+      discussed with the local SWCD or USDA NRCS prior to implementation.
+    </p>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLES 1, 2 and 2a</h2>
+    <p>
+      Values in Table 1 may be based on actual analysis or “book” values during initial planning.
+      Site-specific data will be used as soon as feasible. Manure and/or effluent will be tested
+      annually or in the year of application if stored more than one year. If actual values are more
+      than 10% higher or lower than estimated values, this plan will need revision.
+    </p>
+    <p>
+      Application of waste products may be made up to the Maximum Rate in Table 2 (NMP) or Table 2a
+      (NUP). Table 2 rates are based on crop requirements; Table 2a rates are based on crop removal.
+    </p>
+
+    <h3>TABLE 2 — NMP Criteria</h3>
+    <p>Required where Soil Test P Level is less than 200 ppm statewide, or &lt; 350 ppm in arid areas with a named stream &gt; one mile.</p>
+    <table class="ep-table">
+      <thead><tr><th>P – Index Rating</th><th>Maximum Annual P Application</th></tr></thead>
+      <tbody>
+        <tr><td>Very Low, Low</td><td>Annual Nitrogen (N) Requirement</td></tr>
+        <tr><td>Medium</td><td>2.0 × Annual Crop P Requirement</td></tr>
+        <tr><td>High</td><td>1.5 × Annual Crop P Requirement</td></tr>
+        <tr><td>Very High</td><td>1.0 × Annual Crop P Requirement</td></tr>
+      </tbody>
+    </table>
+
+    <h3>TABLE 2a — NUP Criteria</h3>
+    <p>
+      Required by TCEQ where Soil Test P ≥ 200 ppm in non-arid areas, or ≥ 350 ppm in arid areas
+      with a named stream &gt; one mile, or ≥ 200 ppm in arid areas with a named stream &lt; one mile.
+    </p>
+    <table class="ep-table">
+      <thead><tr><th>P – Index Rating</th><th>Maximum Annual P Application</th></tr></thead>
+      <tbody>
+        <tr><td>Very Low, Low</td><td>1.5 × Annual Crop P Removal</td></tr>
+        <tr><td>Medium / High</td><td>1.0 × Annual Crop P Removal</td></tr>
+        <tr><td>Very High or STP ≥ 500 ppm in TMDL areas</td><td>0.5 × Annual Crop P Removal</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ep-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>SIGNATURES</h2>
+    <div class="ep-sig ep-grid2">
+      <div>
+        <label>Plan Prepared by:</label>
+        <div class="line">{{ doc.planner_name if doc.planner_name != "0" else "" }}</div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+      <div>
+        <label>Plan Approved by:</label>
+        <div class="line"></div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+    </div>
+    <div class="ep-sig" style="margin-top:2rem;">
+      <label>Producer Signature:</label>
+      <div class="line"></div>
+      <label>Date:</label>
+      <div class="line" style="max-width:12rem;"></div>
+      <p class="ep-footnote">
+        The producer's signature indicates that this plan has been discussed with him/her.
+        If this plan is not signed by the producer, indicate how the plan was provided to the producer.
+      </p>
+      <div class="line" style="min-height:2.5rem;"></div>
+    </div>
+    <p class="ep-footnote" style="margin-top:2rem;">
+      Plan is based on: {{ doc.plan_based_on }} · Printed on: {{ doc.printed_at }}
+    </p>
+  </section>
+</article>
+
+<div class="actions">
+  <button type="button" class="btn" onclick="window.print()">Print plan</button>
+  <a class="btn secondary" href="/sheet/cover">Cover Page</a>
+  <a class="btn secondary" href="/plan/pi-report">PI Report</a>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

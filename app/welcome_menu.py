@@ -27,7 +27,7 @@ UTILITY_BUTTONS = [
     },
     {
         "label": "EXIT / SAVE",
-        "href": "/plan/save",
+        "href": "/?save=1",
         "macro": "Close_Program",
         "ready": True,
     },
@@ -56,34 +56,28 @@ SHORTCUT_GROUPS = [
     {
         "title": "P Index",
         "buttons": [
-            {"label": "East TX PI", "href": "/plan/pi", "macro": "go_EastTX", "ready": True},
-            {"label": "West TX PI", "href": "/plan/pi", "macro": "go_WestTX", "ready": True},
-            {"label": "Runoff", "href": "/sheet/runoff", "macro": "go_Runoff", "ready": False},
-            {"label": "PI Report", "href": "/plan/pi", "macro": "go_PI_Report", "ready": True},
+            {"label": "East TX PI", "href": "/plan/pi-east", "macro": "go_EastTX", "ready": True},
+            {"label": "West TX PI", "href": "/plan/pi-west", "macro": "go_WestTX", "ready": True},
+            {"label": "Runoff", "href": "/plan/runoff", "macro": "go_Runoff", "ready": True},
+            {"label": "PI Report", "href": "/plan/pi-report", "macro": "go_PI_Report", "ready": True},
         ],
     },
     {
         "title": "Crops & Rates",
         "buttons": [
-            {"label": "Crops Information", "href": "/sheet/cis", "macro": "go_CIS", "ready": False},
-            {"label": "Available Water Capacity", "href": "/sheet/awc", "macro": "go_AWC", "ready": False},
-            {"label": "Adjust Effluent", "href": "/sheet/adj-eff", "macro": "go_AdjEff", "ready": False},
-            {"label": "Adjust Solids", "href": "/sheet/adj-solids", "macro": "go_AdjSolids", "ready": False},
+            {"label": "Crops Information", "href": "/plan/crops", "macro": "go_CIS", "ready": True},
+            {"label": "Available Water Capacity", "href": "/plan/awc", "macro": "go_AWC", "ready": True},
+            {"label": "Adjust Effluent", "href": "/plan/adj-eff", "macro": "go_AdjEff", "ready": True},
+            {"label": "Adjust Solids", "href": "/plan/adj-solids", "macro": "go_AdjSolids", "ready": True},
         ],
     },
     {
         "title": "Tables",
         "buttons": [
             {"label": "Tables", "href": "/plan/summary", "macro": "go_Tables", "ready": True},
-            {"label": "Cover Page", "href": "/sheet/cover", "macro": "go_Cover", "ready": False},
-            {
-                "label": "Document Actual Application",
-                "href": "/sheet/actual-appl",
-                "macro": "go_ActualAppl",
-                "ready": False,
-            },
-            {"label": "Manure", "href": "/plan/manure", "macro": "go_Manure", "ready": True},
-            {"label": "S Database", "href": "/sheet/s", "macro": "go_S", "ready": False},
+            {"label": "Cover Page", "href": "/sheet/cover", "macro": "go_Cover", "ready": True},
+            {"label": "Manure", "href": "/sheet/manure", "macro": "go_Manure", "ready": True},
+            {"label": "S Database", "href": "/sheet/s", "macro": "go_S", "ready": True},
         ],
     },
     {
@@ -91,41 +85,51 @@ SHORTCUT_GROUPS = [
         "buttons": [
             {"label": "Litter Information", "href": "/plan/litter", "macro": "go_LitterInfo", "ready": True},
             {"label": "Bird Information", "href": "/plan/birds", "macro": "go_BirdInfo", "ready": True},
-            {"label": "Birds", "href": "/sheet/birds", "macro": "go_Birds", "ready": False},
-            {"label": "Dry Chicken Plan", "href": "/sheet/chicken-plan", "macro": "go_ChickenPlan", "ready": False},
+            {"label": "Birds", "href": "/sheet/birds", "macro": "go_Birds", "ready": True},
+            {"label": "Dry Chicken Plan", "href": "/sheet/chicken-plan", "macro": "go_ChickenPlan", "ready": True},
             {
                 "label": "Egg Operation Chicken Plan",
                 "href": "/sheet/egg-plan",
                 "macro": "go_EggPlan",
-                "ready": False,
+                "ready": True,
             },
         ],
     },
     {
         "title": "Other Livestock",
         "buttons": [
-            {"label": "Animal Info", "href": "/plan/afo", "macro": "go_Welcome_AFOInfo", "ready": True},
+            {
+                "label": "Animal Information",
+                "href": "/plan/afo",
+                "macro": "go_Welcome_AFOInfo",
+                "ready": True,
+            },
             {
                 "label": "Analysis Information",
                 "href": "/plan/analysis",
                 "macro": "go_Welcome_AnalysisInfo",
                 "ready": True,
             },
-            {"label": "Solids Plan", "href": "/sheet/dry-plan", "macro": "go_DryPlan", "ready": False},
-            {"label": "Effluent Plan", "href": "/sheet/wet-plan", "macro": "go_WetPlan", "ready": False},
+            {"label": "Solids Plan", "href": "/sheet/dry-plan", "macro": "go_DryPlan", "ready": True},
+            {"label": "Effluent Plan", "href": "/sheet/wet-plan", "macro": "go_WetPlan", "ready": True},
             {
                 "label": "Solids and Effluent Plan",
                 "href": "/sheet/wet-dry-plan",
                 "macro": "go_WetDryPlan",
-                "ready": False,
+                "ready": True,
             },
         ],
     },
     {
         "title": "BioSolids",
         "buttons": [
-            {"label": "BioSolids Information", "href": "/plan/bio", "macro": "go_BioInfo", "ready": True},
-            {"label": "Bio-Solid Plan", "href": "/sheet/biosolid-plan", "macro": "go_BiosolidPlan", "ready": False},
+            {
+                "label": "BioSolids Information",
+                "href": "/plan/bio",
+                "macro": "go_BioInfo",
+                "ready": True,
+            },
+            {"label": "Bio-Solid Plan", "href": "/sheet/biosolid-plan", "macro": "go_BiosolidPlan", "ready": True},
         ],
     },
     {
@@ -135,25 +139,25 @@ SHORTCUT_GROUPS = [
                 "label": "Non-Producer Solids Plan",
                 "href": "/sheet/np-solids",
                 "macro": "go_NP_SolidsPlan",
-                "ready": False,
+                "ready": True,
             },
             {
                 "label": "Non-Producer Effluent Plan",
                 "href": "/sheet/np-eff",
                 "macro": "go_NP_EffPlan",
-                "ready": False,
+                "ready": True,
             },
             {
                 "label": "Non-Producer Both Effluent & Solids Plan",
                 "href": "/sheet/np-both",
                 "macro": "go_NP_BothPlan",
-                "ready": False,
+                "ready": True,
             },
             {
                 "label": "Non-Producer Dry Chicken Plan",
                 "href": "/sheet/np-chicken",
                 "macro": "go_NP_CkPlan",
-                "ready": False,
+                "ready": True,
             },
         ],
     },
@@ -193,10 +197,15 @@ SHEET_PAGES = {
         "excel": "Cover",
         "blurb": "Signature cover for the printed plan: owner, planner, plan type, expiration date.",
     },
+    "manure": {
+        "title": "Manure",
+        "excel": "Manure",
+        "blurb": "Converts litter, solids, effluent, and biosolids analysis percentages to lb nutrient per ton or per 1000 gallons.",
+    },
     "actual-appl": {
         "title": "Document Actual Application",
         "excel": "ActualAppl",
-        "blurb": "Record what was actually applied versus the planned rates.",
+        "blurb": "Record actual application and yield per field versus planned maximum rates; calculates applied N, P2O5, and K2O when an analysis is available.",
     },
     "s": {
         "title": "S Database",
@@ -206,7 +215,7 @@ SHEET_PAGES = {
     "birds": {
         "title": "Birds",
         "excel": "Birds",
-        "blurb": "Calculated bird / mortality summary fed by Bird Information.",
+        "blurb": "Average Number of Birds Calculation Sheet for Broilers. Fed by Bird Information; used for CAFO bird counts.",
     },
     "chicken-plan": {
         "title": "Dry Chicken Plan",
@@ -245,7 +254,7 @@ SHEET_PAGES = {
     },
     "np-eff": {
         "title": "Non-Producer Effluent Plan",
-        "excel": "NP_EFFPlan",
+        "excel": "NP_EffPlan",
         "blurb": "Printed plan when you import effluent from another producer.",
     },
     "np-both": {

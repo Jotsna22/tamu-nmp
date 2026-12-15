@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import date
 from pathlib import Path
@@ -11,7 +12,22 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader
 
+from engine.actual_appl import build_view, seed_rows
+from engine.birds import calculate_birds
 from engine.buffers import BufferError, asks_stream_question, build_fields, totals
+from engine.chicken_plan import build_chicken_plan
+from engine.cover import build_cover
+from engine.biosolid_plan import build_biosolid_plan
+from engine.dry_plan import build_dry_plan
+from engine.egg_plan import build_egg_plan
+from engine.np_both_plan import build_np_both_plan
+from engine.np_ck_plan import build_np_ck_plan
+from engine.np_eff_plan import build_np_eff_plan
+from engine.np_solids_plan import build_np_solids_plan
+from engine.printed_plans import PRINTED_PLANS, build_printed_plan
+from engine.wet_dry_plan import build_wet_dry_plan
+from engine.wet_plan import build_wet_plan
+from engine.s_database import load_s_database
 from engine.lookups import (
     BIOSOLID_TYPES,
     DEAD_BIRD_DISPOSAL,
@@ -23,9 +39,16 @@ from engine.lookups import (
     county_names,
     rainfall_for_county,
 )
-from engine.manure import effluent_nutrients, gallons_from_acre_feet, moisture_from_dry_matter, solids_nutrients
+from engine.manure import build_manure_view, gallons_from_acre_feet, moisture_from_dry_matter
 from engine.models import PlanState
-from engine.phosphorus_index import FACTOR_ORDER, FACTORS, score_phosphorus_index
+from engine.phosphorus_index import (
+    CLASSIFICATION_ROWS,
+    COLUMN_FACTORS,
+    EFFLUENT_NOTE,
+    FACTOR_ORDER,
+    factors_for_region,
+    score_phosphorus_index,
+)
 from engine.routing import RoutingError, next_step, pi_region, plan_destination
 from .welcome_menu import SHEET_PAGES, SHORTCUT_BOTTOM, SHORTCUT_TOP
 
@@ -60,8 +83,6 @@ WIZARD = [
     ("buffers", "Application Areas"),
     ("operation", "Operation"),
     ("pi", "P Index"),
-    ("manure", "Nutrients"),
-    ("summary", "Plan"),
 ]
 
 
@@ -106,11 +127,19 @@ def render(request: Request, name: str, plan: PlanState, status_code: int = 200,
 @app.get("/")
 async def welcome(request: Request):
     plan_id, plan = _get_plan(request)
+    # Shortcuts "EXIT / SAVE" lands here with ?save=1 — persist, then show Saved.
+    just_saved = False
+    if request.query_params.get("save") == "1":
+        _persist_plan(plan_id, plan)
+        just_saved = True
+    elif request.query_params.get("saved") == "1":
+        just_saved = True
     response = render(
         request,
         "welcome.html",
         plan,
         step="welcome",
+        just_saved=just_saved,
     )
     return _attach_cookie(response, plan_id)
 
@@ -170,6 +199,13 @@ async def general_post(request: Request):
         setattr(plan, key, str(form.get(key, "")).strip())
     if plan.tceq_permitted != "Yes":
         plan.permit_number = ""
+    
+    # Automatically set rainfall_class based on county
+    if plan.county:
+        rainfall = rainfall_for_county(plan.county)
+        if rainfall:
+            plan.rainfall_class = rainfall
+    
     try:
         next_step(plan, "general")
     except RoutingError as exc:
@@ -359,6 +395,24 @@ def _first_operation_path(plan: PlanState) -> str:
     ]
 
 
+def _step_url(step: str) -> str:
+    """Map routing step names to site paths (Excel GoCmds sheet targets)."""
+    return {
+        "birds": "/plan/birds",
+        "pi_report": "/plan/pi-report",
+        "pi_east": "/plan/pi-east",
+        "pi_west": "/plan/pi-west",
+        "pi": "/plan/pi-report",
+        "crops": "/plan/crops",
+        "runoff": "/plan/runoff",
+    }.get(step, "/plan/pi-report")
+
+
+def _pi_eval_path(plan: PlanState) -> str:
+    """go_PI_Report_EastTXWestTX destination."""
+    return _step_url(next_step(plan, "pi_report"))
+
+
 @app.get("/plan/operation")
 async def operation_get(request: Request):
     """Excel opened one sheet at a time; keep this URL as a jump to the first of those sheets."""
@@ -410,14 +464,7 @@ async def litter_post(request: Request):
             cake_moisture=_calc_moisture(plan.cake_dry_matter),
         )
         return _attach_cookie(response, plan_id)
-    # Map routing step to URL
-    url_map = {
-        "birds": "/plan/birds",
-        "pi_east": "/plan/pi-east",
-        "pi_west": "/plan/pi-west",
-        "pi": "/plan/pi",
-    }
-    dest = url_map.get(nxt, "/plan/pi")
+    dest = _step_url(nxt)
     return _attach_cookie(RedirectResponse(dest, status_code=303), plan_id)
 
 
@@ -443,21 +490,14 @@ async def birds_post(request: Request):
     plan_id, plan = _get_plan(request)
     _apply_form(plan, await request.form(), BIRD_FIELDS)
     nxt = next_step(plan, "birds")
-    # Map routing step to URL
-    url_map = {
-        "pi_east": "/plan/pi-east",
-        "pi_west": "/plan/pi-west",
-        "pi": "/plan/pi",
-    }
-    dest = url_map.get(nxt, "/plan/pi")
+    dest = _step_url(nxt)
     return _attach_cookie(RedirectResponse(dest, status_code=303), plan_id)
 
 
 @app.get("/plan/bio")
 async def bio_get(request: Request):
+    """BioInfo — open from wizard or Shortcuts (Excel go_BioInfo)."""
     plan_id, plan = _get_plan(request)
-    if plan.waste_type != "Biosolids":
-        return RedirectResponse("/plan/general", status_code=303)
     response = render(
         request,
         "bio.html",
@@ -490,21 +530,13 @@ async def bio_post(request: Request):
             biosolid_types=BIOSOLID_TYPES,
         )
         return _attach_cookie(response, plan_id)
-    # Map routing step to URL
-    url_map = {
-        "pi_east": "/plan/pi-east",
-        "pi_west": "/plan/pi-west",
-        "pi": "/plan/pi",
-    }
-    dest = url_map.get(nxt, "/plan/pi")
-    return _attach_cookie(RedirectResponse(dest, status_code=303), plan_id)
+    return _attach_cookie(RedirectResponse(_step_url(nxt), status_code=303), plan_id)
 
 
 @app.get("/plan/afo")
 async def afo_get(request: Request):
+    """AFOInfo — open from wizard or Shortcuts (Excel go_Welcome_AFOInfo)."""
     plan_id, plan = _get_plan(request)
-    if plan.waste_type not in ("Egg Operation", "Other AFO-CAFO Waste Plan"):
-        return RedirectResponse("/plan/general", status_code=303)
     gallons = ""
     if plan.effluent_acre_feet not in ("", None):
         try:
@@ -525,34 +557,38 @@ async def afo_get(request: Request):
 @app.post("/plan/afo")
 async def afo_post(request: Request):
     plan_id, plan = _get_plan(request)
-    _apply_form(plan, await request.form(), AFO_FIELDS)
-    try:
-        next_step(plan, "afo")
-    except RoutingError as exc:
-        gallons = ""
-        if plan.effluent_acre_feet not in ("", None):
-            try:
-                gallons = f"{gallons_from_acre_feet(plan.effluent_acre_feet):g}"
-            except (TypeError, ValueError):
-                gallons = ""
-        response = render(
-            request,
-            "afo.html",
-            plan,
-            status_code=400,
-            step="operation",
-            error=str(exc),
-            effluent_gallons=gallons,
-        )
-        return _attach_cookie(response, plan_id)
+    form = await request.form()
+    _apply_form(plan, form, AFO_FIELDS)
+    if str(form.get("next", "proceed")).strip() == "welcome":
+        return _attach_cookie(RedirectResponse("/", status_code=303), plan_id)
+    # Excel Proceed to Next Entry → AnalysisInfo for AFO / egg paths.
+    if plan.waste_type in ("Egg Operation", "Other AFO-CAFO Waste Plan", ""):
+        try:
+            next_step(plan, "afo")
+        except RoutingError as exc:
+            gallons = ""
+            if plan.effluent_acre_feet not in ("", None):
+                try:
+                    gallons = f"{gallons_from_acre_feet(plan.effluent_acre_feet):g}"
+                except (TypeError, ValueError):
+                    gallons = ""
+            response = render(
+                request,
+                "afo.html",
+                plan,
+                status_code=400,
+                step="operation",
+                error=str(exc),
+                effluent_gallons=gallons,
+            )
+            return _attach_cookie(response, plan_id)
     return _attach_cookie(RedirectResponse("/plan/analysis", status_code=303), plan_id)
 
 
 @app.get("/plan/analysis")
 async def analysis_get(request: Request):
+    """AnalysisInfo — open from wizard or Shortcuts (Excel go_Welcome_AnalysisInfo)."""
     plan_id, plan = _get_plan(request)
-    if plan.waste_type not in ("Egg Operation", "Other AFO-CAFO Waste Plan"):
-        return RedirectResponse("/plan/general", status_code=303)
     response = render(
         request,
         "analysis.html",
@@ -569,14 +605,20 @@ async def analysis_get(request: Request):
 @app.post("/plan/analysis")
 async def analysis_post(request: Request):
     plan_id, plan = _get_plan(request)
-    _apply_form(plan, await request.form(), ANALYSIS_FIELDS)
+    form = await request.form()
+    _apply_form(plan, form, ANALYSIS_FIELDS)
     if plan.effluent_source != "Other Effluent":
         plan.effluent_other = ""
     if plan.solids_source != "Other Solids":
         plan.solids_other = ""
+    if str(form.get("next", "proceed")).strip() == "welcome":
+        return _attach_cookie(RedirectResponse("/", status_code=303), plan_id)
     try:
         nxt = next_step(plan, "analysis")
     except RoutingError as exc:
+        # Opened from Shortcuts with a non-AFO waste type — still save and continue.
+        if plan.waste_type not in ("Egg Operation", "Other AFO-CAFO Waste Plan", ""):
+            return _attach_cookie(RedirectResponse("/plan/pi-report", status_code=303), plan_id)
         response = render(
             request,
             "analysis.html",
@@ -589,34 +631,14 @@ async def analysis_post(request: Request):
             solid_sources=SOLID_SOURCES,
         )
         return _attach_cookie(response, plan_id)
-    # Map routing step to URL
-    url_map = {
-        "pi_east": "/plan/pi-east",
-        "pi_west": "/plan/pi-west",
-        "pi": "/plan/pi",
-    }
-    dest = url_map.get(nxt, "/plan/pi")
-    return _attach_cookie(RedirectResponse(dest, status_code=303), plan_id)
+    return _attach_cookie(RedirectResponse(_step_url(nxt), status_code=303), plan_id)
 
 
 @app.get("/plan/pi")
 async def pi_get(request: Request):
+    """Wizard 'P Index' step — Excel opens PI_Report as the hub first."""
     plan_id, plan = _get_plan(request)
-    region = pi_region(plan) or "east"
-    current = {key: getattr(plan, f"pi_{key}") for key in FACTOR_ORDER}
-    response = render(
-        request,
-        "pi.html",
-        plan,
-        step="pi",
-        region=region,
-        factors=FACTORS,
-        factor_order=FACTOR_ORDER,
-        current=current,
-        error=None,
-        result=None,
-    )
-    return _attach_cookie(response, plan_id)
+    return _attach_cookie(RedirectResponse("/plan/pi-report", status_code=303), plan_id)
 
 
 @app.post("/plan/pi")
@@ -641,7 +663,7 @@ async def pi_post(request: Request):
             status_code=400,
             step="pi",
             region=region,
-            factors=FACTORS,
+            factors=factors_for_region(region),
             factor_order=FACTOR_ORDER,
             current=current,
             error=str(exc),
@@ -668,7 +690,7 @@ async def pi_post(request: Request):
         plan,
         step="pi",
         region=region,
-        factors=FACTORS,
+        factors=factors_for_region(region),
         factor_order=FACTOR_ORDER,
         current=current,
         error=None,
@@ -680,256 +702,390 @@ async def pi_post(request: Request):
 @app.get("/plan/pi-report")
 async def pi_report_get(request: Request):
     plan_id, plan = _get_plan(request)
+    region = pi_region(plan)
     response = render(
         request,
         "pi_report.html",
         plan,
         step="pi",
+        pi_region_name=region,
+        pi_eval_path=_pi_eval_path(plan),
+        pi_eval_label=(
+            "East Texas PI"
+            if region == "east"
+            else "West Texas PI"
+            if region == "west"
+            else "P Index Evaluation"
+        ),
+        posted=request.query_params.get("posted") == "1",
     )
     return _attach_cookie(response, plan_id)
+
+
+@app.get("/plan/nmp")
+async def nmp_get(request: Request):
+    """Biosolids NMP — same printed document as Shortcuts → Bio-Solid Plan."""
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "biosolid_plan.html",
+        plan,
+        step="nmp",
+        doc=build_biosolid_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+def _pi_current(plan: PlanState) -> dict[str, str]:
+    return {key: str(getattr(plan, f"pi_{key}", "") or "") for key in FACTOR_ORDER}
+
+
+def _pi_page_context(region: str, current: dict[str, str], error=None, result=None) -> dict[str, Any]:
+    east = region == "east"
+    return {
+        "step": "pi",
+        "region": region,
+        "region_label": "East Texas" if east else "West Texas",
+        "table_title": (
+            "TABLE 1. PHOSPHORUS INDEX WORKSHEET FOR EAST TEXAS"
+            if east
+            else "TABLE 2. PHOSPHORUS INDEX WORKSHEET FOR WEST TEXAS"
+        ),
+        "rainfall_hint": ">25.0 inches" if east else "<25.0 inches",
+        "from_key": "pi_east" if east else "pi_west",
+        "factors": factors_for_region(region),
+        "factor_order": FACTOR_ORDER,
+        "column_factors": COLUMN_FACTORS,
+        "classification_rows": CLASSIFICATION_ROWS["east" if east else "west"],
+        "effluent_note": EFFLUENT_NOTE,
+        "current": current,
+        "error": error,
+        "result": result,
+    }
+
+
+async def _pi_post(request: Request, region: str):
+    plan_id, plan = _get_plan(request)
+    form = dict(await request.form())
+    plan.pi_crop = str(form.get("pi_crop", "")).strip()
+    plan.pi_lmu = str(form.get("pi_lmu", "")).strip()
+    plan.pi_slope = str(form.get("pi_slope", "")).strip()
+    selections = {key: str(form.get(key, "")).strip() for key in FACTOR_ORDER}
+    for key, value in selections.items():
+        setattr(plan, f"pi_{key}", value)
+    try:
+        result = score_phosphorus_index(selections, region=region)
+    except ValueError as exc:
+        response = render(
+            request,
+            "pi_eval.html",
+            plan,
+            status_code=400,
+            **_pi_page_context(region, selections, error=str(exc)),
+        )
+        return _attach_cookie(response, plan_id)
+
+    plan.pi_fields.append(
+        {
+            "crop": plan.pi_crop,
+            "lmu": plan.pi_lmu,
+            "slope": plan.pi_slope,
+            "total": result.total,
+            "classification": result.classification,
+            "region": result.region,
+            "factors": [
+                {"key": f.key, "label": f.label, "choice": f.choice, "points": f.points}
+                for f in result.factors
+            ],
+        }
+    )
+    # Excel Post_EastTX / Post_WestTX writes into PI_Report; return there next.
+    return _attach_cookie(
+        RedirectResponse("/plan/pi-report?posted=1", status_code=303),
+        plan_id,
+    )
 
 
 @app.get("/plan/pi-west")
 async def pi_west_get(request: Request):
     plan_id, plan = _get_plan(request)
-    current = {f"pi_{key}": getattr(plan, f"pi_{key}", "") for key in FACTOR_ORDER}
     response = render(
         request,
-        "pi_west.html",
+        "pi_eval.html",
         plan,
-        step="pi",
-        region="west",
-        factors=FACTORS,
-        factor_order=FACTOR_ORDER,
-        current=current,
-        error=None,
-        result=None,
+        **_pi_page_context("west", _pi_current(plan)),
     )
     return _attach_cookie(response, plan_id)
 
 
 @app.post("/plan/pi-west")
 async def pi_west_post(request: Request):
-    plan_id, plan = _get_plan(request)
-    form = dict(await request.form())
-    plan.pi_crop = str(form.get("pi_crop", "")).strip()
-    plan.pi_lmu = str(form.get("pi_lmu", "")).strip()
-    plan.pi_slope = str(form.get("pi_slope", "")).strip()
-    selections = {key: str(form.get(key, "")).strip() for key in FACTOR_ORDER}
-    for key, value in selections.items():
-        setattr(plan, f"pi_{key}", value)
-    current = selections
-    try:
-        result = score_phosphorus_index(selections, region="west")
-    except ValueError as exc:
-        response = render(
-            request,
-            "pi_west.html",
-            plan,
-            status_code=400,
-            step="pi",
-            region="west",
-            factors=FACTORS,
-            factor_order=FACTOR_ORDER,
-            current=current,
-            error=str(exc),
-            result=None,
-        )
-        return _attach_cookie(response, plan_id)
-
-    record = {
-        "crop": plan.pi_crop,
-        "lmu": plan.pi_lmu,
-        "slope": plan.pi_slope,
-        "total": result.total,
-        "classification": result.classification,
-        "region": result.region,
-        "factors": [
-            {"key": f.key, "label": f.label, "choice": f.choice, "points": f.points}
-            for f in result.factors
-        ],
-    }
-    plan.pi_fields.append(record)
-    response = render(
-        request,
-        "pi_west.html",
-        plan,
-        step="pi",
-        region="west",
-        factors=FACTORS,
-        factor_order=FACTOR_ORDER,
-        current=current,
-        error=None,
-        result=result,
-    )
-    return _attach_cookie(response, plan_id)
+    return await _pi_post(request, "west")
 
 
 @app.get("/plan/pi-east")
 async def pi_east_get(request: Request):
     plan_id, plan = _get_plan(request)
-    current = {f"pi_{key}": getattr(plan, f"pi_{key}", "") for key in FACTOR_ORDER}
     response = render(
         request,
-        "pi_east.html",
+        "pi_eval.html",
         plan,
-        step="pi",
-        region="east",
-        factors=FACTORS,
-        factor_order=FACTOR_ORDER,
-        current=current,
-        error=None,
-        result=None,
+        **_pi_page_context("east", _pi_current(plan)),
     )
     return _attach_cookie(response, plan_id)
 
 
 @app.post("/plan/pi-east")
 async def pi_east_post(request: Request):
-    plan_id, plan = _get_plan(request)
-    form = dict(await request.form())
-    plan.pi_crop = str(form.get("pi_crop", "")).strip()
-    plan.pi_lmu = str(form.get("pi_lmu", "")).strip()
-    plan.pi_slope = str(form.get("pi_slope", "")).strip()
-    selections = {key: str(form.get(key, "")).strip() for key in FACTOR_ORDER}
-    for key, value in selections.items():
-        setattr(plan, f"pi_{key}", value)
-    current = selections
-    try:
-        result = score_phosphorus_index(selections, region="east")
-    except ValueError as exc:
-        response = render(
-            request,
-            "pi_east.html",
-            plan,
-            status_code=400,
-            step="pi",
-            region="east",
-            factors=FACTORS,
-            factor_order=FACTOR_ORDER,
-            current=current,
-            error=str(exc),
-            result=None,
-        )
-        return _attach_cookie(response, plan_id)
-
-    record = {
-        "crop": plan.pi_crop,
-        "lmu": plan.pi_lmu,
-        "slope": plan.pi_slope,
-        "total": result.total,
-        "classification": result.classification,
-        "region": result.region,
-        "factors": [
-            {"key": f.key, "label": f.label, "choice": f.choice, "points": f.points}
-            for f in result.factors
-        ],
-    }
-    plan.pi_fields.append(record)
-    response = render(
-        request,
-        "pi_east.html",
-        plan,
-        step="pi",
-        region="east",
-        factors=FACTORS,
-        factor_order=FACTOR_ORDER,
-        current=current,
-        error=None,
-        result=result,
-    )
-    return _attach_cookie(response, plan_id)
+    return await _pi_post(request, "east")
 
 
 @app.get("/plan/runoff")
 async def runoff_get(request: Request):
+    from engine.runoff import runoff_page_context
+
     plan_id, plan = _get_plan(request)
+    # Track which PI page we came from (pi_west or pi_east)
+    came_from = request.query_params.get("from", "pi_report")
     response = render(
         request,
         "runoff.html",
         plan,
         step="pi",
+        came_from=came_from,
+        **runoff_page_context(),
     )
     return _attach_cookie(response, plan_id)
 
 
 @app.post("/plan/runoff")
 async def runoff_post(request: Request):
+    from engine.runoff import get_curve_number, get_runoff_class, normalize_cover_type
+
     plan_id, plan = _get_plan(request)
     form = await request.form()
-    # Store runoff values on plan if needed
-    response = render(
-        request,
-        "runoff.html",
-        plan,
-        step="pi",
-    )
-    return _attach_cookie(response, plan_id)
+
+    # Track which PI page we came from
+    came_from = (form.get("came_from") or "pi_report").strip()
+
+    # Store runoff form values (names match Excel/PDF worksheet)
+    plan.cover_type = normalize_cover_type((form.get("cover_type") or "").strip())
+    plan.hydrologic_condition = (form.get("hydrologic_condition") or "").strip()
+    plan.soil_group = (form.get("soil_group") or "").strip()
+    plan.field_slope = (form.get("field_slope") or "").strip()
+
+    # Calculate curve number (condition may be blank for some cover types)
+    if plan.cover_type and plan.soil_group:
+        cn = get_curve_number(plan.cover_type, plan.hydrologic_condition, plan.soil_group)
+        if cn:
+            plan.curve_number = str(cn)
+
+    # Calculate runoff class
+    if plan.curve_number and plan.field_slope:
+        try:
+            cn_int = int(plan.curve_number)
+            runoff = get_runoff_class(cn_int, plan.field_slope)
+            if runoff:
+                plan.runoff_class = runoff
+        except (ValueError, TypeError):
+            pass
+
+    # Map came_from to URL
+    url_map = {
+        "pi_west": "/plan/pi-west",
+        "pi_east": "/plan/pi-east",
+        "pi_report": "/plan/pi-report",
+    }
+    dest = url_map.get(came_from, "/plan/pi-report")
+    return _attach_cookie(RedirectResponse(dest, status_code=303), plan_id)
 
 
-@app.get("/plan/manure")
-async def manure_get(request: Request):
+@app.get("/plan/crops")
+async def crops_get(request: Request):
     plan_id, plan = _get_plan(request)
     response = render(
         request,
-        "manure.html",
+        "crops.html",
         plan,
-        step="manure",
-        liquid=None,
-        solid=None,
-        gallons=None,
+        step="crops",
         error=None,
-        kind=None,
     )
     return _attach_cookie(response, plan_id)
 
 
-@app.post("/plan/manure")
-async def manure_post(request: Request):
+@app.post("/plan/crops")
+async def crops_post(request: Request):
     plan_id, plan = _get_plan(request)
-    form = dict(await request.form())
-    error = None
-    liquid = solid = gallons = None
-    try:
-        kind = form.get("kind")
-        if kind == "effluent":
-            liquid = effluent_nutrients(form.get("n"), form.get("p"), form.get("k"))
-        elif kind == "solids":
-            solid = solids_nutrients(
-                form.get("n"), form.get("p"), form.get("k"), form.get("moisture")
-            )
-        elif kind == "gallons":
-            gallons = gallons_from_acre_feet(form.get("acre_feet") or 0)
-        elif kind == "moisture":
-            gallons = moisture_from_dry_matter(form.get("dry_matter") or 0)
-    except (TypeError, ValueError) as exc:
-        error = str(exc)
+    form = await request.form()
+    
+    # Store crop information
+    plan.soil_n = str(form.get("soil_n", "")).strip()
+    plan.soil_p = str(form.get("soil_p", "")).strip()
+    plan.soil_k = str(form.get("soil_k", "")).strip()
+    plan.lime = str(form.get("lime", "")).strip()
+    plan.lmu_field = str(form.get("lmu_field", "")).strip()
+    plan.crop_name = str(form.get("crop_name", "")).strip()
+    plan.appl_area_acres = str(form.get("appl_area_acres", "")).strip()
+    plan.waste_use = str(form.get("waste_use", "")).strip()
+    plan.plant_analysis = str(form.get("plant_analysis", "")).strip()
+    plan.percent_n = str(form.get("percent_n", "")).strip()
+    plan.percent_p = str(form.get("percent_p", "")).strip()
+    plan.percent_k = str(form.get("percent_k", "")).strip()
+    plan.yield_value = str(form.get("yield_value", "")).strip()
+    plan.yield_unit = str(form.get("yield_unit", "")).strip()
+    plan.runoff_potential = str(form.get("runoff_potential", "")).strip()
+    plan.dry_poultry_type = str(form.get("dry_poultry_type", "")).strip()
+    plan.effluent_solids_type = str(form.get("effluent_solids_type", "")).strip()
+    
+    # Route based on waste type and E/S selection
+    waste_type = plan.waste_use or ""
+    effluent_solids = plan.effluent_solids_type or ""
+    
+    # Biosolids always goes to AdjSolids
+    if waste_type == "Biosolids":
+        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    
+    # Egg Operation always goes to AdjSolids
+    if waste_type == "Egg Operation":
+        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    
+    # Dry Poultry or Other AFO-CAFO: check E/S selection if present
+    if waste_type in ["Dry Poultry", "Other AFO-CAFO"]:
+        # If E (Effluent) is selected, go to AWC first
+        if effluent_solids == "E":
+            return _attach_cookie(RedirectResponse("/plan/awc", status_code=303), plan_id)
+        # If S (Solids) is selected or no selection, go to AdjSolids
+        else:
+            return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    
+    # Default: go to AdjSolids
+    return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+
+
+@app.get("/plan/awc")
+async def awc_get(request: Request):
+    plan_id, plan = _get_plan(request)
     response = render(
         request,
-        "manure.html",
+        "awc.html",
         plan,
-        step="manure",
-        liquid=liquid,
-        solid=solid,
-        gallons=gallons,
-        error=error,
-        kind=form.get("kind"),
+        step="awc",
+        error=None,
     )
     return _attach_cookie(response, plan_id)
 
 
-@app.get("/plan/summary")
-async def summary(request: Request):
+@app.post("/plan/awc")
+async def awc_post(request: Request):
     plan_id, plan = _get_plan(request)
-    response = render(request, "summary.html", plan, step="summary")
+    form = await request.form()
+    
+    # Store AWC information
+    plan.soil_series = str(form.get("soil_series", "")).strip()
+    plan.soil_texture = str(form.get("soil_texture", "")).strip()
+    plan.slope_percent = str(form.get("slope_percent", "")).strip()
+    plan.available_water_capacity = str(form.get("available_water_capacity", "")).strip()
+    plan.rooting_depth = str(form.get("rooting_depth", "")).strip()
+    plan.soil_map_unit = str(form.get("soil_map_unit", "")).strip()
+    plan.water_holding_capacity = str(form.get("water_holding_capacity", "")).strip()
+    plan.drainage_class = str(form.get("drainage_class", "")).strip()
+    plan.infiltration_rate = str(form.get("infiltration_rate", "")).strip()
+    plan.awc_notes = str(form.get("awc_notes", "")).strip()
+    
+    # After AWC, always go to AdjEff (for effluent-related applications)
+    return _attach_cookie(RedirectResponse("/plan/adj-eff", status_code=303), plan_id)
+
+
+@app.get("/plan/adj-solids")
+async def adj_solids_get(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "adj_solids.html",
+        plan,
+        step="adj_solids",
+        error=None,
+    )
     return _attach_cookie(response, plan_id)
 
 
-@app.get("/discovery")
-async def discovery(request: Request):
+@app.post("/plan/adj-solids")
+async def adj_solids_post(request: Request):
     plan_id, plan = _get_plan(request)
-    response = render(request, "discovery.html", plan, step="welcome")
+    form = await request.form()
+
+    # Store solids adjustment information (Excel AdjSolids yellow cells)
+    plan.solids_rate = str(
+        form.get("solids_rate") or form.get("solids_percent") or ""
+    ).strip()
+    plan.solids_application_type = str(form.get("application_type", "")).strip()
+    plan.solids_tons_per_acre = str(
+        form.get("tons_per_acre") or form.get("planned_tons_acre") or ""
+    ).strip()
+    plan.solids_notes = str(form.get("solids_notes", "")).strip()
+    if form.get("lmu_field") is not None:
+        plan.lmu_field = str(form.get("lmu_field", "")).strip()
+    if form.get("acres") is not None:
+        plan.appl_area_acres = str(form.get("acres", "")).strip()
+    if form.get("crop_management") is not None:
+        plan.crop_name = str(form.get("crop_management", "")).strip()
+
+    next_action = str(form.get("next", "nmp")).strip()
+    if next_action == "welcome":
+        dest_path = "/"
+    elif next_action == "tables":
+        dest_path = "/plan/summary"
+    else:
+        # Proceed to NMP — Excel go_AdjSolids_CNMP
+        # Dry Poultry always opens the chicken printed plan after AdjSolids.
+        if plan.waste_type == "Dry Poultry":
+            if plan.poultry_operation == "No":
+                dest_path = "/sheet/np-chicken"
+            else:
+                dest_path = "/sheet/chicken-plan"
+        elif plan.waste_type == "Biosolids":
+            dest_path = "/plan/nmp"
+        else:
+            dest = plan_destination(plan) if plan.waste_type else ""
+            dest_path = _printed_plan_path(dest) if dest else "/plan/summary"
+            dest_path = dest_path or "/plan/summary"
+
+    return _attach_cookie(RedirectResponse(dest_path, status_code=303), plan_id)
+
+
+@app.get("/plan/adj-eff")
+async def adj_eff_get(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "adj_eff.html",
+        plan,
+        step="adj_eff",
+        error=None,
+    )
     return _attach_cookie(response, plan_id)
+
+
+@app.post("/plan/adj-eff")
+async def adj_eff_post(request: Request):
+    plan_id, plan = _get_plan(request)
+    form = await request.form()
+    
+    # Store effluent adjustment information
+    plan.effluent_rate = str(form.get("effluent_rate", "")).strip()
+    plan.effluent_application_unit = str(form.get("application_unit", "")).strip()
+    plan.effluent_application_type = str(form.get("application_type", "")).strip()
+    plan.effluent_planned_amount = str(form.get("planned_amount", "")).strip()
+    plan.effluent_notes = str(form.get("effluent_notes", "")).strip()
+    
+    # Check if Both effluent and solids
+    application_type = plan.application_type or ""
+    if "Both" in application_type:
+        # Route to AdjSolids if both
+        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    else:
+        # Route to PI Report if effluent only
+        return _attach_cookie(RedirectResponse("/plan/pi-report", status_code=303), plan_id)
 
 
 @app.get("/plan/instructions")
@@ -962,27 +1118,60 @@ async def shortcuts(request: Request):
 
 @app.get("/plan/tceq-print")
 async def tceq_print(request: Request):
+    """Excel PrintAllEntrySheets — printable input worksheets for TCEQ."""
+    from engine.tceq_entries import tceq_packet_context
+
     plan_id, plan = _get_plan(request)
-    try:
-        fields = build_fields(plan.buffer_rows)
-    except BufferError:
-        fields = []
     response = render(
-        request, "tceq_print.html", plan, step="welcome", area_totals=totals(fields)
+        request,
+        "tceq_print.html",
+        plan,
+        step="welcome",
+        **tceq_packet_context(plan),
     )
     return _attach_cookie(response, plan_id)
 
 
+def _persist_plan(plan_id: str, plan: PlanState) -> bool:
+    """Write the current plan JSON so Save Your Plan has a durable copy locally."""
+    try:
+        save_dir = ROOT / "saves"
+        save_dir.mkdir(parents=True, exist_ok=True)
+        path = save_dir / f"{plan_id}.json"
+        path.write_text(json.dumps(plan.to_dict(), indent=2), encoding="utf-8")
+        # Keep the in-memory plan (already the source of truth for the session).
+        PLANS[plan_id] = plan
+        return True
+    except OSError:
+        # Still treat session retention as saved when disk is read-only (e.g. some hosts).
+        PLANS[plan_id] = plan
+        return True
+
+
+@app.post("/plan/save")
+async def save_plan_post(request: Request):
+    """Save the current plan in place (JSON for Welcome button; otherwise stay on home)."""
+    plan_id, plan = _get_plan(request)
+    saved = _persist_plan(plan_id, plan)
+    accept = (request.headers.get("accept") or "").lower()
+    if "application/json" in accept:
+        response = JSONResponse({"saved": bool(saved)})
+        return _attach_cookie(response, plan_id)
+    return _attach_cookie(RedirectResponse("/?saved=1", status_code=303), plan_id)
+
+
 @app.get("/plan/save")
 async def save_page(request: Request):
+    """Legacy link — save, then return home (no separate save page)."""
     plan_id, plan = _get_plan(request)
-    response = render(request, "save.html", plan, step="welcome")
-    return _attach_cookie(response, plan_id)
+    _persist_plan(plan_id, plan)
+    return _attach_cookie(RedirectResponse("/?saved=1", status_code=303), plan_id)
 
 
 @app.get("/plan/save.json")
 async def save_json(request: Request):
     plan_id, plan = _get_plan(request)
+    _persist_plan(plan_id, plan)
     name = plan.farm_name.replace(" ", "_") if plan.farm_name else "nmp_plan"
     response = JSONResponse(plan.to_dict())
     response.headers["Content-Disposition"] = f'attachment; filename="{name}.json"'
@@ -990,11 +1179,260 @@ async def save_json(request: Request):
     return response
 
 
+def _printed_plan_path(excel_name: str) -> str | None:
+    for slug, meta in PRINTED_PLANS.items():
+        if meta["excel"] == excel_name:
+            return f"/sheet/{slug}"
+    return None
+
+
+@app.get("/plan/summary")
+async def plan_summary_get(request: Request):
+    """Excel Tables sheet — print-only Tables 1–12 (go_Tables)."""
+    from engine.tables_report import build_tables_view
+
+    plan_id, plan = _get_plan(request)
+    doc = build_tables_view(plan)
+    dest = plan_destination(plan) if plan.waste_type else ""
+    response = render(
+        request,
+        "tables.html",
+        plan,
+        step="welcome",
+        doc=doc,
+        destination=dest or None,
+        destination_path=_printed_plan_path(dest) if dest else None,
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/birds")
+async def birds_sheet_get(request: Request):
+    """Excel Birds sheet — calculated from BirdInfo; opened via go_Birds shortcut."""
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "birds_sheet.html",
+        plan,
+        step="operation",
+        calc=calculate_birds(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/s")
+async def s_database_get(request: Request):
+    """Excel S sheet book-value + crop rate reference tables."""
+    plan_id, plan = _get_plan(request)
+    q = str(request.query_params.get("q") or "").strip()
+    response = render(
+        request,
+        "s_database.html",
+        plan,
+        step="welcome",
+        view=load_s_database(filter_q=q),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/cover")
+async def cover_sheet_get(request: Request):
+    """Excel Cover sheet — printed signature page fed by General."""
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "cover.html",
+        plan,
+        step="welcome",
+        cover=build_cover(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+def _actual_appl_context(plan: PlanState, rows: list[dict[str, str]], *, error=None, saved=False):
+    view = build_view(plan, rows)
+    return {
+        "step": "welcome",
+        "rows": rows,
+        "view": view,
+        "error": error,
+        "saved": saved,
+    }
+
+
+@app.get("/sheet/manure")
+async def manure_sheet_get(request: Request):
+    """Excel Manure sheet — analysis % → lb nutrient conversions (print view)."""
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "manure.html",
+        plan,
+        step="welcome",
+        doc=build_manure_view(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/actual-appl")
+async def actual_appl_get(request: Request):
+    """Excel ActualAppl — print-only documentation of actual application."""
+    plan_id, plan = _get_plan(request)
+    rows = seed_rows(plan)
+    response = render(request, "actual_appl.html", plan, **_actual_appl_context(plan, rows))
+    return _attach_cookie(response, plan_id)
+
+
+@app.post("/sheet/actual-appl")
+async def actual_appl_post(request: Request):
+    """Editing is disabled — ActualAppl is print-only like the Excel documentation printout."""
+    return RedirectResponse("/sheet/actual-appl", status_code=303)
+
+
+@app.get("/sheet/chicken-plan")
+async def chicken_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "chicken_plan.html",
+        plan,
+        step="welcome",
+        doc=build_chicken_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/egg-plan")
+async def egg_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "egg_plan.html",
+        plan,
+        step="welcome",
+        doc=build_egg_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/wet-plan")
+async def wet_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "wet_plan.html",
+        plan,
+        step="welcome",
+        doc=build_wet_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/dry-plan")
+async def dry_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "dry_plan.html",
+        plan,
+        step="welcome",
+        doc=build_dry_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/wet-dry-plan")
+async def wet_dry_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "wet_dry_plan.html",
+        plan,
+        step="welcome",
+        doc=build_wet_dry_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/biosolid-plan")
+async def biosolid_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "biosolid_plan.html",
+        plan,
+        step="welcome",
+        doc=build_biosolid_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/np-solids")
+async def np_solids_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "np_solids_plan.html",
+        plan,
+        step="welcome",
+        doc=build_np_solids_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/np-both")
+async def np_both_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "np_both_plan.html",
+        plan,
+        step="welcome",
+        doc=build_np_both_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/np-eff")
+async def np_eff_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "np_eff_plan.html",
+        plan,
+        step="welcome",
+        doc=build_np_eff_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
+@app.get("/sheet/np-chicken")
+async def np_ck_plan_page(request: Request):
+    plan_id, plan = _get_plan(request)
+    response = render(
+        request,
+        "np_ck_plan.html",
+        plan,
+        step="welcome",
+        doc=build_np_ck_plan(plan),
+    )
+    return _attach_cookie(response, plan_id)
+
+
 @app.get("/sheet/{slug}")
-async def sheet_stub(request: Request, slug: str):
+async def sheet_page(request: Request, slug: str):
+    plan_id, plan = _get_plan(request)
+    if slug in PRINTED_PLANS:
+        response = render(
+            request,
+            "printed_plan.html",
+            plan,
+            step="welcome",
+            doc=build_printed_plan(plan, slug),
+        )
+        return _attach_cookie(response, plan_id)
     if slug not in SHEET_PAGES:
         raise HTTPException(status_code=404, detail="Unknown sheet")
-    plan_id, plan = _get_plan(request)
     response = render(request, "sheet.html", plan, step="welcome", sheet=SHEET_PAGES[slug])
     return _attach_cookie(response, plan_id)
 

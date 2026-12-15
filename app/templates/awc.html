@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Available Water Capacity (AWC){% endblock %}
+{% block content %}
+<style>
+  .form-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .info-box {
+    background: #f0f8f7;
+    border-left: 4px solid #16A085;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+  }
+
+  .info-box p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .form-section:last-of-type {
+    border-bottom: none;
+  }
+
+  .form-section h2 {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #16A085;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #16A085;
+    box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
+  }
+
+  .form-group small {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 0.25rem;
+  }
+
+  .layer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+  }
+
+  .layer-table th,
+  .layer-table td {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    text-align: center;
+  }
+
+  .layer-table th {
+    background: #16A085;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .layer-table input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+</style>
+
+<div class="form-container">
+  <h1 style="margin-bottom: 0.5rem;">Available Water Capacity (AWC)</h1>
+  <p style="color: #666; margin-top: 0;">Enter the data needed based on the fields where effluent will be applied according to Column A.</p>
+
+  <div class="info-box">
+    <p><strong>Instructions:</strong> Enter the depths of the layers and Available Water Holding Capacity (AWC) value similar to the examples. Use data from the Soil Survey or NASIS for the county.</p>
+    <p><strong>Important:</strong> Enter data for the top 24" only</p>
+  </div>
+
+  <form method="POST" action="/plan/awc">
+    <!-- Field Information -->
+    <div class="form-section">
+      <h2>Field Information</h2>
+      
+      <div class="form-group">
+        <label for="lmu_field">LMU or Fields (receiving Effluent)</label>
+        <input type="text" id="lmu_field" name="lmu_field" placeholder="e.g., Field A" value="{{ plan.lmu_field or '' }}">
+        <small>Field identifier for effluent application</small>
+      </div>
+
+      <div class="form-group">
+        <label for="soil_texture_lowest">Texture of soil layer within upper 24" with lowest permeability</label>
+        <input type="text" id="soil_texture_lowest" name="soil_texture_lowest" placeholder="e.g., Clay Loam">
+        <small>Soil texture classification</small>
+      </div>
+    </div>
+
+    <!-- Soil Layer Data -->
+    <div class="form-section">
+      <h2>Soil Layer Profile (Top 24 Inches)</h2>
+      
+      <table class="layer-table">
+        <thead>
+          <tr>
+            <th>Depth of First Layer (inches)</th>
+            <th>AWC of First Layer (in/in)</th>
+            <th>Depth of Second Layer (inches)</th>
+            <th>AWC of Second Layer (in/in)</th>
+            <th>Depth of Third Layer (inches)</th>
+            <th>AWC of Third Layer (in/in)</th>
+            <th>Depth of Fourth Layer (inches)</th>
+            <th>AWC of Fourth Layer (in/in)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="number" name="depth_first" step="0.1" placeholder="e.g., 8"></td>
+            <td><input type="number" name="awc_first" step="0.01" placeholder="e.g., 0.12"></td>
+            <td><input type="number" name="depth_second" step="0.1" placeholder="e.g., 6"></td>
+            <td><input type="number" name="awc_second" step="0.01" placeholder="e.g., 0.16"></td>
+            <td><input type="number" name="depth_third" step="0.1" placeholder="e.g., 10"></td>
+            <td><input type="number" name="awc_third" step="0.01" placeholder="e.g., 0.08"></td>
+            <td><input type="number" name="depth_fourth" step="0.1" placeholder="e.g., 0"></td>
+            <td><input type="number" name="awc_fourth" step="0.01" placeholder="e.g., 0"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Total AWC Calculation -->
+    <div class="form-section">
+      <h2>Available Water Holding Capacity</h2>
+      
+      <div class="form-group">
+        <label for="total_awc">Available Water Holding Capacity (AWC) of upper 24" of soil profile (in/in)</label>
+        <input type="number" id="total_awc" name="total_awc" step="0.01" placeholder="e.g., 3.5" readonly>
+        <small>This value is used for sizing constructed wetlands</small>
+      </div>
+
+      <div class="form-group">
+        <label for="awc_notes">Additional Notes</label>
+        <textarea id="awc_notes" name="awc_notes" rows="3" placeholder="Any additional soil profile information..."></textarea>
+        <small>Any important notes about soil conditions</small>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button type="submit" class="btn">Save & Continue →</button>
+      <a class="btn secondary" href="/plan/crops">← Back to Crop Info</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Calculate total AWC when any field changes
+  function calculateTotalAWC() {
+    const depth_first = parseFloat(document.querySelector('[name="depth_first"]').value) || 0;
+    const awc_first = parseFloat(document.querySelector('[name="awc_first"]').value) || 0;
+    const depth_second = parseFloat(document.querySelector('[name="depth_second"]').value) || 0;
+    const awc_second = parseFloat(document.querySelector('[name="awc_second"]').value) || 0;
+    const depth_third = parseFloat(document.querySelector('[name="depth_third"]').value) || 0;
+    const awc_third = parseFloat(document.querySelector('[name="awc_third"]').value) || 0;
+    const depth_fourth = parseFloat(document.querySelector('[name="depth_fourth"]').value) || 0;
+    const awc_fourth = parseFloat(document.querySelector('[name="awc_fourth"]').value) || 0;
+
+    const total = (depth_first * awc_first) + (depth_second * awc_second) + (depth_third * awc_third) + (depth_fourth * awc_fourth);
+    document.getElementById('total_awc').value = total.toFixed(2);
+  }
+
+  // Add event listeners to all inputs
+  document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('change', calculateTotalAWC);
+    input.addEventListener('input', calculateTotalAWC);
+  });
+</script>
+
+{% endblock %}

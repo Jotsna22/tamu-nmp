@@ -5,36 +5,52 @@
 <p class="lede">List every field, its total acres, and the acres inside it that will not receive nutrients. What is left is the application acreage the rest of the plan is based on.</p>
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
-<p class="note">
-  <strong>FS</strong> = 393 Filter Strip &middot;
-  <strong>FB</strong> = 386 Field Border &middot;
-  <strong>RFB</strong> = 391 Riparian Forest Buffer &middot;
-  <strong>OLEA</strong> = Other Land Exclusion Areas, such as headquarters, frequently flooded areas, wooded areas, or water bodies.
-  Field Border is entered in <strong>acres</strong> here, but appears as <strong>linear feet</strong> on the CPO.
-</p>
+<div class="practice-key" aria-label="Buffer practice key">
+  <div class="practice-item">
+    <strong>FS</strong>
+    <span>393 Filter Strip</span>
+  </div>
+  <div class="practice-item">
+    <strong>FB</strong>
+    <span>386 Field Border <em>(acres here; linear feet on the CPO)</em></span>
+  </div>
+  <div class="practice-item">
+    <strong>RFB</strong>
+    <span>391 Riparian Forest Buffer</span>
+  </div>
+  <div class="practice-item">
+    <strong>OLEA</strong>
+    <span>Other Land Exclusion Areas — headquarters, flood zones, woods, water</span>
+  </div>
+</div>
 
-<form method="post">
-  <table class="areas">
-    <thead>
-      <tr>
-        <th>Field No.</th>
-        <th>Total LMU or field acres</th>
-        <th>FS</th>
-        <th>FB</th>
-        <th>RFB</th>
-        <th>OLEA</th>
-        {% if ask_stream %}<th>Within 1 mile of a named stream?</th>{% endif %}
-      </tr>
-    </thead>
-    <tbody>
+<form method="post" id="areas-form">
+  <div class="areas-scroll">
+    <table class="areas" id="areas-table">
+      <thead>
+        <tr>
+          <th scope="col">Field No.</th>
+          <th scope="col">Total LMU / field acres</th>
+          <th scope="col" title="393 Filter Strip">FS <small>acres</small></th>
+          <th scope="col" title="386 Field Border">FB <small>acres</small></th>
+          <th scope="col" title="391 Riparian Forest Buffer">RFB <small>acres</small></th>
+          <th scope="col" title="Other Land Exclusion Areas">OLEA <small>acres</small></th>
+          <th scope="col" class="calc-col">Buffer acres</th>
+          <th scope="col" class="calc-col">Application acres</th>
+          {% if ask_stream %}<th scope="col">Within 1 mile of a named stream?</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
       {% for row in rows %}
-      <tr>
-        <td><input name="field_no" value="{{ row.field_no }}" /></td>
-        <td><input name="total_acres" value="{{ row.total_acres }}" inputmode="decimal" /></td>
-        <td><input name="fs" value="{{ row.fs }}" inputmode="decimal" /></td>
-        <td><input name="fb" value="{{ row.fb }}" inputmode="decimal" /></td>
-        <td><input name="rfb" value="{{ row.rfb }}" inputmode="decimal" /></td>
-        <td><input name="olea" value="{{ row.olea }}" inputmode="decimal" /></td>
+      <tr class="area-row">
+        <td><input name="field_no" value="{{ row.field_no }}" {% if loop.first %}placeholder="e.g. 1"{% endif %} autocomplete="off" /></td>
+        <td><input name="total_acres" value="{{ row.total_acres }}" inputmode="decimal" {% if loop.first %}placeholder="0"{% endif %} class="acres-in" data-role="total" /></td>
+        <td><input name="fs" value="{{ row.fs }}" inputmode="decimal" {% if loop.first %}placeholder="0"{% endif %} class="acres-in" data-role="buffer" /></td>
+        <td><input name="fb" value="{{ row.fb }}" inputmode="decimal" {% if loop.first %}placeholder="0"{% endif %} class="acres-in" data-role="buffer" /></td>
+        <td><input name="rfb" value="{{ row.rfb }}" inputmode="decimal" {% if loop.first %}placeholder="0"{% endif %} class="acres-in" data-role="buffer" /></td>
+        <td><input name="olea" value="{{ row.olea }}" inputmode="decimal" {% if loop.first %}placeholder="0"{% endif %} class="acres-in" data-role="buffer" /></td>
+        <td class="calc-col"><input class="calc" data-role="buffer-out" readonly tabindex="-1" value="" aria-label="Buffer acres" /></td>
+        <td class="calc-col"><input class="calc" data-role="app-out" readonly tabindex="-1" value="" aria-label="Application acres" /></td>
         {% if ask_stream %}
         <td>
           <select name="near_stream">
@@ -46,11 +62,12 @@
         {% endif %}
       </tr>
       {% endfor %}
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </div>
 
   {% if ask_stream %}
-    <p class="note">{{ plan.county }} averages under 25 inches of rainfall, so each field is also asked whether its closest edge is within 1 mile of a named stream, or whether TCEQ has ordered this criteria.</p>
+    <p class="note stream-note">{{ plan.county }} averages under 25 inches of rainfall, so each field is also asked whether its closest edge is within 1 mile of a named stream, or whether TCEQ has ordered this criteria.</p>
   {% endif %}
 
   <div class="actions">
@@ -61,7 +78,7 @@
 </form>
 
 {% if fields %}
-<h2 class="form-head">Application acreage</h2>
+<h2 class="form-head">Saved application acreage</h2>
 <table class="areas totals">
   <thead>
     <tr><th>Field No.</th><th>Total acres</th><th>Buffer acres</th><th>Application acres</th></tr>
@@ -86,4 +103,67 @@
   </tfoot>
 </table>
 {% endif %}
+{% endblock %}
+
+{% block footer %}
+<script>
+(function () {
+  function num(value) {
+    var t = String(value || "").trim();
+    if (!t) return 0;
+    var n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return "";
+    return (Math.round(n * 100) / 100).toFixed(2);
+  }
+
+  function rowHasEntry(row) {
+    return Array.prototype.some.call(row.querySelectorAll("input[name], select[name]"), function (el) {
+      return String(el.value || "").trim() !== "";
+    });
+  }
+
+  function refresh() {
+    document.querySelectorAll("#areas-table .area-row").forEach(function (row) {
+      var totalEl = row.querySelector('[data-role="total"]');
+      var bufferIns = row.querySelectorAll('[data-role="buffer"]');
+      var bufferOut = row.querySelector('[data-role="buffer-out"]');
+      var appOut = row.querySelector('[data-role="app-out"]');
+      var active = rowHasEntry(row);
+
+      var total = num(totalEl && totalEl.value);
+      var buffer = 0;
+      var bad = false;
+
+      bufferIns.forEach(function (el) {
+        var v = num(el.value);
+        if (Number.isNaN(v)) bad = true;
+        else buffer += v;
+      });
+      if (Number.isNaN(total)) bad = true;
+
+      if (!active) {
+        bufferOut.value = "";
+        appOut.value = "";
+        row.classList.remove("row-warn");
+        return;
+      }
+
+      var app = total - buffer;
+      bufferOut.value = bad ? "" : fmt(buffer);
+      appOut.value = bad ? "" : fmt(app);
+      row.classList.toggle("row-warn", !bad && (buffer > total || app < 0 || total <= 0));
+    });
+  }
+
+  var form = document.getElementById("areas-form");
+  if (!form) return;
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+  refresh();
+})();
+</script>
 {% endblock %}

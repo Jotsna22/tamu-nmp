@@ -33,9 +33,28 @@ class RoutingTests(unittest.TestCase):
         plan = PlanState(poultry_operation="Yes")
         self.assertEqual(next_step(plan, "litter"), "birds")
 
-    def test_litter_no_skips_to_pi(self):
+    def test_litter_no_goes_to_pi_report(self):
         plan = PlanState(poultry_operation="No")
-        self.assertEqual(next_step(plan, "litter"), "pi")
+        self.assertEqual(next_step(plan, "litter"), "pi_report")
+
+    def test_birds_go_to_pi_report(self):
+        self.assertEqual(next_step(PlanState(), "birds"), "pi_report")
+
+    def test_bio_goes_to_pi_report(self):
+        plan = PlanState(biosolid_type="Class B")
+        self.assertEqual(next_step(plan, "bio"), "pi_report")
+
+    def test_analysis_goes_to_pi_report(self):
+        plan = PlanState(application_type="Effluent Only")
+        self.assertEqual(next_step(plan, "analysis"), "pi_report")
+
+    def test_pi_report_routes_east_or_west_by_rainfall(self):
+        self.assertEqual(next_step(PlanState(county="Brazos"), "pi_report"), "pi_east")
+        self.assertEqual(next_step(PlanState(county="Andrews"), "pi_report"), "pi_west")
+
+    def test_pi_eval_returns_to_pi_report(self):
+        self.assertEqual(next_step(PlanState(), "pi_east"), "pi_report")
+        self.assertEqual(next_step(PlanState(), "pi_west"), "pi_report")
 
     def test_afo_requires_analysis_when_receiving(self):
         plan = PlanState(receiving_waste="Yes", first_year_or_analysis="No")

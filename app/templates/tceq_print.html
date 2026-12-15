@@ -1,38 +1,98 @@
 {% extends "base.html" %}
 {% block title %}Print All Entries for TCEQ{% endblock %}
+{% block bodyclass %}tceq-print-page{% endblock %}
 {% block content %}
-<h1>Print All Entries for TCEQ</h1>
-<p class="lede">In Excel this button does not print the finished CNMP. It prints the <strong>input worksheets</strong> TCEQ often wants behind a permit: a recap of entries, buffers, crop/soil sheet, and the effluent/solids/water-capacity rate sheets. Then it returns you to Welcome.</p>
-
-<div class="card">
-  <h2>This packet (PrintAllEntrySheets)</h2>
-  <table>
-    <tr><th>Sheet</th><th>What TCEQ sees</th><th>This plan</th></tr>
-    <tr>
-      <td>Entries</td>
-      <td>Copy of typed values (poultry vs biosolids vs other uses a different print block)</td>
-      <td>{{ plan.farm_name or "—" }} · {{ plan.waste_type or "no plan type yet" }}</td>
-    </tr>
-    <tr>
-      <td>Buffers</td>
-      <td>Setbacks and application acres</td>
-      <td>
-        {% if area_totals and area_totals.field_count %}
-          {{ area_totals.field_count }} field{{ "" if area_totals.field_count == 1 else "s" }} ·
-          {{ "%.2f"|format(area_totals.application_acres) }} application acres
-        {% else %}not entered{% endif %}
-      </td>
-    </tr>
-    <tr><td>CIS</td><td>Crops, acres, soil tests</td><td>Not ported yet</td></tr>
-    <tr><td>AdjSolids</td><td>Solids rates</td><td>Not ported yet</td></tr>
-    <tr><td>AdjEff</td><td>Effluent rates</td><td>Not ported yet</td></tr>
-    <tr><td>AWC</td><td>Available water capacity</td><td>Not ported yet</td></tr>
-  </table>
-  <p class="note">Excel chooses the Entries print range from plan type: Dry Poultry prints A1:C50; Biosolids prints A101:C130; everything else prints A51:C99.</p>
+<div class="tceq-toolbar no-print">
+  <div>
+    <h1>Print All Entries for TCEQ</h1>
+  </div>
+  <div class="actions" style="margin-top:0;">
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <a class="btn ghost" href="/">Back to Welcome</a>
+  </div>
 </div>
 
-<div class="actions">
-  <button class="btn" type="button" onclick="window.print()">Print this page</button>
-  <a class="btn ghost" href="/">Back to Opening Page</a>
+{# —— Page 1: Entries sheet (Excel A1:C50 / A51:C99 / A101:C130) —— #}
+<div class="tceq-entries-sheet">
+  <div class="tceq-page-header">Waste Utilization and Nutrient Management Data Entries</div>
+
+  <table class="tceq-entries-form" aria-label="TCEQ data entries">
+    <tbody>
+      {% for row in entries_rows %}
+        {% if row.kind == 'section' %}
+          <tr class="tceq-section-row">
+            <td class="tceq-label"></td>
+            <td class="tceq-value tceq-section-title">{{ row.label }}</td>
+          </tr>
+        {% elif row.kind == 'note' %}
+          <tr class="tceq-note-row">
+            <td colspan="2" class="tceq-note">{{ row.label }}</td>
+          </tr>
+        {% else %}
+          <tr class="tceq-field-row">
+            <td class="tceq-label{% if row.emphasis == 'blue' %} is-blue{% elif row.emphasis == 'red' %} is-red{% endif %}">{{ row.label }}</td>
+            <td class="tceq-value">{{ row.value }}</td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+      <tr class="tceq-foot-row">
+        <td class="tceq-label">This plan is based on:</td>
+        <td class="tceq-value">{{ plan_version }}</td>
+      </tr>
+      <tr class="tceq-foot-row">
+        <td class="tceq-label">Printed on:</td>
+        <td class="tceq-value">{{ printed_on }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+{% if show_buffers_page %}
+<div class="tceq-page-break"></div>
+<div class="tceq-entries-sheet tceq-buffers-sheet">
+  <div class="tceq-page-header">Field and Buffer Entries</div>
+  <table class="tceq-grid">
+    <thead>
+      <tr>
+        <th>Field No.</th>
+        <th>Total acres</th>
+        <th>FS</th>
+        <th>FB</th>
+        <th>RFB</th>
+        <th>OLEA</th>
+        <th>Buffer acres</th>
+        <th>Application acres</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in fields %}
+        <tr>
+          <td>{{ f.field_no or "—" }}</td>
+          <td>{{ "%.2f"|format(f.total_acres) }}</td>
+          <td>{{ "%.2f"|format(f.fs) }}</td>
+          <td>{{ "%.2f"|format(f.fb) }}</td>
+          <td>{{ "%.2f"|format(f.rfb) }}</td>
+          <td>{{ "%.2f"|format(f.olea) }}</td>
+          <td>{{ "%.2f"|format(f.total_buffer_acres) }}</td>
+          <td>{{ "%.2f"|format(f.application_acres) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>{{ area_totals.field_count }} field{{ "" if area_totals.field_count == 1 else "s" }}</th>
+        <th>{{ "%.2f"|format(area_totals.total_acres) }}</th>
+        <th colspan="4"></th>
+        <th>{{ "%.2f"|format(area_totals.total_buffer_acres) }}</th>
+        <th>{{ "%.2f"|format(area_totals.application_acres) }}</th>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+{% endif %}
+
+<div class="actions no-print">
+  <button class="btn" type="button" onclick="window.print()">Print</button>
+  <a class="btn ghost" href="/">Back to Welcome</a>
 </div>
 {% endblock %}

@@ -1,0 +1,903 @@
+{% extends "base.html" %}
+{% block title %}Dry Chicken Plan{% endblock %}
+{% block bodyclass %}chicken-plan-page{% endblock %}
+{% block content %}
+<style>
+  .cp-screen { margin-bottom: 1rem; }
+  .cp-doc {
+    background: #fff;
+    color: #111;
+    border: 1px solid #ccc;
+    padding: 1.25rem 1.5rem 2rem;
+    max-width: 58rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .cp-doc h1 {
+    text-align: center;
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+  }
+  .cp-doc h2 {
+    font-size: 0.98rem;
+    margin: 1.35rem 0 0.45rem;
+    color: #500000;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.2rem;
+  }
+  .cp-doc h3 {
+    font-size: 0.92rem;
+    margin: 1rem 0 0.35rem;
+  }
+  .cp-doc p { margin: 0.45rem 0; }
+  .cp-doc ul { margin: 0.4rem 0 0.6rem 1.2rem; padding: 0; }
+  .cp-doc li { margin: 0.25rem 0; }
+  .cp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.82rem;
+    color: #444;
+    margin-bottom: 0.75rem;
+  }
+  .cp-page {
+    margin: 1.5rem 0;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #ccc;
+  }
+  .cp-page:first-of-type { border-top: none; padding-top: 0; }
+  .cp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0 1rem;
+    font-size: 0.82rem;
+  }
+  .cp-table th, .cp-table td {
+    border: 1px solid #888;
+    padding: 0.28rem 0.4rem;
+    vertical-align: top;
+  }
+  .cp-table th {
+    background: #f3eee6;
+    font-weight: 600;
+    text-align: left;
+  }
+  .cp-table td.num, .cp-table th.num { text-align: right; white-space: nowrap; }
+  .cp-table tfoot td { font-weight: 600; background: #faf7f2; }
+  .cp-box {
+    border: 1px solid #999;
+    padding: 0.65rem 0.8rem;
+    margin: 0.6rem 0;
+    background: #fafafa;
+  }
+  .cp-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.25rem;
+  }
+  .cp-sig {
+    margin-top: 1.5rem;
+  }
+  .cp-sig .line {
+    border-bottom: 1px solid #333;
+    min-height: 1.4rem;
+    margin: 0.35rem 0 0.15rem;
+  }
+  .cp-sig label { font-size: 0.82rem; color: #444; }
+  .cp-footnote { font-size: 0.8rem; color: #444; margin-top: 0.75rem; }
+  .cp-fill { font-weight: 600; color: #500000; }
+  @media (max-width: 800px) {
+    .cp-grid2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .cp-screen, .topbar, .steps, .footer, .actions { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .cp-doc {
+      border: none;
+      padding: 0;
+      max-width: none;
+      font-size: 10pt;
+    }
+    .cp-page { page-break-before: always; border: none; }
+    .cp-page:first-of-type { page-break-before: auto; }
+    .cp-doc h2 { color: #000; }
+    .cp-fill { color: #000; }
+  }
+</style>
+
+<div class="cp-screen">
+  <h1 class="cover-screen-title">Dry Chicken Plan</h1>
+  <p class="lede">
+    Waste Utilization and Nutrient Management Plan for dry poultry (litter/cake).
+    Layout follows the Excel ChickenPlan printout; values come from General, LitterInfo, BirdInfo, Buffers, PI, and Crop Information.
+    For egg operations (effluent + solids), use Egg Operation Chicken Plan.
+  </p>
+</div>
+
+<article class="cp-doc" aria-label="Chicken Plan printed document">
+  <div class="cp-meta">
+    <span><strong>Farm:</strong> {{ doc.farm_name }}</span>
+    <span><strong>County:</strong> {{ doc.county }}</span>
+    {% if doc.permit_number and doc.permit_number != "0" %}
+      <span><strong>Permit:</strong> {{ doc.permit_number }}</span>
+    {% endif %}
+    <span><strong>Printed:</strong> {{ doc.printed_at }}</span>
+  </div>
+
+  {# ── Page 1: Executive summary ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>EXECUTIVE SUMMARY</h2>
+    <h3>LOCATION OF OPERATION AND PURPOSE OF THE PLAN</h3>
+    <p>
+      This poultry operation is located in
+      <span class="cp-fill">{{ doc.county }}</span> County
+      (see plan map for location). The purpose of this plan is to outline the details of the land
+      application of the poultry litter produced in this operation. When the plan is fully
+      implemented, it should minimize the effects of the land application of poultry litter on the
+      soil, water, air, plant, and animal resources in and around the application area. This plan,
+      when applied, will meet the requirements of the Natural Resources Conservation Service
+      (formerly the Soil Conservation Service) Waste Utilization Standard and Nutrient Management
+      Standard.
+    </p>
+    <p>
+      In situations where more land is available than is needed to utilize the maximum application
+      rate on each field, the application rates in Table 6 have been reduced down to the level that
+      does not exceed the amount of litter produced. Table 7 indicates the amount of nutrients
+      provided and, if needed, the supplemental nutrients which must be applied when application is
+      based on these rates. The amounts of supplemental nutrients in Table 7 are based on the actual
+      amount of litter available rather than the maximum rate that “could” be applied.
+    </p>
+    <p>
+      The second line from the bottom of Table 6 on the right has a box that will be “YES” or “NO”.
+      When the reduced rates use all litter produced in a year, this box will be “Yes”. If the
+      percentages are too low, it will be “No”. If “No”, either more acreage is needed on which to
+      apply the litter or the litter will need to be transported off-site. The amount is located on
+      the bottom line on the extreme right of the page.
+    </p>
+    <p>
+      Actual application will be based on the actual quantities produced, as well as the current
+      litter analyses. Application at the MAXIMUM rates shown in Table 4 will result in a more rapid
+      build-up of phosphorus than if applied at lower rates. A different percentage may be used as
+      long as the rate does not exceed the maximum shown in Table 4 for the field and the proper
+      amount of supplemental nutrients are applied. Applying a lower rate to the fields with higher
+      soil test P levels will slow down the P buildup and extend their land application life.
+      Phosphorus will also build up more rapidly on pastureland than on hayland or cropland, since
+      very few nutrients are actually removed by grazing animals.
+    </p>
+    <p>
+      The litter may be applied to the same acreage every year according to the P Index rating as
+      long as the soil test P level does not exceed the 200/350 ppm level. The crop requirement rates
+      in both Table 4 and 6 may be doubled not to exceed the nitrogen requirement or nitrogen
+      removal rate, as applicable; when this biennial rate has been used, no additional phosphorus
+      fertilizer or animal wastes may be applied in the alternate year. A column in both tables
+      indicates whether the rates given are Annual Rates (A) or Biennial Rates (B). Rates given are
+      based on Table 2 or 2a as applicable. Annual application rate for fields in a TMDL area with a
+      Soil Test P level equal to or greater than 500 ppm or any field in a TMDL area with P Index
+      Rating of Very High is 0.5 annual crop removal rate.
+    </p>
+    <p>
+      Land application of poultry litter should be made at appropriate times to meet crop needs, but
+      can be made at any time as long as the total annual (or biennial) rate is not exceeded. The
+      poultry litter should be surface applied uniformly. Solids will not be applied to slopes
+      &gt;8% with a runoff curve &gt;80, or steeper than 16% slope with a runoff curve of 70 or
+      greater, unless the application is part of an erosion control plan. Waste will not be spread
+      at night, during rainfall events, or on frozen or saturated soils if a potential risk for
+      runoff exists. Waste will not be applied to frequently flooded soils during months when the
+      soils typically flood. If frequently flooded soil occur on any potential application field see
+      attached, “Water Features Table”, for months when flooding is expected.
+    </p>
+    <p>
+      If a spreader with a capacity to haul about 5.5 cubic yards of litter (about 2.4 tons of litter)
+      is used, it should take about 11 trips to remove 1 inch of litter from 1 house. Surface
+      applications with trucks should only be made when soil conditions are favorable in order to
+      minimize soil compaction.
+    </p>
+    <h3>EFFLUENT APPLICATION</h3>
+    <p>There is no effluent application in this plan. If any is produced, it will be transported off-site.</p>
+    <h3>Managing Leaching</h3>
+    <p>
+      When soils with sandy, loamy sand, or gravelly surface textures have a Nitrogen Leaching Index
+      score of &gt;2 appropriate measures will be used to minimize the potential of leaching. These
+      measures will include split applications of waste, and may include double cropping, or cover
+      crops, and irrigation water management (on fields that receive supplemental or full irrigation).
+    </p>
+  </section>
+
+  {# ── Page 2–3: Mortality, odor, feeding, soil, records ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>MORTALITY MANAGEMENT</h2>
+    <p>
+      On-farm disposal of catastrophic mortality may be considered if site conditions permit.
+      On-farm methods include burial, composting, and incineration. Incinerators and composters
+      usually do not have the capacity to handle mortality volumes associated with catastrophic
+      events. Composting and incineration should not be relied on for catastrophic mortality handling
+      without a documented evaluation of worst anticipated mortality condition (number, type, and
+      weight of animals), and the anticipated capacity of the system (i.e., lb./hr. incineration rate,
+      hrs/day of operation). NRCS Mortality Facility Standard 316 will be used for all mortality
+      management.
+    </p>
+    <p>
+      Routine dead bird disposal for this operation:
+      <span class="cp-fill">{{ plan.dead_bird_disposal or "—" }}</span>.
+    </p>
+    <p>
+      If you do decide to bury on-site, carcasses should be buried in non-permeable soils and covered
+      immediately with at least 2 feet of soil. No carcass burial is allowed within 150 feet of all
+      water courses, ponds, lakes, frequently flooded areas, wetlands, or adjacent property lines.
+      No carcass burial is also allowed within 150 feet of private wells or 500 feet of public wells.
+      Refer to NRCS for guidance on appropriate soil types for burial. These are only guidelines to
+      help you dispose of dead birds properly. However, you are still responsible for any problems
+      that may result from burial of carcasses, even if you follow this guidance.
+    </p>
+    <p>
+      See the attached soil interpretation, ENG–Animal Mortality Disposal (Catastrophic) Trench, to
+      make a preliminary assessment of the limitations of the soils on this farm for burial of
+      catastrophic mortality. The attached TX NRCS Technical Guidance, Catastrophic Animal Mortality
+      Management (Burial Method) should be used as a guide to overcome minor limitations and as
+      design criteria for the construction of burial pits for catastrophic mortality. Mortality
+      burial sites shall be located outside the 100-year floodplain. Mortality burial will not be
+      less than 150 feet from a well, spring, or water course.
+      <strong>A FIELD INVESTIGATION BY A QUALIFIED PROFESSIONAL SHOULD BE MADE BEFORE AN AREA IS
+      USED FOR A BURIAL SITE FOR CATASTROPHIC MORTALITY EVENTS.</strong>
+    </p>
+
+    <h2>ODOR MANAGEMENT</h2>
+    <p>The following steps should be taken when spreading effluent or solids to reduce problems associated with odor.</p>
+    <ul>
+      <li>Avoid spreading poultry litter when wind will blow odors toward populated areas.</li>
+      <li>Avoid spreading poultry litter immediately before weekends or holidays, if people are likely to be engaged in nearby outdoor activities.</li>
+      <li>Avoid spreading poultry litter near heavily traveled highways.</li>
+      <li>Make applications in the morning when the air is warming, rather than in the late afternoon.</li>
+      <li>All materials will be handled in a manner to minimize the generation of particulate matter, odors, and greenhouse gas emissions.</li>
+    </ul>
+
+    <h2>FEEDING POULTRY LITTER TO CATTLE</h2>
+    <p>
+      If poultry litter is fed to cattle, be aware that nutrients may build-up more rapidly where
+      cattle are grazed. Although the litter is consumed by the cattle, the majority of the
+      phosphorus contained in the litter will pass through the animal in the form of manure and into
+      the soil, causing a gradual excess build-up of soil phosphorus. For more information, refer to
+      Texas Agricultural Experiment Station publication “Feeding Broiler Litter to Beef Cattle”.
+    </p>
+
+    <h2>SOIL ANALYSIS</h2>
+    <p>
+      When the soil analysis of a field(s) determines available P to be above 200/350 ppm or if in a
+      Total Maximum Daily Load (TMDL) watershed area as determined by TCEQ, the maximum annual
+      application rate will be limited to the crop removal rate of phosphorus not to exceed the
+      annual nitrogen removal rate. If a soil test result is above the 200/350 limit, contact the
+      local Soil and Water Conservation District or USDA NRCS office to revise the Waste Utilization
+      Plan to reduce the P level in the field.
+      {% if doc.tmdl and doc.tmdl != "0" %}
+        This operation TMDL status: <span class="cp-fill">{{ doc.tmdl }}</span>.
+      {% endif %}
+    </p>
+
+    <h2>RECORD KEEPING</h2>
+    <p>
+      Detailed records should be maintained by the producer for all application of poultry litter to
+      land owned and operated by the producer. Records should include date, time, location, amount
+      of application, weather conditions, estimated wind speed and direction, etc. A rain gauge
+      should be in place at the application site and accurate records of rainfall should be
+      maintained at the site. All records must be kept for at least 5 years.
+    </p>
+    <p>
+      Records should also be kept showing amounts of litter given or sold to others. A copy of the
+      poultry litter analysis and a Poultry Litter BMP Jobsheet should be given to anyone who uses
+      the litter off-site. If they routinely use poultry litter for fertilizer, they should be
+      directed to the local Soil and Water Conservation District or NRCS office to develop a Waste
+      Utilization and Nutrient Management Plan for their land.
+    </p>
+    <div class="cp-box">
+      <strong>Record of waste leaving the farm or used as feed</strong>
+      <table class="cp-table" style="margin-top:0.5rem;">
+        <thead>
+          <tr><th>Date</th><th>Hauler or Recipient</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td>None Applied</td><td class="num">0</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+        </tbody>
+      </table>
+      <p class="cp-footnote">This portion may be completed by producer, if desired or recorded elsewhere.</p>
+    </div>
+  </section>
+
+  {# ── Table 1 / operation summary ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 1 — Litter Production &amp; Nutrient Availability</h2>
+    <div class="cp-grid2">
+      <div class="cp-box">
+        <p><strong>Poultry Type / Operation</strong></p>
+        <p class="cp-fill">{{ doc.poultry_operation }}</p>
+        <p><strong>Litter Source:</strong> <span class="cp-fill">{{ doc.litter_source }}</span></p>
+        <p><strong>Litter from Clean-out / Cake:</strong> {{ plan.dry_poultry_type or "—" }}</p>
+        <p><strong>Estimated Tons of Litter Produced Annually:</strong>
+          <span class="cp-fill">0</span>
+          <span class="cp-footnote">(requires CIS / AdjSolids litter production engine)</span>
+        </p>
+        <p><strong>Avg Number of Birds:</strong>
+          <span class="cp-fill">{{ "%.1f"|format(doc.avg_birds) }}</span>
+        </p>
+        <p><strong>Maximum number birds placed on farm:</strong>
+          <span class="cp-fill">{{ "%.0f"|format(doc.max_placed) }}</span>
+        </p>
+        <p>
+          Estimated Annual Excess: <span class="cp-fill">{{ "%.1f"|format(doc.max_placed * 0.003) }}</span>
+          (0.3% of maximum present). Daily mortality in excess of this amount may be considered
+          catastrophic mortality.
+        </p>
+      </div>
+      <div class="cp-box">
+        <p><strong>Estimated Nutrient Availability in Litter</strong> (lb / ton litter)</p>
+        <table class="cp-table">
+          <thead><tr><th></th><th class="num">Analysis %</th><th class="num">lb / ton</th></tr></thead>
+          <tbody>
+            <tr><th>N</th><td class="num">{{ doc.litter_n }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_n) }}</td></tr>
+            <tr><th>P<sub>2</sub>O<sub>5</sub></th><td class="num">{{ doc.litter_p }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_p2o5) }}</td></tr>
+            <tr><th>K<sub>2</sub>O</th><td class="num">{{ doc.litter_k }}</td><td class="num">{{ "%.1f"|format(doc.nutrient_k2o) }}</td></tr>
+          </tbody>
+        </table>
+        <p>Dry matter %: <span class="cp-fill">{{ doc.litter_dry_matter }}</span>
+           · Moisture %: <span class="cp-fill">{{ doc.litter_moisture }}</span></p>
+        <p>Litter Fed Annually (tons): <span class="cp-fill">{{ plan.litter_feed_tons or "0" }}</span></p>
+      </div>
+    </div>
+    <p class="cp-footnote">
+      Contact the local Soil and Water Conservation District or USDA Natural Resources Conservation
+      Service office if the total number of birds changes by more than 10% so your plan can be revised.
+    </p>
+
+    <h2>TABLE 3 — Crop Removal Rates (For Information Only)</h2>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop and P Index Level</th>
+          <th class="num">Total Est. N Removal lbs/Ac/Yr</th>
+          <th class="num">Total Est. P<sub>2</sub>O<sub>5</sub> Removal lbs/Ac/Yr</th>
+          <th class="num">Total Est. K<sub>2</sub>O Removal lbs/Ac/Yr</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · PI {{ f.pi_class }}</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+    <p class="cp-footnote">
+      Default values were used on all fields for plant removal of nutrients and yield levels until
+      the crop database (S sheet) removal rates are linked. NOTE: When crops are used for grazing,
+      only a portion of the nutrients used by the crop are removed from the field in the live weight
+      gain of the livestock; the remainder is returned to the land in manure and urine. The book
+      “Southern Forages” estimates the N, P, &amp; K removed in 100 pounds live weight gain as
+      follows: 2.5 lbs N, 0.68 lbs P, 0.15 lbs K.
+    </p>
+  </section>
+
+  {# ── Table 4 ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 4 — Maximum Application Rates</h2>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop Management and PI runoff potential</th>
+          <th class="num">Current Soil Test P Level (ppm)</th>
+          <th>Annual / Biennial</th>
+          <th class="num">Max. Annual P<sub>2</sub>O<sub>5</sub> lbs / Acre</th>
+          <th class="num">Max Solids Applied tons/Ac</th>
+          <th class="num">Total Solids / Field (tons)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · {{ f.pi_class }}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">0</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_field) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Total Application Acres</td>
+          <td class="num" colspan="2">{{ "%.2f"|format(doc.total_app_acres) }}</td>
+          <td colspan="2">Max. Litter &amp;/or Cake to be used on-site (tons)</td>
+          <td class="num" colspan="2">{{ "%.2f"|format(doc.total_max_tons) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cp-box cp-grid2">
+      <div>
+        <p><strong>Est. Annual Litter Production:</strong> <span class="cp-fill">0</span> tons</p>
+        <p><strong>Litter to be used off-site (tons):</strong> <span class="cp-fill">0</span></p>
+      </div>
+      <div>
+        <p>End of Table 4</p>
+        <p class="cp-footnote">
+          This plan is valid only if the application of litter to the crops listed does not exceed
+          the per acre rates by more than 10%. All excess litter will be sold or given away for
+          off-site application.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {# ── Tables 5 / 6 / 7 ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 5 — Nutrients Applied/Needed at Maximum Rates</h2>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th rowspan="2">LMU / Field #</th>
+          <th colspan="3">Nutrients Applied When Application is at Maximum Rates</th>
+          <th colspan="3">Supplemental Nutrients Needed When Application is at Maximum Rates</th>
+          <th rowspan="2" class="num">Lime T/Ac</th>
+        </tr>
+        <tr>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">{{ plan.lime or "0" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>TABLE 6 — Planned Application Rates</h2>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th>LMU or Field No.</th>
+          <th class="num">Acres</th>
+          <th>Crop Management and PI runoff potential</th>
+          <th class="num">Current Soil Test P ppm</th>
+          <th>Annual / Biennial</th>
+          <th class="num">Max Solids Rate tons/ac</th>
+          <th class="num">Planned Solids tons/ac</th>
+          <th class="num">Planned Solids per field (tons)</th>
+          <th class="num">% of Maximum to apply</th>
+          <th>Tissue Analysis or Default</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">{{ "%.2f"|format(f.acres) }}</td>
+            <td>{{ f.crop }} · {{ f.pi_class }}</td>
+            <td class="num">{{ f.soil_test_p }}</td>
+            <td>{{ f.annual_biennial }}</td>
+            <td class="num">{{ "%.2f"|format(f.max_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_tons_ac) }}</td>
+            <td class="num">{{ "%.2f"|format(f.planned_tons_field) }}</td>
+            <td class="num">{{ "%.0f"|format(f.pct_of_max) }}</td>
+            <td>{{ plan.plant_analysis or "Default" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="10">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">Tons of Solids produced Annually: <span class="cp-fill">0</span></td>
+          <td colspan="3">Will the planned rates use all of the Solids? <span class="cp-fill">—</span></td>
+          <td colspan="2">Tons to be used off-site at planned rates: <span class="cp-fill">0</span></td>
+        </tr>
+        <tr>
+          <td colspan="10">Total Planned Solids: {{ "%.2f"|format(doc.total_planned_tons) }} tons</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>TABLE 7 — Nutrients Applied/Needed at Planned Rates</h2>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th rowspan="2">LMU / Field #</th>
+          <th colspan="3">Nutrients Applied at Planned Rates</th>
+          <th colspan="3">Supplemental Nutrients Needed at Planned Rates</th>
+          <th rowspan="2" class="num">Lime T/Ac</th>
+        </tr>
+        <tr>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+          <th class="num">N Lb/ac</th><th class="num">P<sub>2</sub>O<sub>5</sub> Lb/ac</th><th class="num">K<sub>2</sub>O Lb/ac</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if doc.fields %}
+          {% for f in doc.fields %}
+          <tr>
+            <td>{{ f.field_no }}</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+            <td class="num">{{ plan.lime or "0" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="8">None Applied</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  {# ── Operation narrative ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>OPERATION DESCRIPTION</h2>
+    <p>
+      The birds will be housed in
+      <span class="cp-fill">{{ doc.houses }}</span> houses
+      (average size: <span class="cp-fill">{{ doc.house_size }}</span>)
+      with approximately
+      <span class="cp-fill">
+        {% if doc.houses not in ("0", "") and doc.houses|float > 0 %}
+          {{ "%.0f"|format(doc.max_placed / (doc.houses|float)) }}
+        {% else %}
+          0
+        {% endif %}
+      </span>
+      birds placed in each house
+      (less <span class="cp-fill">{{ doc.mortality }}</span> % mortality).
+      About <span class="cp-fill">{{ doc.batches }}</span> flock(s) are raised each year;
+      the final weight of birds will be about
+      <span class="cp-fill">{{ doc.market_weight }}</span> pounds.
+      Each flock will be present for about
+      <span class="cp-fill">{{ doc.weeks }}</span> weeks.
+      The average number of days each year that the facilities will contain birds is
+      <span class="cp-fill">{{ "%.0f"|format(doc.days_in_houses) }}</span> days.
+    </p>
+    <p>
+      Winter birds (batches × birds/house): <span class="cp-fill">{{ "%.0f"|format(doc.winter_birds) }}</span>
+      · Summer birds: <span class="cp-fill">{{ "%.0f"|format(doc.summer_birds) }}</span>
+      · Average total birds / batch: <span class="cp-fill">{{ "%.1f"|format(doc.avg_birds) }}</span>.
+    </p>
+    <p class="cp-footnote">
+      Plan is based on: {{ doc.plan_based_on }} · Printed on: {{ doc.printed_at }}
+    </p>
+  </section>
+
+  {# ── Tables 1, 2, 2a guidance ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLES 1, 2 and 2a</h2>
+    <p>
+      Values in Table 1 may be based on actual analysis or “book” values during the initial planning
+      to determine land application rates for the initial plan. When “book” values are used, they
+      will be from NRCS, Texas Cooperative Extension or averages from other TX testing lab sources.
+      Site specific data will be used as soon as feasible after production begins. The poultry
+      litter will be tested annually or in the year of application if stored for more than one year.
+      If the actual values are more than 10% higher or lower than the “book” values, this plan will
+      need revision.
+    </p>
+    <p>
+      The application of poultry litter may be made up to the Maximum Rate given in Table 2 or 2a as
+      applicable. Table 2 applies to those that are subject to Nutrient Management Plan (NMP)
+      requirements while Table 2a applies when subject to Nutrient Utilization Plan (NUP)
+      requirements. The current requirements for both the NMP and NUP are given in the headers of
+      the tables. Table 2a has a criteria involving the distance to a named stream when the Soil
+      Test P Level is above 350 ppm in arid areas as well as special requirements when the site is
+      in a TMDL watershed designated by TCEQ. For various P Index Ratings, the maximum rates in
+      Table 2 are based on crop requirements, whereas the maximum rates in Table 2a are based on
+      crop removal rates. County rainfall information can be found in the TX Agronomy Technical
+      Note 15, Phosphorus Assessment Tool for Texas, located in the eFOTG.
+    </p>
+
+    <h3>CROP REMOVAL RATES</h3>
+    <p>
+      Crop Removal Rates of nitrogen (N), phosphorus (P), and potassium (K) in pounds per acre are
+      given in Table 3 for the crop and yield planned for each field. This Table is included for
+      information only, and should be used during the planning process to compare planned or
+      maximum application rates to crop removal. Crop removal rates may be based on actual analysis
+      of harvested material or default values in the database. P build-up will occur at higher rates
+      when crop removal rates are exceeded.
+    </p>
+
+    <h3>LITTER APPLICATION</h3>
+    <p>
+      The maximum litter application rates are given in Table 4 along with the current soil test P
+      level, maximum P<sub>2</sub>O<sub>5</sub> application rate, maximum tons per acre of litter
+      and the total tons of litter per field that can be applied. The maximum tons of litter that
+      can be utilized on the fields planned is indicated in the box near the lower left corner of
+      Table 4. When the total application acres of the fields are adequate to allow all of the
+      litter to be applied, “Adequate” will be indicated below the tonnage in this box. If “Not
+      Adequate” is indicated, then the lower box will indicate the tons of litter that must be
+      utilized off-site unless more fields/acres are added.
+    </p>
+    <p>
+      The estimated amounts of N, P<sub>2</sub>O<sub>5</sub>, and K<sub>2</sub>O contained in the
+      litter applied are given in Table 5 for the maximum application rate. Supplemental N and
+      K<sub>2</sub>O will be applied to achieve the yield goals in Table 4 when recommended by the
+      soil test and the maximum rate of the litter does not meet the crop needs. When the maximum
+      application rate is applied and Table 5 indicates additional commercial nutrients, they must
+      be applied to fields as indicated. NOTE: If additional nitrogen is recommended, the producer
+      should consider collecting soil samples from the 6–36 inch layer to see if there is any
+      additional deep nitrogen available. Additional deep nitrogen within the root zone of the crop
+      can be substituted for supplemental commercial nitrogen, and should be included in the soil
+      test N ppm entry.
+    </p>
+    <p>
+      A minimum 100 ft. setback or vegetated buffer (Filter Strip, Field Border, Riparian Forested
+      Buffer, etc.) will be established and maintained between the application area and all surface
+      water bodies, sink holes, and watercourses as designated on Soil Survey sheets or USGS
+      topographic maps. A minimum application distance from private and public wells will be 150 ft.
+      and 500 ft. respectively. A minimum application distance from water wells used exclusively for
+      agricultural irrigation will be 100 ft. The minimum distance from a school, institution,
+      densely populated residential, business or similar development should be at least 1000 feet.
+      These areas will be marked as non-application areas on the application area map.
+    </p>
+  </section>
+
+  {# ── Storage / analysis / soil / O&M ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>LITTER STORAGE</h2>
+    <p>
+      If necessary, dry poultry litter may be temporarily stored in a manner to maintain the dryness
+      of the litter and to prevent contamination of groundwater and runoff water. Litter will be
+      contained under a roofed structure meeting USDA NRCS standards located on soil, geology, and
+      topography suitable to prevent contamination of waters. Litter may also be temporarily
+      stockpiled and covered with durable plastic or other suitable tarp material. Runoff from all
+      stored litter must be retained on-site by use of berms or other adequate structures to prevent
+      transport of litter into waterways.
+    </p>
+
+    <h2>LITTER ANALYSIS</h2>
+    <p>
+      A litter analysis is needed to get a better idea of the nutrients actually being applied.
+      Litter samples will be collected annually, or in the year of its use if it is typically stored
+      for more than 1 year. The sample should be collected from the houses at the time of application
+      and submitted immediately to a lab for testing. If sent to Texas A&amp;M soil lab or SFASU Soil
+      Testing Lab for analysis, use the “plant and forage analysis” form and note the type of
+      operation (e.g. broiler, breeder, etc.). Request that the litter be analyzed for percent dry
+      matter, total nitrogen, total phosphorus, and total potassium. Further information on collecting
+      effluent and manure samples for analysis can be found in the TCE publication No. L-5175,
+      “Managing Crop Nutrients Through Soil, Manure and Effluent Testing”. TCEQ sampling rules and
+      testing requirements will be followed on permitted sites.
+    </p>
+
+    <h2>COLLECTING SOIL SAMPLES FOR ANALYSIS</h2>
+    <p>
+      Collect a composite sample for each field (or area of similar soils and management not more
+      than 40 acres in size) comprised of 10–15 randomly selected cores. Each core should represent
+      0–6 inches below the surface except for when injection has been done over 6" in depth, then
+      the core should represent the 3–9" layer. Thoroughly mix each set of core samples, and select
+      about a pint of the mixture as the sample for analysis. Label each sample for the field that
+      it represents. Request that the samples be analyzed for nitrate nitrogen, plant-available
+      phosphorus, potassium, sodium, magnesium, calcium, sulfur, boron, conductivity, and pH. Also
+      note on the samples that they are from a poultry litter application area. A weighted average
+      of 0–2 and 2–6 inch layers will be used for calculations on permitted sites.
+    </p>
+    <p>
+      Further information on collecting soil samples can be found on the TCE Form D-494, p 2, TCE
+      Publication No. L-1793, and TCEQ RG-408. Additional NRCS guidance and requirements can be found
+      in the Nutrient Management (590) standard located in the Texas electronic Field Office Technical
+      Guide (eFOTG) at:
+      <a href="http://efotg.nrcs.usda.gov/efotg_locator.aspx?map=TX">http://efotg.nrcs.usda.gov/efotg_locator.aspx?map=TX</a>
+      — Click the county desired → Section IV → Search 590 → Nutrient Management.
+    </p>
+
+    <h2>SOIL ANALYSIS</h2>
+    <p>
+      A soil analysis will be completed for all areas to be used for poultry litter application.
+      The soil test analysis method will be Mehlich III by inductively coupled plasma (ICP). The
+      area will be tested and analyzed annually to monitor P build up.
+    </p>
+
+    <h2>MORTALITY BURIAL</h2>
+    <p>
+      Poultry mortality may be buried on-site only during a major die-off (0.3% of total flock).
+      Burial is not allowed as a routine method of dead bird disposal. The normal method of disposal
+      discussed above must still be used up to its capacity. You are not required to bury the
+      excessive die-off. They may be transported to a landfill, stored in a leak proof container for
+      up to 72 hours while you dispose of the carcasses through the normal disposal method,
+      transported to the rendering plant, or arrange for freezer units to contain the carcasses.
+      The use of a rendering plant or a landfill are excellent options if mortality can be loaded
+      and transported while still fresh or the mortality can be refrigerated until loaded and
+      transported.
+    </p>
+    <p>
+      The preferred method for disposal is by a rendering plant. Before planning this method, contact
+      the facility or its representative of special handling procedures, equipment needs, scheduling
+      requirements, etc. Maintain a list of contact phone numbers so information will be readily
+      available following a catastrophic die-off. Verify that local companies which have previously
+      picked up and/or rendered dead animals are still doing so. Periodically review the availability
+      and cost of rendering so that the plan can be modified if necessary.
+    </p>
+    <p>
+      Disposal in a landfill may be an option in some locations. Before planning this option, the
+      closest commercial, regional, county, or municipal landfill should be contacted to determine if
+      the landfill has a permit which would allow acceptance of dead animals. Also ask if there are
+      any restrictions on type and volume of animal mortality that will be accepted at the facility.
+      Landfill fees and transport, offloading, and handling procedures should be discussed with
+      landfill managers and documented for reference when needed. The landfill is not a viable option
+      if the producer does not own or have access to a vehicle capable of transporting mortality
+      quickly in an emergency situation. After a catastrophic die-off is not a good time to find out
+      that a driver and truck to transport mortality will not be available for several weeks
+      (<strong>MAKE ARRANGEMENTS NOW, NOT AFTER THE ANIMALS ARE DEAD</strong>).
+    </p>
+
+    <h2>OPERATION AND MAINTENANCE</h2>
+    <p>
+      Application equipment should be maintained in good working order and it should be calibrated
+      annually so that the desired rate and amount of poultry litter will be applied. Information on
+      calibrating manure spreaders can be found in the TCE publication No. L-5175, “Managing Crop
+      Nutrients Through Soil, Manure and Effluent Testing”. For information on calibrating tank
+      spreaders, traveling guns, and additional information on other manure spreading equipment, see
+      Nebraska Extension publication No. G95-1267-A, “Manure Applicator Calibration”. Observe and
+      follow manufacturer's recommended maintenance schedules for all equipment and facilities
+      involved in the waste management system. Any changes in this system should be discussed with
+      the local Soil and Water Conservation District or USDA Natural Resources Conservation Service
+      prior to their implementation.
+    </p>
+  </section>
+
+  {# ── Table 2 / 2a ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>TABLE 2 — Nutrient Management Plan (NMP) Criteria</h2>
+    <p>A Nutrient Management Plan (NMP) is required where Soil Test P Level <sup>1/</sup> is:</p>
+    <ul>
+      <li>less than 200 ppm statewide, or</li>
+      <li>&lt; 350 ppm in arid areas <sup>2/</sup> with a named stream &gt; one mile.</li>
+    </ul>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th>P – Index Rating</th>
+          <th>Maximum Annual P Application</th>
+          <th>Maximum Biennial Application Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Very Low, Low</td><td>Annual Nitrogen (N) Requirement</td><td>2.0 Times Annual N Requirement</td></tr>
+        <tr><td>Medium</td><td>2.0 Times Annual Crop P Requirement <sup>3/</sup></td><td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td></tr>
+        <tr><td>High</td><td>1.5 Times Annual Crop P Requirement <sup>3/</sup></td><td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td></tr>
+        <tr><td>Very High</td><td>1.0 Times Annual Crop P Requirement <sup>3/</sup></td><td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Requirement</td></tr>
+      </tbody>
+    </table>
+
+    <h2>TABLE 2a — Nutrient Utilization Plan (NUP) Criteria</h2>
+    <p>A Nutrient Utilization Plan (NUP) is required by TCEQ where Soil Test P Level <sup>1/</sup> is:</p>
+    <ul>
+      <li>equal to or greater than 200 ppm in non-arid areas <sup>2/</sup>, or</li>
+      <li>equal to or greater than 350 ppm in arid areas <sup>2/</sup> with a named stream greater than one mile, or</li>
+      <li>equal to or greater than 200 ppm in arid areas <sup>2/</sup> with a named stream less than one mile.</li>
+    </ul>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th>P – Index Rating</th>
+          <th>Maximum Annual P Application</th>
+          <th>Maximum TMDL Annual P Application Rate <sup>5/</sup></th>
+          <th>Maximum Biennial Application Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Very Low, Low</td>
+          <td>1.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>Medium</td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>High</td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>1.0 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+        <tr>
+          <td>Very High or soil test P <sup>1/</sup> ⇒ 500 ppm in nutrient impaired TMDL areas <sup>5/</sup></td>
+          <td>0.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>0.5 Times Annual Crop P Removal <sup>4/</sup></td>
+          <td>Double the Maximum Annual P Application Not to Exceed 2 times the Annual N Crop Removal</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cp-footnote">
+      <p><strong>Footnotes Applicable to both Tables</strong></p>
+      <p>1/ Soil test P will be Mehlich III by inductively coupled plasma (ICP).</p>
+      <p>
+        2/ Non-arid areas, counties receiving ⇒ 25 inches annual rainfall, will use the 200 ppm P
+        level while arid areas, counties receiving &lt; 25 inches of annual rainfall, will use the
+        350 ppm P level. See map in TX Agronomy Technical Note 15, Phosphorus Assessment Tool for
+        Texas, for county designations.
+      </p>
+      <p>3/ Not to exceed the annual nitrogen requirement rate.</p>
+      <p>4/ Not to exceed the annual nitrogen removal rate.</p>
+      <p>5/ TMDL watersheds are designated by Texas Commission on Environmental Quality (TCEQ).</p>
+    </div>
+  </section>
+
+  {# ── Signatures ── #}
+  <section class="cp-page">
+    <h1>Waste Utilization and Nutrient Management Plan</h1>
+    <h2>SIGNATURES</h2>
+    <div class="cp-sig cp-grid2">
+      <div>
+        <label>Plan Prepared by:</label>
+        <div class="line">{{ doc.planner_name if doc.planner_name != "0" else "" }}</div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+      <div>
+        <label>Plan Approved by:</label>
+        <div class="line"></div>
+        <label>Date:</label>
+        <div class="line"></div>
+      </div>
+    </div>
+    <div class="cp-sig" style="margin-top:2rem;">
+      <label>Producer Signature:</label>
+      <div class="line"></div>
+      <label>Date:</label>
+      <div class="line" style="max-width:12rem;"></div>
+      <p class="cp-footnote">
+        The producer's signature indicates that this plan has been discussed with him/her.
+        If this plan is not signed by the producer, indicate how the plan was provided to the producer.
+      </p>
+      <div class="line" style="min-height:2.5rem;"></div>
+    </div>
+    <p class="cp-footnote" style="margin-top:2rem;">
+      Plan is based on: {{ doc.plan_based_on }} · Printed on: {{ doc.printed_at }}
+    </p>
+  </section>
+</article>
+
+<div class="actions">
+  <button type="button" class="btn" onclick="window.print()">Print plan</button>
+  <a class="btn secondary" href="/sheet/cover">Cover Page</a>
+  <a class="btn secondary" href="/plan/pi-report">PI Report</a>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

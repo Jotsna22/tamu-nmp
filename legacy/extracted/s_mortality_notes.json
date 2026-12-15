@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "addr": "A1414",
+      "title": "Incineration",
+      "text": "Dead birds will be collected daily and reduced to ash by use of an approved poultry incinerator.  The poultry incinerator will be operated in accordance with the manufacturer's recommendations and appropriate state regulations.  The small amount of ash resulting from the incineration process will be applied to the land.  Texas Commission on Environmental Quality (TCEQ) rules state that the incinerator must be a double-burner type, no more than 100 pounds of mortality will be burned per hour (unless monitoring equipment is installed), and that the incinerator will only be operated during daylight hours.  The TCEQ must approve all incinerators installed."
+    },
+    {
+      "addr": "A1422",
+      "title": "Freezer units",
+      "text": "Dead birds will be collected daily and deposited in approved poultry freezer units.  Frozen dead birds will be collected regularly by the integrator.  Sufficient number of freezer units will be installed to accomodate mortality losses."
+    },
+    {
+      "addr": "A1427",
+      "title": "Composting",
+      "text": "Dead birds will be collected daily and deposited into an approved composting facility.  Contact the local Soil and Water Conservation District or USDA/NRCS office for design specifications for approved composters.  Land application of composted material will be in accordance with soil tests and composted material analysis same as previously described for litter application.   Texas A&M recommends that the compost only be applied to hayland or pasture that will not be grazed for at least 30 days after application."
+    },
+    {
+      "addr": "A1435",
+      "title": "Rendering plant",
+      "text": "Dead birds will be collected daily and deposited into a varmint-proof receptacle to prevent odor, leakage, or spillage.  Dead birds may not be stored in the receptacles for more than 72 hours as per TCEQ rules before being transported to a rendering plant for processing.  Transportation of poultry carcasses shall be in accordance with applicable local, state, or federal regulations or laws.  Poultry producer must maintain current contractual agreement with rendering contractor to remove poultry mortality from the farm within 72 hours."
+    },
+    {
+      "addr": "A1443",
+      "title": "Alligator farm",
+      "text": "Dead birds will be collected daily and deposited into a varmint-proof receptacle to prevent odor, leakage, or spillage.  Dead birds may not be stored in the receptacles for more than 72 hours before being transported to a plant for processing into feed for alligators.  If carcasses will be held for more than 72 hours, they must be stored in a refrigerator or freezer unit at 40 degrees Fahrenheit or less.  Transportation of poultry carcasses shall be in accordance with applicable local, state, or federal regulations or laws.  Poultry producer must maintain current contractual agreement with alligator grower to remove poultry mortality from the farm and if carcasses are not refrigerated as described above, the contractual agreement must include removal of carcasses within 72 hours.  In addition, a letter of approval from TCEQ must be provided indicating removal of poultry carcasses to an alligator farm is acceptable."
+    }
+  ]
+}

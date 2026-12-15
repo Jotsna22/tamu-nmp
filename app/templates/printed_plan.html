@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block content %}
+<h1>{{ doc.title }}</h1>
+<p class="lede">{{ doc.audience }}</p>
+
+{% if doc.is_active_destination %}
+  <div class="ok">This matches the printed plan destination for the current plan ({{ doc.destination_code }}).</div>
+{% else %}
+  <div class="note" style="margin-bottom:1rem;">
+    Current plan destination is <strong>{{ doc.destination_code }}</strong>.
+    You can still view this sheet; Excel would normally open {{ doc.excel }} only for matching waste / application choices.
+  </div>
+{% endif %}
+
+<article class="card printed-plan">
+  <div class="row">
+    <div>
+      <label>Farm / Permit</label>
+      <input class="calc" value="{{ doc.farm_label }}" readonly />
+    </div>
+    <div>
+      <label>Plan type</label>
+      <input class="calc" value="{{ plan.waste_type or '—' }}" readonly />
+    </div>
+  </div>
+  {% if doc.nup_note %}<p class="note" style="margin-top:0.8rem;"><strong>{{ doc.nup_note }}</strong></p>{% endif %}
+
+  <h2 class="form-head">Identity</h2>
+  <p><strong>{{ doc.cover.farm_name }}</strong></p>
+  {% if doc.cover.farm_address %}<p>{{ doc.cover.farm_address }}</p>{% endif %}
+  {% if doc.cover.farm_city_state %}<p>{{ doc.cover.farm_city_state }}</p>{% endif %}
+  {% if doc.cover.owner %}<p>Owner: {{ doc.cover.owner }} · {{ doc.cover.owner_phone }}</p>{% endif %}
+  {% if doc.cover.county_line %}<p>{{ doc.cover.county_line }}</p>{% endif %}
+  <p>Prepared by: {{ doc.cover.planner_name }} · {{ doc.cover.certificate_line }}</p>
+
+  <h2 class="form-head">Operation</h2>
+  <table class="areas totals">
+    <tbody>
+      {% for label, value in doc.operation_lines %}
+      <tr><th>{{ label }}</th><td>{{ value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 class="form-head">Application areas</h2>
+  {% if doc.fields %}
+  <table class="areas totals">
+    <thead><tr><th>Field</th><th>Total acres</th><th>Buffer acres</th><th>Application acres</th></tr></thead>
+    <tbody>
+      {% for f in doc.fields %}
+      <tr>
+        <td>{{ f.field_no or "—" }}</td>
+        <td>{{ "%.2f"|format(f.total_acres) }}</td>
+        <td>{{ "%.2f"|format(f.total_buffer_acres) }}</td>
+        <td>{{ "%.2f"|format(f.application_acres) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% if doc.area_totals %}
+    <tfoot>
+      <tr>
+        <th>{{ doc.area_totals.field_count }} fields</th>
+        <th>{{ "%.2f"|format(doc.area_totals.total_acres) }}</th>
+        <th>{{ "%.2f"|format(doc.area_totals.total_buffer_acres) }}</th>
+        <th>{{ "%.2f"|format(doc.area_totals.application_acres) }}</th>
+      </tr>
+    </tfoot>
+    {% endif %}
+  </table>
+  {% else %}
+  <p class="note">No application areas entered yet.</p>
+  {% endif %}
+
+  <h2 class="form-head">Phosphorus Index</h2>
+  {% if doc.pi_fields %}
+  <table class="areas totals">
+    <thead><tr><th>Field / LMU</th><th>Crop</th><th>Slope</th><th>Total</th><th>Class</th><th>Region</th></tr></thead>
+    <tbody>
+      {% for row in doc.pi_fields %}
+      <tr>
+        <td>{{ row.lmu or "—" }}</td>
+        <td>{{ row.crop or "—" }}</td>
+        <td>{{ row.slope or "—" }}</td>
+        <td>{{ row.total }}</td>
+        <td>{{ row.classification }}</td>
+        <td>{{ row.region }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="note">No PI fields posted yet.</p>
+  {% endif %}
+
+  <h2 class="form-head">Crops & rates</h2>
+  <table class="areas totals">
+    <tbody>
+      {% for label, value in doc.rate_lines %}
+      <tr><th>{{ label }}</th><td>{{ value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="note" style="margin-top:1rem;">
+    Based on {{ doc.plan_based_on }} · Printed {{ doc.printed_at }}.
+    Full Excel table layouts (Tables 1–13) are summarized here from wizard entries.
+  </p>
+</article>
+
+<div class="actions">
+  <button type="button" class="btn" onclick="window.print()">Print plan</button>
+  <a class="btn secondary" href="/sheet/cover">Cover Page</a>
+  <a class="btn secondary" href="/plan/pi-report">PI Report</a>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

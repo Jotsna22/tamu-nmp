@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Cover Page{% endblock %}
+{% block bodyclass %}cover-page{% endblock %}
+{% block content %}
+<h1 class="cover-screen-title">Cover Page</h1>
+<p class="lede">Signature cover for the printed plan. Values come from General — same as Excel’s Cover sheet.</p>
+
+<article class="cover-sheet" aria-label="Organic Nutrient Management Plan cover">
+  <p class="cover-line cover-name">{{ cover.farm_name }}</p>
+  {% if cover.farm_address %}<p class="cover-line">{{ cover.farm_address }}</p>{% endif %}
+  {% if cover.farm_city_state %}<p class="cover-line">{{ cover.farm_city_state }}</p>{% endif %}
+  {% if cover.farm_phone %}<p class="cover-line">{{ cover.farm_phone }}</p>{% endif %}
+
+  {% if cover.show_permit %}
+    <p class="cover-gap cover-line"><strong>TCEQ Permit Number:</strong></p>
+    <p class="cover-line">{{ cover.permit_number }}</p>
+  {% endif %}
+
+  <p class="cover-gap cover-label">Owner</p>
+  {% if cover.owner %}<p class="cover-line">{{ cover.owner }}</p>{% endif %}
+  {% if cover.owner_address %}<p class="cover-line">{{ cover.owner_address }}</p>{% endif %}
+  {% if cover.owner_address2 %}<p class="cover-line">{{ cover.owner_address2 }}</p>{% endif %}
+  {% if cover.owner_phone %}<p class="cover-line">{{ cover.owner_phone }}</p>{% endif %}
+
+  {% if cover.show_operator %}
+    <p class="cover-gap cover-label">Operator</p>
+    <p class="cover-line">{{ cover.operator }}</p>
+    {% if cover.operator_address %}<p class="cover-line">{{ cover.operator_address }}</p>{% endif %}
+    {% if cover.operator_address2 %}<p class="cover-line">{{ cover.operator_address2 }}</p>{% endif %}
+    {% if cover.operator_phone %}<p class="cover-line">{{ cover.operator_phone }}</p>{% endif %}
+  {% endif %}
+
+  <p class="cover-gap cover-label">Type of Organic Nutrient Management Plan:</p>
+  {% if cover.waste_type %}<p class="cover-line cover-strong">{{ cover.waste_type }}</p>{% endif %}
+  {% if cover.county_line %}<p class="cover-line">{{ cover.county_line }}</p>{% endif %}
+
+  <p class="cover-gap cover-label">Prepared By:</p>
+  <p class="cover-signature-line">__________________________________________</p>
+  <p class="cover-line cover-muted">(Signature)</p>
+
+  <p class="cover-gap cover-line">{{ cover.planner_name }}</p>
+  <p class="cover-line">{{ cover.planner_position }}</p>
+  <p class="cover-line">{{ cover.certificate_line }}</p>
+  <p class="cover-line">Expiration Date = {{ cover.expiration_date }}</p>
+  <p class="cover-line">{{ cover.employer }}</p>
+  <p class="cover-line">{{ cover.planner_mailing }}</p>
+  <p class="cover-line">{{ cover.planner_city }}</p>
+  <p class="cover-line">{{ cover.planner_phone }}</p>
+
+  <p class="cover-gap cover-label">This plan is based on:</p>
+  <p class="cover-line">{{ cover.plan_based_on }}</p>
+  <p class="cover-gap cover-line cover-date">{{ cover.printed_at }}</p>
+</article>
+
+<div class="actions cover-actions">
+  <button type="button" class="btn" onclick="window.print()">Print Cover</button>
+  <a class="btn secondary" href="/plan/general">Back to General</a>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

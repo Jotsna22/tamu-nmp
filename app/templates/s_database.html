@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}S Database{% endblock %}
+{% block extrahead %}
+<style>
+  .s-wrap { overflow-x: auto; margin: 0.75rem 0 1.5rem; border: 1px solid #bbb; }
+  .s-excel {
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    width: max-content;
+    min-width: 140rem;
+    background: #fff;
+  }
+  .s-excel th, .s-excel td {
+    border: 1px solid #999;
+    padding: 0.4rem 0.55rem;
+    vertical-align: middle;
+  }
+  .s-excel thead th {
+    font-weight: 600;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .s-excel thead tr:first-child th {
+    padding: 0.55rem 0.65rem;
+  }
+  .s-excel th.s-col-crop,
+  .s-excel td.crop {
+    width: 18rem;
+    min-width: 18rem;
+    max-width: 22rem;
+  }
+  .s-excel thead tr:nth-child(2) th {
+    width: 11rem;
+    min-width: 11rem;
+  }
+  .s-excel td.crop { text-align: left; white-space: nowrap; font-weight: 500; }
+  .s-excel td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    min-width: 11rem;
+  }
+  .s-excel td.err,
+  .s-excel td.false {
+    text-align: center;
+    min-width: 11rem;
+  }
+  .s-excel td.err { color: #b00000; font-style: italic; }
+  .s-excel td.false { color: #333; }
+  .s-group-solids { background: #f6c28b; }
+  .s-group-liquids { background: #9ec5e8; }
+  .s-group-tmdl { background: #ffe599; }
+  .s-col-solids { background: #fce4c4; }
+  .s-col-liquids { background: #d6eaf8; }
+  .s-col-tmdl { background: #fff3bf; }
+  .s-col-crop { background: #eee; text-align: left !important; }
+  .s-filter {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end;
+    margin: 0.75rem 0 1rem;
+  }
+  .s-filter label { flex: 1; min-width: 14rem; }
+  .s-filter input { width: 100%; }
+  .s-mortality { display: grid; gap: 1rem; }
+  .s-mortality-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    color: #5a1010;
+  }
+  .s-mortality-item p {
+    margin: 0;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<h1>S Database</h1>
+
+<h2 class="form-head">Crop rate table</h2>
+
+<form method="get" action="/sheet/s" class="s-filter card">
+  <label>
+    <strong>Filter crops</strong>
+    <input type="search" name="q" value="{{ view.filter_q }}" placeholder="e.g. Alfalfa, Bahia, Corn" />
+  </label>
+  <button class="btn" type="submit">Search</button>
+  {% if view.filter_q %}
+    <a class="btn ghost" href="/sheet/s">Clear</a>
+  {% endif %}
+</form>
+
+<div class="s-wrap">
+  <table class="s-excel" aria-label="Excel S crop rate grid">
+    <thead>
+      <tr>
+        <th class="s-col-crop" rowspan="2">Crop</th>
+        <th class="s-group-solids" colspan="4">{{ view.group_headers.solids_cake or "Max. Appl. Broiler Cake Only" }}</th>
+        <th class="s-group-liquids" colspan="2">Liquids</th>
+        <th class="s-group-solids">Solids ≥500 ppm</th>
+        <th class="s-group-liquids" colspan="3">{{ view.group_headers.solids_both or "Max. Appl. Broiler Both Cake and Litter" }}</th>
+        <th class="s-group-tmdl" colspan="3">TMDL / Biennial</th>
+      </tr>
+      <tr>
+        <th class="s-col-solids">{{ view.headers.B or "Solids Max P (<200/350) ≤ N" }}</th>
+        <th class="s-col-solids">{{ view.headers.C or "Solids Max P (≥200/350) removal" }}</th>
+        <th class="s-col-solids">{{ view.headers.D or "Max P (<200/350) ≤ N" }}</th>
+        <th class="s-col-solids">{{ view.headers.E or "Max P (≥200/350) removal" }}</th>
+        <th class="s-col-liquids">{{ view.headers.F or "Liquids Max P (<200/350)" }}</th>
+        <th class="s-col-liquids">{{ view.headers.G or "Liquids Max P (≥200/350) removal" }}</th>
+        <th class="s-col-solids">{{ view.headers.H or "Solids Max P (≥500 ppm) removal" }}</th>
+        <th class="s-col-liquids">{{ view.headers.I or "Liquids Max P (≥500 ppm) removal" }}</th>
+        <th class="s-col-liquids">{{ view.headers.J or "Max P (<200/350) ≤ N" }}</th>
+        <th class="s-col-liquids">{{ view.headers.K or "Max P (≥200/350) removal" }}</th>
+        <th class="s-col-tmdl">{{ view.headers.L or "Liquids TMDL Max P" }}</th>
+        <th class="s-col-tmdl">{{ view.headers.M or "Solids TMDL Max P" }}</th>
+        <th class="s-col-tmdl">{{ view.headers.N or "Solids NMP Max for biennial application" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in view.crop_rows %}
+      <tr>
+        <td class="crop">{{ row.label }}</td>
+        {% for col in ['B','C','D','E','F','G','H','I','J','K','L','M','N'] %}
+          {% set val = row.values[col] %}
+          {% if val == '#DIV/0!' or val == '#VALUE!' or val == '#N/A' %}
+            <td class="err">{{ val }}</td>
+          {% elif val == 'FALSE' or val == 'TRUE' %}
+            <td class="false">{{ val }}</td>
+          {% else %}
+            <td class="num">{{ val }}</td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+      {% else %}
+      <tr><td colspan="14">No crop rows{% if view.filter_q %} match that filter{% endif %}.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if view.mortality_notes %}
+<h2 class="form-head">Poultry mortality disposal language (sheet S)</h2>
+<div class="card s-mortality">
+  {% for note in view.mortality_notes %}
+  <section class="s-mortality-item">
+    <p>{{ note.text }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="actions">
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

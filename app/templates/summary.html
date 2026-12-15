@@ -1,57 +1,82 @@
 {% extends "base.html" %}
-{% block title %}Plan summary{% endblock %}
+{% block title %}Current Plan / Tables{% endblock %}
 {% block content %}
-<h1>Plan summary</h1>
-<p class="lede">Cover-sheet view of what you have entered. Printed CNMP tables (Tables / ChickenPlan / WetPlan / DryPlan) still calculate in Excel; destination below is the sheet the VBA would have opened.</p>
+<h1>Current plan summary</h1>
+<p class="lede">
+  Overview of what has been entered so far. In Excel this is closest to jumping to <strong>Tables</strong> after the plan is built — a place to review results before printing a plan sheet.
+</p>
 
-<div class="grid-2">
+<div class="grid-2" style="margin-bottom:1rem;">
   <div class="card">
-    <h2>Operation</h2>
-    <table>
-      <tr><th>Farm</th><td>{{ plan.farm_name or "—" }}</td></tr>
-      <tr><th>Owner</th><td>{{ plan.owner or "—" }}</td></tr>
-      <tr><th>County</th><td>{{ plan.county or "—" }}</td></tr>
-      <tr><th>Rainfall class</th><td>{{ rainfall or "—" }}</td></tr>
-      <tr><th>P Index region</th><td>{{ region or "—" }}</td></tr>
-      <tr><th>Plan type</th><td>{{ plan.waste_type or "—" }}</td></tr>
-      <tr><th>TMDL</th><td>{{ plan.tmdl or "—" }}</td></tr>
-      <tr><th>TCEQ permit</th><td>{{ plan.permit_number or plan.tceq_permitted or "—" }}</td></tr>
-      <tr><th>Excel destination sheet</th><td><strong>{{ destination or "—" }}</strong></td></tr>
-    </table>
+    <h2>General</h2>
+    <p><strong>{{ plan.farm_name or "—" }}</strong></p>
+    <p>{{ plan.farm_address }}</p>
+    <p>{{ plan.farm_city_state }}</p>
+    <p>County: {{ plan.county or "—" }}</p>
+    <p>Plan type: {{ plan.waste_type or "—" }}</p>
+    <p>Printed destination: <strong>{{ destination or "—" }}</strong></p>
   </div>
   <div class="card">
-    <h2>Still in Excel (next SDLC increment)</h2>
-    <p>These sheets hold the remaining rate math (VLOOKUP + nested IF, ~20k formulas):</p>
-    <table>
-      <tr><th>Sheet</th><th>Formulas</th></tr>
-      <tr><td>S (590 standard / S_Crops link)</td><td>16,816</td></tr>
-      <tr><td>Tables</td><td>8,247</td></tr>
-      <tr><td>AdjSolids</td><td>4,189</td></tr>
-      <tr><td>ChickenPlan</td><td>3,906</td></tr>
-      <tr><td>AdjEff</td><td>2,918</td></tr>
-      <tr><td>AWC</td><td>1,204</td></tr>
-      <tr><td>CIS (crops)</td><td>1,133</td></tr>
-    </table>
+    <h2>Quick links</h2>
+    <div class="actions" style="margin-top:0;">
+      <a class="btn secondary" href="/sheet/cover">Cover Page</a>
+      <a class="btn secondary" href="/plan/pi-report">PI Report</a>
+      <a class="btn secondary" href="/sheet/actual-appl">Actual Application</a>
+      {% if destination_path %}
+        <a class="btn" href="{{ destination_path }}">Open printed plan</a>
+      {% endif %}
+    </div>
   </div>
 </div>
 
-{% if plan.pi_fields %}
-  <h2>Posted P Index fields</h2>
-  <table>
-    <tr><th>Field</th><th>Crop</th><th>Points</th><th>Class</th></tr>
-    {% for row in plan.pi_fields %}
-      <tr>
-        <td>{{ row.lmu }}</td>
-        <td>{{ row.crop }}</td>
-        <td>{{ row.total }}</td>
-        <td>{{ row.classification }}</td>
-      </tr>
+<h2 class="form-head">Application areas</h2>
+{% if fields %}
+<table class="areas totals">
+  <thead><tr><th>Field</th><th>Total</th><th>Buffer</th><th>Application</th></tr></thead>
+  <tbody>
+    {% for f in fields %}
+    <tr>
+      <td>{{ f.field_no or "—" }}</td>
+      <td>{{ "%.2f"|format(f.total_acres) }}</td>
+      <td>{{ "%.2f"|format(f.total_buffer_acres) }}</td>
+      <td>{{ "%.2f"|format(f.application_acres) }}</td>
+    </tr>
     {% endfor %}
-  </table>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>{{ area_totals.field_count }} fields</th>
+      <th>{{ "%.2f"|format(area_totals.total_acres) }}</th>
+      <th>{{ "%.2f"|format(area_totals.total_buffer_acres) }}</th>
+      <th>{{ "%.2f"|format(area_totals.application_acres) }}</th>
+    </tr>
+  </tfoot>
+</table>
+{% else %}
+<p class="note">No fields entered on Application Areas yet.</p>
+{% endif %}
+
+<h2 class="form-head">P Index posts</h2>
+{% if plan.pi_fields %}
+<table class="areas totals">
+  <thead><tr><th>LMU</th><th>Crop</th><th>Total</th><th>Class</th></tr></thead>
+  <tbody>
+    {% for row in plan.pi_fields %}
+    <tr>
+      <td>{{ row.lmu or "—" }}</td>
+      <td>{{ row.crop or "—" }}</td>
+      <td>{{ row.total }}</td>
+      <td>{{ row.classification }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="note">No PI fields scored yet.</p>
 {% endif %}
 
 <div class="actions">
-  <a class="btn" href="/plan/general">Edit general data</a>
-  <form method="post" action="/reset"><button class="btn ghost" type="submit">Clear all data</button></form>
+  <a class="btn" href="/plan/general">Back to General</a>
+  <a class="btn ghost" href="/">Welcome</a>
 </div>
 {% endblock %}

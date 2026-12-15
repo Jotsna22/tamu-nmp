@@ -2,19 +2,24 @@
 {% block title %}Animal Information{% endblock %}
 {% block content %}
 <h1>Animal Information and/or Manure Quantities</h1>
-<p class="lede">Enter data as requested. Use each dropdown so the program can decide the next screen.</p>
+<p class="lede">Enter data as requested. Use each dropdown so later routing matches the Excel workbook.</p>
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
 <form method="post">
-  <label>Plan Year</label>
-  <input name="plan_year" value="{{ plan.plan_year }}" />
-
-  <label>Are you receiving waste from another producer? <span class="req-hint">(must use dropdown box)</span></label>
-  <select name="receiving_waste" id="receiving_waste" required>
-    <option value=""></option>
-    <option value="Yes" {% if plan.receiving_waste == 'Yes' %}selected{% endif %}>Yes</option>
-    <option value="No" {% if plan.receiving_waste == 'No' %}selected{% endif %}>No</option>
-  </select>
+  <div class="row">
+    <div>
+      <label>Plan Year</label>
+      <input name="plan_year" value="{{ plan.plan_year }}" />
+    </div>
+    <div>
+      <label>Are you receiving waste from another producer? <span class="req-hint">(must use dropdown box)</span></label>
+      <select name="receiving_waste" id="receiving_waste" required>
+        <option value=""></option>
+        <option value="Yes" {% if plan.receiving_waste == 'Yes' %}selected{% endif %}>Yes</option>
+        <option value="No" {% if plan.receiving_waste == 'No' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+  </div>
 
   <div class="row">
     <div>
@@ -26,6 +31,7 @@
       <input name="animal_weight" value="{{ plan.animal_weight }}" />
     </div>
   </div>
+
   <div class="row">
     <div>
       <label>Days per year in confinement</label>
@@ -37,32 +43,40 @@
     </div>
   </div>
 
-  <label>ACRE FEET of effluent to be irrigated*</label>
-  <input name="effluent_acre_feet" id="effluent_acre_feet" value="{{ plan.effluent_acre_feet }}" />
-  <p class="note" id="effluent_hint">
+  <div class="row">
+    <div>
+      <label>ACRE FEET of effluent to be irrigated<span class="req-hint">*</span></label>
+      <input name="effluent_acre_feet" id="effluent_acre_feet" value="{{ plan.effluent_acre_feet }}" />
+      <p class="note" id="effluent_hint">
+        {% if plan.receiving_waste == 'Yes' %}
+          Quantity you wish to use from off site.
+        {% else %}
+          *From engineering design. (Enter zero if no effluent to be applied).
+        {% endif %}
+      </p>
+    </div>
+    <div>
+      <label>Estimated annual gallons of effluent to be irrigated/applied annually</label>
+      <input class="calc" id="effluent_gallons" value="{{ effluent_gallons if effluent_gallons != '' else '0' }}" readonly />
+      <p class="note">acre feet times 12 times 27,154</p>
+    </div>
+  </div>
+
+  <label>For effluent, do you want application rates shown in gallons or acre inches?</label>
+  <select name="effluent_units">
+    <option value=""></option>
+    <option value="gallons" {% if plan.effluent_units == 'gallons' %}selected{% endif %}>gallons</option>
+    <option value="acre inches" {% if plan.effluent_units == 'acre inches' %}selected{% endif %}>acre inches</option>
+  </select>
+
+  <label>Est. Dry Tons Solids to be Land Applied Annually (on or off site)<span class="req-hint">*</span></label>
+  <input name="dry_tons_solids" value="{{ plan.dry_tons_solids }}" />
+  <p class="note" id="solids_hint">
     {% if plan.receiving_waste == 'Yes' %}
       Quantity you wish to use from off site.
     {% else %}
-      From your system design. Enter zero if no effluent is applied.
+      *From engineering design
     {% endif %}
-  </p>
-
-  <label>Estimated annual gallons of effluent to be irrigated/applied annually</label>
-  <input class="calc" id="effluent_gallons" value="{{ effluent_gallons }}" readonly />
-
-  <div id="units_row">
-    <label>For effluent, do you want application rates shown in gallons or acre inches?</label>
-    <select name="effluent_units">
-      <option value=""></option>
-      <option value="gallons" {% if plan.effluent_units == 'gallons' %}selected{% endif %}>gallons</option>
-      <option value="acre inches" {% if plan.effluent_units == 'acre inches' %}selected{% endif %}>acre inches</option>
-    </select>
-  </div>
-
-  <label>Est. Dry Tons Solids to be Land Applied Annually (on or off site)*</label>
-  <input name="dry_tons_solids" value="{{ plan.dry_tons_solids }}" />
-  <p class="note" id="solids_hint">
-    {% if plan.receiving_waste == 'Yes' %}Quantity you wish to use from off site.{% endif %}
   </p>
 
   <label id="b14_label">
@@ -78,24 +92,25 @@
     <option value="Yes" {% if plan.first_year_or_analysis == 'Yes' %}selected{% endif %}>Yes</option>
     <option value="No" {% if plan.first_year_or_analysis == 'No' %}selected{% endif %}>No</option>
   </select>
-  <p class="note">If you have a waste analysis do not answer Yes to “Is this the first year of the AFO-CAFO operation.”</p>
+  <p class="note">If you have a waste analysis do not answer "yes" to the question "Is this the first year of the AFO-CAFO operation."</p>
 
   <div class="actions">
-    <button type="submit">Next Entry</button>
-    <a class="btn ghost" href="/plan/buffers">Back to Application Areas</a>
+    <button type="submit" name="next" value="proceed">Next Entry</button>
+    <a class="btn ghost" href="/">Back to Welcome</a>
   </div>
 </form>
 <script>
   function gallons() {
     var af = parseFloat(document.getElementById('effluent_acre_feet').value);
-    document.getElementById('effluent_gallons').value = isNaN(af) ? '' : (af * 12 * 27154);
+    document.getElementById('effluent_gallons').value = isNaN(af) ? '0' : String(af * 12 * 27154);
   }
   document.getElementById('effluent_acre_feet').addEventListener('input', gallons);
   document.getElementById('receiving_waste').addEventListener('change', function (e) {
     var offsite = e.target.value === 'Yes';
-    document.getElementById('b14_label').childNodes[0].textContent = offsite
-      ? 'Do You have a waste analysis? '
-      : 'Is this the first Year of the AFO-CAFO Operation? ';
+    document.getElementById('b14_label').innerHTML = (offsite
+      ? 'Do You have a waste analysis?'
+      : 'Is this the first Year of the AFO-CAFO Operation?')
+      + ' <span class="req-hint">(must use dropdown box)</span>';
     document.getElementById('effluent_hint').textContent = offsite
       ? 'Quantity you wish to use from off site.'
       : '*From engineering design. (Enter zero if no effluent to be applied).';

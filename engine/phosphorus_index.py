@@ -1,117 +1,148 @@
-"""Texas Phosphorus Index transcribed from EastTX / East_PI sheets.
+"""Texas Phosphorus Index from EastTX / WestTX worksheets.
 
-Excel lets the user place a single X in columns B–F for each site
-characteristic. Points come from East_PI (weight × 1/2/4/8). Classification
-uses EastTX!D25:
-
-    IF(total>=32.1, "Very High", VLOOKUP(total, I31:K35, 2))
-
-WestTX formulas currently point at East_PI for the same point values (legacy
-quirk). Cached West_PI products match East_PI, so one table is Excel-accurate.
+Layout matches NRCS Texas Phosphorus Index tech note Tables 1–2 and the
+Excel EastTX / WestTX sheets: one X per row across columns 0 / 1 / 2 / 4 / 8.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
-# Column B is N/A or the lowest bin (0 pts). C–F are Very Low-Low … Very High.
-FACTORS: dict[str, dict] = {
-    "soil_test_p": {
-        "label": "Soil Test P Level",
-        "excel": "EastTX!B9:F9 → East_PI!D6:G6",
-        "options": [
-            "N/A",
-            "Very Low – Low",
-            "Moderate",
-            "High",
-            "Very High",
-        ],
-        "points": (0.0, 1.0, 2.0, 4.0, 8.0),
-    },
-    "inorganic_rate": {
-        "label": "Phosphorus Fertilizer (P2O5) Application Rate",
-        "excel": "EastTX!B11:F11 → East_PI!D8:G8",
-        "options": [
+
+def _factor(
+    label: str,
+    options: list[str],
+    points: tuple[float, float, float, float, float],
+    weight: float,
+    excel: str = "",
+) -> dict[str, Any]:
+    return {
+        "label": label,
+        "options": options,
+        "points": points,
+        "weight": weight,
+        "excel": excel,
+    }
+
+
+# Shared rows (same wording / points on East and West sheets).
+_COMMON = {
+    "soil_test_p": _factor(
+        "Soil Test P Level",
+        ["N/A", "Very Low -Low", "Moderate", "High", "Very High"],
+        (0.0, 1.0, 2.0, 4.0, 8.0),
+        1.00,
+        "EastTX!B8:F8",
+    ),
+    "inorganic_rate": _factor(
+        "Phosphorus Fertilizer (P2O5) Application Rate",
+        [
             "None Applied",
-            "1–40 lbs/ac P2O5",
-            "41–90 lbs/ac P2O5",
-            "91–150 lbs/ac P2O5",
+            "1-40 lbs/ac P2O5",
+            "41-90 lbs/ac P2O5",
+            "91-150 lbs/ac P2O5",
             ">150 lbs/ac P2O5",
         ],
-        "points": (0.0, 0.75, 1.5, 3.0, 6.0),
-    },
-    "organic_rate": {
-        "label": "Organic Phosphorus (P2O5) Application Rate",
-        "excel": "EastTX!B13:F13 → East_PI!D10:G10",
-        "options": [
+        (0.0, 0.75, 1.5, 3.0, 6.0),
+        0.75,
+    ),
+    "organic_rate": _factor(
+        "Organic Phosphorus (P2O5) Application Rate",
+        [
             "None Applied",
-            "1–40 lbs/ac P2O5",
-            "41–90 lbs/ac P2O5",
-            "91–150 lbs/ac P2O5",
+            "1-40 lbs/ac P2O5",
+            "41-90 lbs/ac P2O5",
+            "91-150 lbs/ac P2O5",
             ">150 lbs/ac P2O5",
         ],
-        "points": (0.0, 0.75, 1.5, 3.0, 6.0),
-    },
-    "inorganic_method": {
-        "label": "Phosphorus Fertilizer Application Method and Timing",
-        "excel": "EastTX!B15:F15 → East_PI!D14:G14",
-        "options": [
-            "None Applied",
-            "Placed deeper than 2 in. or broadcast with incorporation within 48 hrs.",
-            "Surface applied only between 12/1 – 2/15",
-            "Surface applied only during 6/16 – 4/15",
-            "Surface applied 1/1 – 12/31",
+        (0.0, 0.75, 1.5, 3.0, 6.0),
+        0.75,
+    ),
+    "proximity": _factor(
+        "Proximity of Nearest Field Application Area to Named Stream or Lake",
+        [
+            "Very Low      >2000 feet",
+            "Low                         1000 - 1999 feet",
+            "Medium                 500 - 999 feet",
+            "High                        100 - 499 feet",
+            "Very High             <100 feet",
         ],
-        "points": (0.0, 0.5, 1.0, 2.0, 4.0),
-    },
-    "organic_method": {
-        "label": "Organic Phosphorus Source Application Method and Timing",
-        "excel": "EastTX!B17:F17 → East_PI!D12:G12",
-        "options": [
-            "None Applied",
-            "Placed deeper than 2 in. or broadcast with incorporation within 48 hrs.*",
-            "Surface applied only between 12/1 – 2/15",
-            "Surface applied only during 6/16 – 4/15",
-            "Surface applied 1/1 – 12/31",
-        ],
-        "points": (0.0, 0.5, 1.0, 2.0, 4.0),
-    },
-    "proximity": {
-        "label": "Proximity of Nearest Field Application Area to Named Stream or Lake",
-        "excel": "EastTX!B19:F19 → East_PI!D16:G16",
-        "options": [
-            "Very Low  >2000 feet",
-            "Low  1000–1999 feet",
-            "Medium  500–999 feet",
-            "High  100–499 feet",
-            "Very High  <100 feet",
-        ],
-        "points": (0.0, 1.25, 2.5, 5.0, 10.0),
-    },
-    "runoff": {
-        "label": "Runoff Class",
-        "excel": "EastTX!B21:F21 → East_PI!D20:G20",
-        "options": [
-            "Negligible",
-            "Very Low or Low",
-            "Moderate",
-            "High",
-            "Very High",
-        ],
-        "points": (0.0, 1.0, 2.0, 4.0, 8.0),
-    },
-    "erosion": {
-        "label": "Soil Erosion (All Sources)",
-        "excel": "EastTX!B23:F23 → East_PI!D18:G18",
-        "options": [
+        (0.0, 1.25, 2.5, 5.0, 10.0),
+        1.25,
+    ),
+    "runoff": _factor(
+        "Runoff Class (Runoff Class Table)",
+        ["Negligible", "Very Low or Low", "Moderate", "High", "Very High"],
+        (0.0, 1.0, 2.0, 4.0, 8.0),
+        1.00,
+    ),
+    "erosion": _factor(
+        "Soil Erosion (All Sources)",
+        [
             "Very Low  <1 t/ac",
-            "Low  1–3 t/ac",
-            "Medium  3–5 t/ac",
-            "High  5–10 t/ac",
-            "Very High  >10 t/ac",
+            "Low                         1-3 t/ac",
+            "Medium                  3-5 t/ac",
+            "High                         5-10 t/ac",
+            "Very High           >10 t/ac",
         ],
-        "points": (0.0, 1.5, 3.0, 6.0, 12.0),
-    },
+        (0.0, 1.5, 3.0, 6.0, 12.0),
+        1.50,
+    ),
+}
+
+_EAST_METHODS = {
+    "inorganic_method": _factor(
+        "Phosphorus Fertilizer Application Method and Timing",
+        [
+            "None Applied",
+            "Placed Deeper than 2 in. or broadcast with incorporation within 48 hrs.*",
+            "Surface applied only between 12/1 - 2/15",
+            "Surface applied only during the period 6/16 - 4/15",
+            "Surface Applied 1/1 -12/31",
+        ],
+        (0.0, 0.5, 1.0, 2.0, 4.0),
+        0.50,
+    ),
+    "organic_method": _factor(
+        "Organic Phosphorus Source Application Method and Timing",
+        [
+            "None Applied",
+            "Placed Deeper than 2 in. or broadcast with incorporation within 48 hrs.*",
+            "Surface applied only between 12/1 - 2/15",
+            "Surface applied only during the period 6/16 - 4/15",
+            "Surface Applied 1/1 -12/31",
+        ],
+        (0.0, 0.5, 1.0, 2.0, 4.0),
+        0.50,
+    ),
+}
+
+_WEST_METHODS = {
+    "inorganic_method": _factor(
+        "Phosphorus Fertilizer Application Method and Timing",
+        [
+            "None Applied",
+            "Placed Deeper than 2 in. or broadcast and incorporated within 48 hrs.*",
+            "Incorporated immediately before Planting or Green-Up",
+            "Incorporated > 4 months before planting or surface applied < 4 months before planting",
+            "Surface applied > 4 months before planting",
+        ],
+        (0.0, 0.5, 1.0, 2.0, 4.0),
+        0.50,
+    ),
+    "organic_method": _factor(
+        "Organic Phosphorus Source Application Method and Timing",
+        [
+            "None Applied",
+            "Placed Deeper than 2 in. or broadcast and incorporated within 48 hrs.*",
+            "Incorporated immediately before Planting",
+            "Incorporated > 4 months before planting or surface applied < 4 months before Planting or Green-Up",
+            "Surface applied > 4 months before Planting or Green-Up",
+        ],
+        (0.0, 0.5, 1.0, 2.0, 4.0),
+        0.50,
+    ),
 }
 
 FACTOR_ORDER = (
@@ -124,6 +155,42 @@ FACTOR_ORDER = (
     "runoff",
     "erosion",
 )
+
+# Column factor headers shown on the worksheet (weight × these values = points).
+COLUMN_FACTORS = (0, 1, 2, 4, 8)
+
+CLASSIFICATION_ROWS = {
+    "east": [
+        {"range": "< 12", "potential": "Very Low - Low", "non_impaired": "500", "impaired": "300"},
+        {"range": "12 – 22.75", "potential": "Medium", "non_impaired": "400", "impaired": "250"},
+        {"range": "23 - 32", "potential": "High", "non_impaired": "300", "impaired": "200"},
+        {"range": "> 32", "potential": "Very High", "non_impaired": "200", "impaired": "200"},
+    ],
+    "west": [
+        {"range": "< 15", "potential": "Very Low - Low", "non_impaired": "500", "impaired": "300"},
+        {"range": "15 – 24.75", "potential": "Medium", "non_impaired": "400", "impaired": "250"},
+        {"range": "25 - 35", "potential": "High", "non_impaired": "300", "impaired": "200"},
+        {"range": "> 35", "potential": "Very High", "non_impaired": "200", "impaired": "200"},
+    ],
+}
+
+EFFLUENT_NOTE = (
+    '*If using effluent with less than 2% solids (applied through a center pivot), the Organic '
+    'Phosphorus Source Application and Timing, would be considered equivalent to “Placed deeper '
+    'than 2 inches or broadcast and incorporated with 48 hours”. If using effluent with 2% or more '
+    'solids, not followed up with clear irrigation water, or not diluted to less than 2% solids, the '
+    'Organic Phosphorus Source Application and Timing, would be considered as any other '
+    'non-incorporated surface application.'
+)
+
+
+def factors_for_region(region: str = "east") -> dict[str, dict[str, Any]]:
+    methods = _EAST_METHODS if region != "west" else _WEST_METHODS
+    return {**_COMMON, **methods}
+
+
+# Back-compat for imports that expect FACTORS (East sheet).
+FACTORS = factors_for_region("east")
 
 
 @dataclass(frozen=True)
@@ -142,8 +209,16 @@ class PhosphorusIndexResult:
     region: str
 
 
-def classify_total(total: float) -> str:
-    """EastTX!D25 / VLOOKUP on I31:K35 plus the >=32.1 shortcut."""
+def classify_total(total: float, region: str = "east") -> str:
+    """EastTX / WestTX classification breakpoints."""
+    if region == "west":
+        if total >= 35.1:
+            return "Very High"
+        if total >= 25:
+            return "High"
+        if total >= 15:
+            return "Medium"
+        return "Very Low - Low"
     if total >= 32.1:
         return "Very High"
     if total >= 23:
@@ -153,8 +228,8 @@ def classify_total(total: float) -> str:
     return "Very Low - Low"
 
 
-def _points_for(key: str, choice: str) -> float:
-    spec = FACTORS[key]
+def _points_for(key: str, choice: str, region: str = "east") -> float:
+    spec = factors_for_region(region)[key]
     if choice not in spec["options"]:
         raise ValueError(f"Invalid {key} selection: {choice!r}")
     idx = spec["options"].index(choice)
@@ -162,25 +237,25 @@ def _points_for(key: str, choice: str) -> float:
 
 
 def score_phosphorus_index(selections: dict[str, str], region: str = "east") -> PhosphorusIndexResult:
-    missing = [k for k in FACTOR_ORDER if not selections.get(k)]
-    if missing:
-        raise ValueError("Place an X in every site-characteristic row (Excel COUNTA check).")
-
+    factors_spec = factors_for_region(region)
     factors = []
     total = 0.0
+    missing = [key for key in FACTOR_ORDER if not (selections.get(key) or "").strip()]
+    if missing:
+        # Require a full worksheet row set, same as placing an X in every characteristic.
+        raise ValueError("Place an X in the appropriate box for each Site Characteristic listed below.")
     for key in FACTOR_ORDER:
-        choice = selections[key]
-        pts = _points_for(key, choice)
+        choice = selections.get(key, "").strip()
+        pts = _points_for(key, choice, region=region)
         factors.append(
-            FactorScore(key=key, label=FACTORS[key]["label"], choice=choice, points=pts)
+            FactorScore(key=key, label=factors_spec[key]["label"], choice=choice, points=pts)
         )
         total += pts
 
-    # Excel ROUND is not applied to the PI total; keep exact binary floats via 2-decimal agronomic display
     total = round(total, 10)
     return PhosphorusIndexResult(
         factors=tuple(factors),
         total=total,
-        classification=classify_total(total),
+        classification=classify_total(total, region=region),
         region=region,
     )

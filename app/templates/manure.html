@@ -1,58 +1,277 @@
 {% extends "base.html" %}
-{% block title %}Nutrient conversions{% endblock %}
+{% block title %}Manure{% endblock %}
+{% block bodyclass %}manure-page{% endblock %}
 {% block content %}
-<h1>Manure nutrient conversions</h1>
-<p class="lede">These are the Manure sheet formulas, not VBA. Use them to check a lab analysis against the workbook before the remaining rate tables are ported.</p>
-{% if error %}<div class="error">{{ error }}</div>{% endif %}
-
-<div class="grid-3">
-  <form method="post" class="card">
-    <h2>Effluent (Manure!F9:F11)</h2>
-    <p>lb per acre-inch. N is × 80% availability.</p>
-    <input type="hidden" name="kind" value="effluent" />
-    <label>N %</label><input name="n" value="{{ plan.effluent_n or plan.litter_n }}" />
-    <label>P %</label><input name="p" value="{{ plan.effluent_p or plan.litter_p }}" />
-    <label>K %</label><input name="k" value="{{ plan.effluent_k or plan.litter_k }}" />
-    <div class="actions"><button type="submit">Convert liquid</button></div>
-    {% if liquid %}
-      <p><strong>{{ "%.2f"|format(liquid.n) }}</strong> lb N<br>
-         <strong>{{ "%.2f"|format(liquid.p2o5) }}</strong> lb P<sub>2</sub>O<sub>5</sub><br>
-         <strong>{{ "%.2f"|format(liquid.k2o) }}</strong> lb K<sub>2</sub>O<br>
-         <span class="note">{{ liquid.units }}</span></p>
-    {% endif %}
-  </form>
-
-  <form method="post" class="card">
-    <h2>Solids (Manure!F27:F29)</h2>
-    <p>lb per wet ton. Dry mass = 2000 × (1 − moisture/100).</p>
-    <input type="hidden" name="kind" value="solids" />
-    <label>N %</label><input name="n" value="{{ plan.solids_n or plan.litter_n or plan.biosolid_n }}" />
-    <label>P %</label><input name="p" value="{{ plan.solids_p or plan.litter_p or plan.biosolid_p }}" />
-    <label>K %</label><input name="k" value="{{ plan.solids_k or plan.litter_k or plan.biosolid_k }}" />
-    <label>Moisture %</label><input name="moisture" value="{{ plan.solids_moisture or plan.biosolid_moisture }}" />
-    <div class="actions"><button type="submit">Convert solids</button></div>
-    {% if solid %}
-      <p><strong>{{ "%.2f"|format(solid.n) }}</strong> lb N<br>
-         <strong>{{ "%.2f"|format(solid.p2o5) }}</strong> lb P<sub>2</sub>O<sub>5</sub><br>
-         <strong>{{ "%.2f"|format(solid.k2o) }}</strong> lb K<sub>2</sub>O<br>
-         <span class="note">{{ solid.units }}</span></p>
-    {% endif %}
-  </form>
-
-  <form method="post" class="card">
-    <h2>Acre-feet → gallons</h2>
-    <p>AFOInfo!B11 = acre-feet × 12 × 27,154.</p>
-    <input type="hidden" name="kind" value="gallons" />
-    <label>Acre-feet</label><input name="acre_feet" value="{{ plan.effluent_acre_feet }}" />
-    <div class="actions"><button type="submit">Convert volume</button></div>
-    {% if gallons is not none and kind == 'gallons' %}
-      <p class="stat">{{ "%.0f"|format(gallons) }}<span>gallons</span></p>
-    {% endif %}
-  </form>
+<div class="mn-toolbar no-print">
+  <div>
+    <h1>Manure</h1>
+  </div>
+  <div class="actions" style="margin-top:0;">
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <a class="btn ghost" href="/">Welcome</a>
+  </div>
 </div>
 
-<div class="actions">
-  <a class="btn" href="/plan/summary">View plan summary</a>
-  <a class="btn ghost" href="/plan/pi">Back to P Index</a>
+<article class="mn-doc" aria-label="Manure conversion sheet">
+  <header class="mn-head">
+    <div class="mn-title">Waste Utilization and Nutrient Management Data Entries</div>
+    <div class="mn-version">{{ doc.plan_version }}</div>
+  </header>
+
+  {# —— Effluent —— #}
+  <section class="mn-block">
+    <h2>{{ doc.effluent.title }}<br /><span>{{ doc.effluent.subtitle }}</span></h2>
+    <table class="mn-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>% Element<br />as Shown on<br />{{ doc.effluent.element_label }}</th>
+          <th>%<br />Moisture *</th>
+          <th></th>
+          <th>{{ doc.effluent.out_header }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>N</th>
+          <td class="mn-in">{{ doc.effluent.n_pct }}</td>
+          <td class="mn-in">{{ doc.effluent.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.effluent.n_out }}</td>
+          <td class="mn-unit">{{ doc.effluent.n_unit }}</td>
+        </tr>
+        <tr>
+          <th>P</th>
+          <td class="mn-in">{{ doc.effluent.p_pct }}</td>
+          <td class="mn-in">{{ doc.effluent.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.effluent.p_out }}</td>
+          <td class="mn-unit">{{ doc.effluent.p_unit }}</td>
+        </tr>
+        <tr>
+          <th>K</th>
+          <td class="mn-in">{{ doc.effluent.k_pct }}</td>
+          <td class="mn-in">{{ doc.effluent.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.effluent.k_out }}</td>
+          <td class="mn-unit">{{ doc.effluent.k_unit }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mn-note">{{ doc.effluent.moisture_note }}</p>
+    <p class="mn-calc-title">Calculations Used:</p>
+    <ul class="mn-calc">
+      <li><strong>N:</strong> {{ doc.effluent.calc_notes[0] }}</li>
+      <li><strong>P:</strong> {{ doc.effluent.calc_notes[1] }}</li>
+      <li><strong>K:</strong> {{ doc.effluent.calc_notes[2] }}</li>
+    </ul>
+  </section>
+
+  {# —— Solids —— #}
+  <section class="mn-block">
+    <h2>{{ doc.solids.title }}<br /><span>{{ doc.solids.subtitle }}</span></h2>
+    <table class="mn-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>% Element<br />as Shown on<br />{{ doc.solids.element_label }}</th>
+          <th>%<br />Moisture *</th>
+          <th></th>
+          <th>{{ doc.solids.out_header }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>N</th>
+          <td class="mn-in">{{ doc.solids.n_pct }}</td>
+          <td class="mn-in">{{ doc.solids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.solids.n_out }}</td>
+          <td class="mn-unit">{{ doc.solids.n_unit }}</td>
+        </tr>
+        <tr>
+          <th>P</th>
+          <td class="mn-in">{{ doc.solids.p_pct }}</td>
+          <td class="mn-in">{{ doc.solids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.solids.p_out }}</td>
+          <td class="mn-unit">{{ doc.solids.p_unit }}</td>
+        </tr>
+        <tr>
+          <th>K</th>
+          <td class="mn-in">{{ doc.solids.k_pct }}</td>
+          <td class="mn-in">{{ doc.solids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.solids.k_out }}</td>
+          <td class="mn-unit">{{ doc.solids.k_unit }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mn-note">{{ doc.solids.moisture_note }}</p>
+    <p class="mn-calc-title">Calculations Used:</p>
+    <ul class="mn-calc">
+      <li><strong>N:</strong> {{ doc.solids.calc_notes[0] }}</li>
+      <li><strong>P:</strong> {{ doc.solids.calc_notes[1] }}</li>
+      <li><strong>K:</strong> {{ doc.solids.calc_notes[2] }}</li>
+    </ul>
+  </section>
+
+  {# —— Litter COMPLETE + CAKE —— #}
+  <section class="mn-block mn-litter">
+    <h2>{{ doc.litter_complete.title }}<br /><span>{{ doc.litter_complete.subtitle }}</span></h2>
+    <div class="mn-litter-grid">
+      <div>
+        <div class="mn-subhead">COMPLETE</div>
+        <table class="mn-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>% Element<br />as Shown on<br />Litter Analysis</th>
+              <th>% Moisture *</th>
+              <th></th>
+              <th>lbs/ton</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>N</th>
+              <td class="mn-in">{{ doc.litter_complete.n_pct }}</td>
+              <td class="mn-in">{{ doc.litter_complete.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_complete.n_out }}</td>
+              <td class="mn-unit">{{ doc.litter_complete.n_unit }}</td>
+            </tr>
+            <tr>
+              <th>P</th>
+              <td class="mn-in">{{ doc.litter_complete.p_pct }}</td>
+              <td class="mn-in">{{ doc.litter_complete.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_complete.p_out }}</td>
+              <td class="mn-unit">{{ doc.litter_complete.p_unit }}</td>
+            </tr>
+            <tr>
+              <th>K</th>
+              <td class="mn-in">{{ doc.litter_complete.k_pct }}</td>
+              <td class="mn-in">{{ doc.litter_complete.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_complete.k_out }}</td>
+              <td class="mn-unit">{{ doc.litter_complete.k_unit }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="mn-note">{{ doc.litter_complete.moisture_note }}</p>
+      </div>
+      <div>
+        <div class="mn-subhead">CAKE</div>
+        <table class="mn-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>% Element</th>
+              <th>% Moisture *</th>
+              <th></th>
+              <th>lbs/ton</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>N</th>
+              <td class="mn-in">{{ doc.litter_cake.n_pct }}</td>
+              <td class="mn-in">{{ doc.litter_cake.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_cake.n_out }}</td>
+              <td class="mn-unit">{{ doc.litter_cake.n_unit }}</td>
+            </tr>
+            <tr>
+              <th>P</th>
+              <td class="mn-in">{{ doc.litter_cake.p_pct }}</td>
+              <td class="mn-in">{{ doc.litter_cake.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_cake.p_out }}</td>
+              <td class="mn-unit">{{ doc.litter_cake.p_unit }}</td>
+            </tr>
+            <tr>
+              <th>K</th>
+              <td class="mn-in">{{ doc.litter_cake.k_pct }}</td>
+              <td class="mn-in">{{ doc.litter_cake.moisture }}</td>
+              <td class="mn-arrow">=&gt;</td>
+              <td class="mn-out">{{ doc.litter_cake.k_out }}</td>
+              <td class="mn-unit">{{ doc.litter_cake.k_unit }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="mn-note">{{ doc.litter_cake.moisture_note }}</p>
+      </div>
+    </div>
+    <p class="mn-calc-title">Calculations Used:</p>
+    <ul class="mn-calc">
+      <li><strong>N:</strong> {{ doc.litter_complete.calc_notes[0] }}</li>
+      <li><strong>P:</strong> {{ doc.litter_complete.calc_notes[1] }}</li>
+      <li><strong>K:</strong> {{ doc.litter_complete.calc_notes[2] }}</li>
+    </ul>
+  </section>
+
+  {# —— Biosolids —— #}
+  <section class="mn-block mn-page-break">
+    <h2>{{ doc.biosolids.title }}<br /><span>{{ doc.biosolids.subtitle }}</span></h2>
+    <table class="mn-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>% Element<br />as Shown on<br />{{ doc.biosolids.element_label }}</th>
+          <th>% Moisture *</th>
+          <th></th>
+          <th>{{ doc.biosolids.out_header }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>N</th>
+          <td class="mn-in">{{ doc.biosolids.n_pct }}</td>
+          <td class="mn-in">{{ doc.biosolids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.biosolids.n_out }}</td>
+          <td class="mn-unit">{{ doc.biosolids.n_unit }}</td>
+        </tr>
+        <tr>
+          <th>P</th>
+          <td class="mn-in">{{ doc.biosolids.p_pct }}</td>
+          <td class="mn-in">{{ doc.biosolids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.biosolids.p_out }}</td>
+          <td class="mn-unit">{{ doc.biosolids.p_unit }}</td>
+        </tr>
+        <tr>
+          <th>K</th>
+          <td class="mn-in">{{ doc.biosolids.k_pct }}</td>
+          <td class="mn-in">{{ doc.biosolids.moisture }}</td>
+          <td class="mn-arrow">=&gt;</td>
+          <td class="mn-out">{{ doc.biosolids.k_out }}</td>
+          <td class="mn-unit">{{ doc.biosolids.k_unit }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mn-note">{{ doc.biosolids.moisture_note }}</p>
+    <p class="mn-calc-title">Calculations Used:</p>
+    <ul class="mn-calc">
+      <li><strong>N:</strong> {{ doc.biosolids.calc_notes[0] }}</li>
+      <li><strong>P:</strong> {{ doc.biosolids.calc_notes[1] }}</li>
+      <li><strong>K:</strong> {{ doc.biosolids.calc_notes[2] }}</li>
+    </ul>
+  </section>
+
+  <footer class="mn-foot">
+    <span>Manure</span>
+  </footer>
+</article>
+
+<div class="actions no-print">
+  <button class="btn" type="button" onclick="window.print()">Print</button>
+  <a class="btn ghost" href="/">Welcome</a>
 </div>
 {% endblock %}

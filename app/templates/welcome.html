@@ -1,70 +1,167 @@
 {% extends "base.html" %}
 {% block title %}Organic Nutrient Management Plan · Texas A&amp;M AgriLife{% endblock %}
 {% block bodyclass %}welcome-home{% endblock %}
+{% block extrahead %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+{% endblock %}
 {% block page %}
-<header class="home-bar">
-  <div class="home-bar-inner">
-    <div class="home-lockup">
-      <p class="home-org">Texas A&amp;M AgriLife Extension</p>
-      <p class="home-partner">USDA · NRCS · Texas</p>
+<section class="home-hero" data-hero="golden" id="home-hero">
+  <img class="home-hero-photo" id="home-hero-photo" src="/static/images/hero-farm.jpg" alt="" aria-hidden="true" />
+  <div class="home-hero-overlay" aria-hidden="true"></div>
+
+  <header class="home-bar">
+    <div class="home-bar-inner">
+      <div class="home-lockup">
+        <p class="home-org">Texas A&amp;M AgriLife Extension</p>
+        <p class="home-partner">USDA · NRCS · Texas</p>
+      </div>
+      <nav class="home-nav">
+        <a href="/plan/instructions">Instructions</a>
+        <a href="/plan/shortcuts">Shortcuts</a>
+      </nav>
     </div>
-    <nav class="home-nav">
-      <a href="/plan/instructions">Instructions</a>
-      <a href="/plan/shortcuts">Shortcuts</a>
-      <a href="/plan/summary">Current plan</a>
-    </nav>
-  </div>
-</header>
+  </header>
 
-<main class="home">
-  <aside class="home-soil" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </aside>
-
-  <div class="home-stage">
-    <svg class="home-texas" viewBox="0 0 220 210" aria-hidden="true">
-      <path d="M12 78 L12 18 L128 18 L138 28 L168 32 L208 38 L204 72 L198 108 L186 138 L168 168 L148 192 L118 204 L88 198 L62 184 L38 162 L22 132 L14 104 Z" />
-    </svg>
-
-    <p class="home-kicker">NRCS Conservation Practice Standard 590</p>
-    <h1>Organic Nutrient Management Plan</h1>
-    <p class="home-lead">This tool helps you plan the amount of nutrients you can apply to your fields in Texas. It covers four types of plan: Biosolids, Dry Poultry, Egg Operation, and Other AFO-CAFO Waste Plan. It follows the NRCS 590 standard, so the plan you print can be used for your nutrient management records and TCEQ paperwork.</p>
-
-    <div class="home-cta">
-      <a class="home-begin" href="/plan/general">Begin the plan</a>
+  <div class="home-hero-content">
+    <aside class="home-soil" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </aside>
+    <div class="home-stage">
+      <p class="home-kicker">NRCS Conservation Practice Standard 590</p>
+      <h1>Organic Nutrient Management Plan</h1>
+      <p class="home-lead">Create a professional nutrient management plan for your Texas farm in minutes. This tool follows the NRCS 590 standard and generates plans ready for your records and TCEQ compliance.</p>
+      <div class="home-cta">
+        <a class="home-begin" href="/plan/general">Begin Your Plan</a>
+        <p class="home-cta-hint">Takes about 15-20 minutes</p>
+      </div>
     </div>
-
-    <ol class="home-path">
-      <li><span>01</span> Tell us about your farm</li>
-      <li><span>02</span> Enter your manure and soil test results</li>
-      <li><span>03</span> Choose your crops and fields</li>
-      <li><span>04</span> Get your finished plan to print</li>
-    </ol>
   </div>
-</main>
 
-<section class="home-tools">
-  <a href="/plan/tceq-print">
-    <strong>Print entries for TCEQ</strong>
-    <span>Supporting worksheets, not the finished tables</span>
-  </a>
-  <a href="/plan/save">
-    <strong>Save a copy</strong>
-    <span>Excel’s Save As — keep a named farm file</span>
-  </a>
-  <form method="post" action="/reset" onsubmit="return confirm('Are you SURE that you want to CLEAR ALL DATA? Continue?');">
-    <button type="submit">
-      <strong>Clear all data</strong>
-      <span>Start a new operation in this session</span>
-    </button>
-  </form>
-  <a href="/sheet/actual-appl">
-    <strong>Document actual application</strong>
-    <span>Record what you really applied per field, and the yield you got</span>
-  </a>
+  <div class="hero-picker" role="group" aria-label="Preview hero styles">
+    <span class="hero-picker-label">Preview looks:</span>
+    <button type="button" class="hero-pick is-active" data-hero="golden" data-src="/static/images/hero-farm.jpg">1 · Golden Field</button>
+    <button type="button" class="hero-pick" data-hero="crops" data-src="/static/images/hero-crops.jpg">2 · Fresh Crops</button>
+    <button type="button" class="hero-pick" data-hero="soil" data-src="/static/images/hero-soil.jpg">3 · Working Soil</button>
+    <button type="button" class="hero-pick" data-hero="map" data-src="">4 · Map Focus</button>
+  </div>
 </section>
 
-<footer class="home-foot">
-  <p>Texas A&amp;M AgriLife Extension · USDA-NRCS Texas · Practice Standard 590</p>
-</footer>
+<section class="home-below">
+  <div class="home-steps-container">
+    <h2 class="home-steps-title">How it works</h2>
+    <ol class="home-path">
+      <li class="home-step">
+        <span class="step-number">1</span>
+        <span class="step-title">Farm Information</span>
+        <span class="step-desc">Tell us about your operation</span>
+        <span class="step-arrow" aria-hidden="true"></span>
+      </li>
+      <li class="home-step">
+        <span class="step-number">2</span>
+        <span class="step-title">Nutrient Analysis</span>
+        <span class="step-desc">Enter manure and soil test results</span>
+        <span class="step-arrow" aria-hidden="true"></span>
+      </li>
+      <li class="home-step">
+        <span class="step-number">3</span>
+        <span class="step-title">Crop Management</span>
+        <span class="step-desc">Choose your crops and fields</span>
+        <span class="step-arrow" aria-hidden="true"></span>
+      </li>
+      <li class="home-step">
+        <span class="step-number">4</span>
+        <span class="step-title">Your Plan</span>
+        <span class="step-desc">Get your finished plan to print</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="home-tools">
+    <h2 class="home-tools-title">Quick actions</h2>
+    {% if just_saved %}
+      <div class="ok home-saved-banner">Saved</div>
+    {% endif %}
+    <div class="home-tools-grid">
+      <a href="/plan/tceq-print" class="tool-btn">
+        <strong>Print TCEQ Worksheets</strong>
+        <span>For regulatory compliance</span>
+      </a>
+      <button type="button" class="tool-btn{% if just_saved %} is-saved{% endif %}" id="save-plan-btn">
+        <strong>Save Your Plan</strong>
+        <span id="save-plan-status">{% if just_saved %}Saved{% else %}Save current entries{% endif %}</span>
+      </button>
+      <a href="/sheet/manure" class="tool-btn">
+        <strong>Manure</strong>
+        <span>Nutrient conversion sheet</span>
+      </a>
+      <form method="post" action="/reset" class="tool-btn-form" onsubmit="return confirm('Are you SURE that you want to CLEAR ALL DATA? Continue?');">
+        <button type="submit" class="tool-btn">
+          <strong>Start Over</strong>
+          <span>Clear all data</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="home-foot">
+    <div class="home-foot-content">
+      <p><strong>Texas A&amp;M AgriLife Extension</strong> · USDA-NRCS Texas · Practice Standard 590</p>
+      <p class="home-foot-tagline">Supporting sustainable nutrient management in Texas agriculture</p>
+    </div>
+  </footer>
+</section>
+<script>
+(function () {
+  var hero = document.getElementById("home-hero");
+  var photo = document.getElementById("home-hero-photo");
+  if (hero && photo) {
+    document.querySelectorAll(".hero-pick").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var style = btn.getAttribute("data-hero");
+        var src = btn.getAttribute("data-src") || "";
+        hero.setAttribute("data-hero", style);
+        if (src) {
+          photo.src = src;
+          photo.style.display = "";
+        } else {
+          photo.style.display = "none";
+        }
+        document.querySelectorAll(".hero-pick").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+      });
+    });
+  }
+
+  var saveBtn = document.getElementById("save-plan-btn");
+  var saveStatus = document.getElementById("save-plan-status");
+  if (saveBtn && saveStatus) {
+    saveBtn.addEventListener("click", function () {
+      saveBtn.disabled = true;
+      saveStatus.textContent = "Saving…";
+      fetch("/plan/save", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("save failed");
+          return res.json();
+        })
+        .then(function () {
+          saveStatus.textContent = "Saved";
+          saveBtn.classList.add("is-saved");
+        })
+        .catch(function () {
+          saveStatus.textContent = "Could not save — try again";
+        })
+        .finally(function () {
+          saveBtn.disabled = false;
+        });
+    });
+  }
+})();
+</script>
 {% endblock %}

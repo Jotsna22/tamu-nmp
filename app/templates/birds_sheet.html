@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}Birds{% endblock %}
+{% block bodyclass %}birds-page{% endblock %}
+{% block content %}
+{% set div0 = calc.batches_per_year == 0 %}
+<div class="br-toolbar no-print">
+  <div>
+    <h1>Birds</h1>
+    <p class="note" style="margin:0.25rem 0 0;">Calculated from Bird Information — print-only sheet (Excel Birds).</p>
+  </div>
+  <div class="actions" style="margin-top:0;">
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <a class="btn secondary" href="/plan/birds">Bird Information</a>
+    <a class="btn ghost" href="/">Welcome</a>
+  </div>
+</div>
+
+<article class="br-doc" aria-label="Average Number of Birds Calculation Sheet for Broilers">
+  <header class="br-head">
+    <img class="br-seal" src="/static/images/tsswcb-seal.png" alt="Texas State Soil and Water Conservation Board" width="88" height="88" />
+    <h1 class="br-title">Average Number of Birds Calculation Sheet for Broilers</h1>
+  </header>
+
+  <div class="br-subhead">
+    <span>Capacity and Data Information:</span>
+    <span class="br-name">Name: <span class="br-val">{{ calc.farm_name }}</span></span>
+  </div>
+
+  <ol class="br-lines">
+    <li>
+      <span class="br-label">Market bird weight</span>
+      <span class="br-eq">=</span>
+      <span class="br-val">{{ "%.2f"|format(calc.market_bird_weight) }}</span>
+      <span class="br-unit">lbs</span>
+    </li>
+
+    <li>
+      <span class="br-label">Aver. liveweight per bird</span>
+      <span class="br-eq">=&gt;</span>
+      <span class="br-paren">(</span>
+      <span class="br-val">0.13</span>
+      <span class="br-unit">lbs chick wt.</span>
+      <span class="br-op">+</span>
+      <span class="br-val">{{ "%.2f"|format(calc.market_bird_weight) }}</span>
+      <span class="br-unit">lbs market bird weight</span>
+      <span class="br-paren">) / 2 =</span>
+      <span class="br-val">{{ "%.3f"|format(calc.avg_liveweight) }}</span>
+    </li>
+
+    <li>
+      <span class="br-label">Weeks per batch</span>
+      <span class="br-eq">=</span>
+      <span class="br-val">{{ "%.4g"|format(calc.weeks_per_batch) }}</span>
+    </li>
+
+    <li>
+      <span class="br-label">No. of batches/yr.</span>
+      <span class="br-eq">=</span>
+      <span class="br-val">{{ "%.1f"|format(calc.batches_per_year) }}</span>
+    </li>
+
+    <li>
+      <span class="br-label">Aver. mortality</span>
+      <span class="br-eq">=</span>
+      <span class="br-val">{{ "%.1f"|format(calc.mortality_pct) }}</span>
+      <span class="br-unit">% mortality</span>
+    </li>
+
+    <li>
+      <span class="br-label">No. of houses</span>
+      <span class="br-eq">=</span>
+      <span class="br-val">{{ "%.4g"|format(calc.house_count) }}</span>
+    </li>
+
+    <li>
+      <span class="br-label">Winter birds</span>
+      <span class="br-eq">=&gt;</span>
+      <span class="br-paren">(</span>
+      <span class="br-val">{{ "%.1f"|format(calc.winter_batches) }}</span>
+      <span class="br-unit">winter batches</span>
+      <span class="br-op">x</span>
+      <span class="br-val">{{ "%.4g"|format(calc.birds_winter) }}</span>
+      <span class="br-unit">birds/house</span>
+      <span class="br-paren">) =</span>
+      <span class="br-val">{{ "%.4g"|format(calc.winter_birds) }}</span>
+      <span class="br-unit">winter birds</span>
+    </li>
+
+    <li>
+      <span class="br-label">Summer birds</span>
+      <span class="br-eq">=&gt;</span>
+      <span class="br-paren">(</span>
+      <span class="br-val">{{ "%.1f"|format(calc.summer_batches) }}</span>
+      <span class="br-unit">summer batches</span>
+      <span class="br-op">x</span>
+      <span class="br-val">{{ "%.4g"|format(calc.birds_summer) }}</span>
+      <span class="br-unit">birds/house</span>
+      <span class="br-paren">) =</span>
+      <span class="br-val">{{ "%.4g"|format(calc.summer_birds) }}</span>
+      <span class="br-unit">summer birds</span>
+    </li>
+
+    <li class="br-multi">
+      <div class="br-line">
+        <span class="br-label">Total birds =&gt;</span>
+        <span class="br-paren">(</span>
+        <span class="br-val">{{ "%.4g"|format(calc.winter_birds) }}</span>
+        <span class="br-unit">winter birds</span>
+        <span class="br-op">+</span>
+        <span class="br-val">{{ "%.4g"|format(calc.summer_birds) }}</span>
+        <span class="br-unit">summer birds</span>
+        <span class="br-paren">)</span>
+      </div>
+      <div class="br-line br-indent">
+        <span class="br-side">without<br />mortality</span>
+        <span class="br-val">{{ "%.1f"|format(calc.batches_per_year) }}</span>
+        <span class="br-unit">batches per year</span>
+      </div>
+      <div class="br-line br-indent">
+        <span class="br-eq">=</span>
+        {% if div0 %}
+          <span class="br-err">#DIV/0!</span>
+        {% else %}
+          <span class="br-val">{{ "%.2f"|format(calc.avg_birds_per_house) }}</span>
+        {% endif %}
+        <span class="br-unit">aver. birds/house</span>
+        <span class="br-op">x</span>
+        <span class="br-val">{{ "%.4g"|format(calc.house_count) }}</span>
+        <span class="br-unit">houses</span>
+        <span class="br-eq">=</span>
+        {% if div0 %}
+          <span class="br-err">#DIV/0!</span>
+        {% else %}
+          <span class="br-val">{{ "%.2f"|format(calc.birds_per_batch) }}</span>
+        {% endif %}
+        <span class="br-unit">birds/batch</span>
+      </div>
+    </li>
+
+    <li>
+      <span class="br-label">No. dead birds</span>
+      <span class="br-eq">=&gt;</span>
+      {% if div0 %}
+        <span class="br-err">#DIV/0!</span>
+      {% else %}
+        <span class="br-val">{{ "%.2f"|format(calc.birds_per_batch) }}</span>
+      {% endif %}
+      <span class="br-unit">Total birds<br class="br-break" />w/o mortality</span>
+      <span class="br-op">x</span>
+      <span class="br-val">{{ "%.4g"|format(calc.mortality_pct) }}</span>
+      <span class="br-unit">% mortality</span>
+      <span class="br-eq">=</span>
+      {% if div0 %}
+        <span class="br-err">#DIV/0!</span>
+      {% else %}
+        <span class="br-val">{{ "%.2f"|format(calc.dead_birds) }}</span>
+      {% endif %}
+      <span class="br-unit">dead birds</span>
+    </li>
+
+    <li>
+      <span class="br-label">Market birds</span>
+      <span class="br-eq">=&gt;</span>
+      {% if div0 %}
+        <span class="br-err">#DIV/0!</span>
+      {% else %}
+        <span class="br-val">{{ "%.2f"|format(calc.birds_per_batch) }}</span>
+      {% endif %}
+      <span class="br-unit">Total birds<br class="br-break" />w/o mortality</span>
+      <span class="br-op">−</span>
+      {% if div0 %}
+        <span class="br-err">#DIV/0!</span>
+      {% else %}
+        <span class="br-val">{{ "%.2f"|format(calc.dead_birds) }}</span>
+      {% endif %}
+      <span class="br-unit">dead birds</span>
+      <span class="br-eq">=</span>
+      {% if div0 %}
+        <span class="br-err">#DIV/0!</span>
+      {% else %}
+        <span class="br-val">{{ "%.2f"|format(calc.market_birds) }}</span>
+      {% endif %}
+      <span class="br-unit">market birds<br class="br-break" />per batch</span>
+    </li>
+
+    <li class="br-multi">
+      <div class="br-line">
+        <span class="br-label">Average Total Birds:</span>
+      </div>
+      <div class="br-line br-indent">
+        <span class="br-unit">(#9 + #11) / 2 =&gt;</span>
+        <span class="br-paren">(</span>
+        {% if div0 %}
+          <span class="br-err">#DIV/0!</span>
+        {% else %}
+          <span class="br-val">{{ "%.2f"|format(calc.birds_per_batch) }}</span>
+        {% endif %}
+        <span class="br-op">+</span>
+        {% if div0 %}
+          <span class="br-err">#DIV/0!</span>
+        {% else %}
+          <span class="br-val">{{ "%.2f"|format(calc.market_birds) }}</span>
+        {% endif %}
+        <span class="br-paren">) / 2 =</span>
+        {% if div0 %}
+          <span class="br-box br-err">#DIV/0!</span>
+        {% else %}
+          <span class="br-box br-val">{{ "%.2f"|format(calc.avg_total_birds) }}</span>
+        {% endif %}
+        <span class="br-unit">aver. total birds per batch</span>
+      </div>
+    </li>
+
+    <li class="br-multi">
+      <div class="br-line">
+        <span class="br-label">Maximum Total Placed Birds:</span>
+      </div>
+      <div class="br-line br-indent">
+        <span class="br-unit">[(higher of either cell G20 or G22) × #6] =&gt;</span>
+      </div>
+      <div class="br-line br-indent">
+        <span class="br-paren">(</span>
+        <span class="br-val">{{ "%.4g"|format(calc.max_birds_per_house) }}</span>
+        <span class="br-op">x</span>
+        <span class="br-val">{{ "%.4g"|format(calc.house_count) }}</span>
+        <span class="br-paren">)</span>
+        <span class="br-eq">=</span>
+        <span class="br-box br-val">{{ "%.4g"|format(calc.max_placed_birds) }}</span>
+        <span class="br-unit">max. total placed birds<br />per batch for determining<br />CAFO status</span>
+      </div>
+    </li>
+  </ol>
+</article>
+{% endblock %}

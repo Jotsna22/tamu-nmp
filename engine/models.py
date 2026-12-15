@@ -39,6 +39,9 @@ class PlanState:
     # Buffers!7:87 — one dict per field row
     buffer_rows: list[dict[str, Any]] = field(default_factory=list)
 
+    # ActualAppl — document actual application vs planned (per field)
+    actual_appl_rows: list[dict[str, Any]] = field(default_factory=list)
+
     # LitterInfo
     litter_analysis_date: str = ""
     litter_source: str = ""
@@ -125,6 +128,60 @@ class PlanState:
     pi_proximity: str = ""
     pi_runoff: str = ""
     pi_erosion: str = ""
+
+    # Runoff Calculation
+    cover_type: str = ""
+    hydrologic_condition: str = ""
+    soil_group: str = ""
+    curve_number: str = ""
+    field_slope: str = ""
+    runoff_class: str = ""
+
+    # Crop Information (after PI Report)
+    soil_n: str = ""
+    soil_p: str = ""
+    soil_k: str = ""
+    lime: str = ""
+    lmu_field: str = ""
+    crop_name: str = ""
+    appl_area_acres: str = ""
+    waste_use: str = ""
+    plant_analysis: str = ""
+    percent_n: str = ""
+    percent_p: str = ""
+    percent_k: str = ""
+    yield_value: str = ""
+    yield_unit: str = ""
+    p_runoff_potential: str = ""
+    rainfall_class: str = ""
+    runoff_potential: str = ""
+    dry_poultry_type: str = ""  # Cake, Litter, or Both
+    effluent_solids_type: str = ""  # E or S
+
+    # AWC (Available Water Capacity)
+    soil_series: str = ""
+    soil_texture: str = ""
+    slope_percent: str = ""
+    available_water_capacity: str = ""
+    rooting_depth: str = ""
+    soil_map_unit: str = ""
+    water_holding_capacity: str = ""
+    drainage_class: str = ""
+    infiltration_rate: str = ""
+    awc_notes: str = ""
+
+    # Adjustment - Solids
+    solids_rate: str = ""
+    solids_application_type: str = ""
+    solids_tons_per_acre: str = ""
+    solids_notes: str = ""
+
+    # Adjustment - Effluent
+    effluent_rate: str = ""
+    effluent_application_unit: str = ""
+    effluent_application_type: str = ""
+    effluent_planned_amount: str = ""
+    effluent_notes: str = ""
 
     errors: list[str] = field(default_factory=list)
 

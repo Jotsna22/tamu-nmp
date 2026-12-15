@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Document Actual Application{% endblock %}
+{% block bodyclass %}actual-appl-page{% endblock %}
+{% block extrahead %}
+<style>
+  @media print {
+    @page { size: landscape; margin: 0.45in 0.3in 0.35in; }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="aa-toolbar no-print">
+  <div>
+    <h1>Document Actual Application</h1>
+    <p class="lede">
+      Print-only documentation sheet (Excel ActualAppl). Values come from the plan entries already saved —
+      this page is not edited here.
+    </p>
+  </div>
+  <div class="actions" style="margin-top:0;">
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <a class="btn ghost" href="/">Welcome</a>
+  </div>
+</div>
+
+<div class="aa-sheet">
+  <div class="aa-doc-header">Waste Utilization and Nutrient Management Plan Documentation</div>
+  <div class="aa-doc-sub">Documentation of Actual Application</div>
+  <div class="aa-doc-meta">
+    <span class="aa-plan">Plan is based on: {{ view.plan_version }}</span>
+    <span class="aa-permit">{{ view.permit_label }}</span>
+    <span class="aa-dated">Documented on: {{ view.documented_on }}</span>
+  </div>
+
+  <div class="aa-scroll">
+    <table class="aa-table" id="actual-appl-table">
+      <thead>
+        <tr>
+          <th class="aa-field">Field<br />No.</th>
+          <th class="aa-acres">Acres</th>
+          <th class="aa-crop">Crop Mangement and PI runoff potential</th>
+          <th class="aa-vert"><span>Max Annual P<sub>2</sub>O<sub>5</sub> (lbs/ac)</span></th>
+          <th class="aa-vert aa-narrow"><span>Annual/Biennial</span></th>
+          <th class="aa-vert"><span>Max. Solids or Litter (tons/ac)</span></th>
+          <th class="aa-vert"><span>Max. Appl. Per field (tons)</span></th>
+          {% if view.show_effluent_cols %}
+            <th class="aa-vert"><span>{{ view.effluent_ac_header }}</span></th>
+            <th class="aa-vert"><span>{{ view.effluent_field_header }}</span></th>
+          {% else %}
+            <th class="aa-blank"></th>
+            <th class="aa-blank"></th>
+          {% endif %}
+          <th class="aa-vert"><span>Actual N Applied (lbs/ac)</span></th>
+          <th class="aa-vert"><span>Actual P<sub>2</sub>O<sub>5</sub> Applied (lbs/ac)</span></th>
+          <th class="aa-vert"><span>Actual K<sub>2</sub>O Applied (lbs/ac)</span></th>
+          <th class="aa-vert aa-entry"><span>Actual Application Per field (tons, gals. or ac in)</span></th>
+          <th class="aa-vert aa-entry"><span>Actual Yield</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          {% set shown = view.rows[loop.index0] if loop.index0 < view.rows|length else none %}
+          <tr class="aa-row{% if shown and shown.under_max == false %} is-warn{% endif %}">
+            <td>{{ row.field_no }}</td>
+            <td>{% if row.acres %}{{ row.acres }}{% endif %}</td>
+            <td class="aa-crop-cell">{{ row.crop }}</td>
+            <td>{% if row.max_p2o5 %}{{ row.max_p2o5 }}{% endif %}</td>
+            <td>{% if row.annual_biennial %}{{ row.annual_biennial }}{% endif %}</td>
+            <td>{% if row.max_rate %}{{ row.max_rate }}{% endif %}</td>
+            <td class="aa-calc">{% if shown and shown.max_field is not none %}{{ '%.2f'|format(shown.max_field) }}{% endif %}</td>
+            <td>{% if row.max_effluent %}{{ row.max_effluent }}{% endif %}</td>
+            <td class="aa-calc">{% if shown and shown.max_effluent_field is not none %}{{ '%.2f'|format(shown.max_effluent_field) }}{% endif %}</td>
+            <td class="aa-calc">{% if shown and shown.n_lb_ac is not none %}{{ '%.1f'|format(shown.n_lb_ac) }}{% endif %}</td>
+            <td class="aa-calc">{% if shown and shown.p2o5_lb_ac is not none %}{{ '%.1f'|format(shown.p2o5_lb_ac) }}{% endif %}</td>
+            <td class="aa-calc">{% if shown and shown.k2o_lb_ac is not none %}{{ '%.1f'|format(shown.k2o_lb_ac) }}{% endif %}</td>
+            <td>{% if row.actual_amount %}{{ row.actual_amount }}{% endif %}</td>
+            <td>{% if row.actual_yield %}{{ row.actual_yield }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="actions no-print">
+  <button class="btn" type="button" onclick="window.print()">Print</button>
+  <a class="btn ghost" href="/">Go to Welcome Page</a>
+</div>
+{% endblock %}

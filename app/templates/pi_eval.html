@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}{{ region_label }} Phosphorus Index{% endblock %}
+{% block bodyclass %}pi-page{% endblock %}
+{% block content %}
+<form method="post" class="pi-form" id="pi-form">
+  <div class="pi-sheet">
+    <div class="pi-sheet-title">
+      <h1>PHOSPHORUS INDEX WORKSHEET for {{ region_label }}</h1>
+      <p class="pi-sheet-kicker">{{ table_title }}</p>
+    </div>
+
+    <p class="pi-sheet-help">
+      Enter the Data Requested. For Runoff Curve Number and Runoff Class, consult the
+      <a href="/plan/runoff?from={{ from_key }}">Runoff</a> page.
+      When finished, POST to the PI Report and print the PI Report.
+    </p>
+
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <table class="pi-meta-grid" aria-label="Worksheet header">
+      <tr>
+        <th>Client Name:</th>
+        <td>{{ plan.farm_name or "" }}</td>
+        <th>Field(s):</th>
+        <td><input name="pi_lmu" value="{{ plan.pi_lmu }}" autocomplete="off" /></td>
+        <th>Date:</th>
+        <td>{{ plan.date or "" }}</td>
+      </tr>
+      <tr>
+        <th>Planner:</th>
+        <td>{{ plan.planner_name or "" }}</td>
+        <th>Location:</th>
+        <td>{{ plan.county or "" }}</td>
+        <th>Crop:</th>
+        <td><input name="pi_crop" value="{{ plan.pi_crop }}" autocomplete="off" /></td>
+      </tr>
+      <tr>
+        <th>Impaired Watershed (Y or N):</th>
+        <td></td>
+        <th>Runoff Curve No.:</th>
+        <td>{{ plan.curve_number or plan.pi_curve_number or "" }}</td>
+        <th>% Slope:</th>
+        <td><input name="pi_slope" value="{{ plan.pi_slope }}" inputmode="decimal" autocomplete="off" /></td>
+      </tr>
+      <tr>
+        <th>Rainfall Zone:</th>
+        <td colspan="5">{{ rainfall or rainfall_hint }}</td>
+      </tr>
+    </table>
+
+    <div class="pi-sheet-scroll">
+      <table class="pi-worksheet" aria-label="{{ region_label }} Phosphorus Index worksheet">
+        <thead>
+          <tr>
+            <th class="pi-char-col" rowspan="2">Site Characteristic<br />(Weighting Factor)</th>
+            <th class="pi-colspan" colspan="5">[Weighting Factor Times the Column Factor]</th>
+            <th class="pi-sub-col" rowspan="2">Sub<br />Total</th>
+          </tr>
+          <tr>
+            {% for col in column_factors %}
+              <th class="pi-col-factor">{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for key in factor_order %}
+            {% set spec = factors[key] %}
+            {% set scored = namespace(points=None) %}
+            {% if result %}
+              {% for factor in result.factors if factor.key == key %}
+                {% set scored.points = factor.points %}
+              {% endfor %}
+            {% endif %}
+            <tr>
+              <th scope="row" class="pi-char-label">
+                {{ spec.label }}
+                <span class="pi-weight">({{ "%.2f"|format(spec.weight) }})</span>
+                {% if key == 'runoff' %}
+                  <div><a class="pi-runoff-link" href="/plan/runoff?from={{ from_key }}">Runoff calculation</a></div>
+                {% endif %}
+              </th>
+              {% for opt in spec.options %}
+                <td class="pi-choice {% if current.get(key) == opt %}is-selected{% endif %}">
+                  <label>
+                    <input
+                      type="radio"
+                      name="{{ key }}"
+                      value="{{ opt }}"
+                      {% if current.get(key) == opt %}checked{% endif %}
+                    />
+                    <span class="pi-choice-text">{{ opt }}</span>
+                    <span class="pi-choice-pts">[{{ spec.points[loop.index0] }}]</span>
+                  </label>
+                </td>
+              {% endfor %}
+              <td class="pi-subtotal">
+                {% if scored.points is not none %}{{ scored.points }}{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          <tr class="pi-total-row">
+            <th scope="row" colspan="6">Total Index Points:</th>
+            <td class="pi-subtotal pi-total">
+              {% if result %}{{ result.total }}{% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {% if result %}
+      <div class="ok pi-result">
+        <strong>P Runoff Potential: {{ result.classification }}</strong>
+        <span>{{ result.total }} index points · posted to the PI Report for {{ plan.pi_lmu or "this field" }}.</span>
+      </div>
+    {% endif %}
+
+    <h2 class="pi-class-title">Phosphorus Index Classification – {{ region_label }}</h2>
+    <table class="pi-class-table" aria-label="Phosphorus Index Classification">
+      <thead>
+        <tr>
+          <th>Index Pts.</th>
+          <th>P Runoff Potential</th>
+          <th>Non-impaired Critical P Level (ppm)</th>
+          <th>Impaired Critical P Level (ppm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in classification_rows %}
+          <tr>
+            <td>{{ row.range }}</td>
+            <td>{{ row.potential }}</td>
+            <td>{{ row.non_impaired }}</td>
+            <td>{{ row.impaired }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p class="pi-footnote">{{ effluent_note }}</p>
+  </div>
+
+  <div class="actions">
+    <button type="submit" id="submit-btn">Score and post field</button>
+    <a class="btn secondary" href="/plan/runoff?from={{ from_key }}">Runoff Calculation</a>
+    <a class="btn ghost" href="/plan/pi-report">Back to PI Report</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block footer %}
+<script>
+(function () {
+  var form = document.getElementById("pi-form");
+  if (!form) return;
+
+  form.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || input.type !== "radio") return;
+    var row = input.closest("tr");
+    if (!row) return;
+    row.querySelectorAll("td.pi-choice").forEach(function (cell) {
+      var radio = cell.querySelector('input[type="radio"]');
+      cell.classList.toggle("is-selected", !!(radio && radio.checked));
+    });
+  });
+})();
+</script>
+{% endblock %}

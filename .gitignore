@@ -9,3 +9,6 @@ __pycache__/
 .coverage
 htmlcov/
 app/data/plans.json
+app/saves/
+.vercel
+.env*

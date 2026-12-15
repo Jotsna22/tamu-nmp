@@ -79,31 +79,20 @@ def next_after_litter(plan: PlanState) -> str:
         raise RoutingError("ERROR - No Entry in Cell B13.  You Must Correct it Now!")
     if answer == "Yes":
         return "birds"
-    # Route to East TX or West TX PI based on county rainfall
-    region = pi_region(plan)
-    if region == "east":
-        return "pi_east"
-    return "pi_west"
+    # Excel: HideLitterInfo → UnHidePI_Report
+    return "pi_report"
 
 
 def next_after_birds(plan: PlanState) -> str:
-    """go_BirdInfo_PI — route to correct PI page based on county rainfall."""
-    # Route to East TX or West TX PI based on county rainfall
-    region = pi_region(plan)
-    if region == "east":
-        return "pi_east"
-    return "pi_west"
+    """go_BirdInfo_PI_Report — BirdInfo → PI_Report."""
+    return "pi_report"
 
 
 def next_after_bio(plan: PlanState) -> str:
-    """go_BioInfo_Next — BioInfo!B5 required, then route to correct PI page based on rainfall."""
+    """go_BioInfo_Next — BioInfo!B5 required, then PI_Report."""
     if not (plan.biosolid_type or "").strip():
         raise RoutingError("ERROR - No Entry in Cell B5.  You Must Correct it Now!")
-    # Route to East TX or West TX PI based on county rainfall
-    region = pi_region(plan)
-    if region == "east":
-        return "pi_east"
-    return "pi_west"
+    return "pi_report"
 
 
 def next_after_afo(plan: PlanState) -> str:
@@ -121,14 +110,21 @@ def next_after_afo(plan: PlanState) -> str:
 
 
 def next_after_analysis(plan: PlanState) -> str:
-    """go_AnalysisInfo_Next — AnalysisInfo!B4 required, then route to correct PI page based on rainfall."""
+    """go_AnalysisInfo_Next — AnalysisInfo!B4 required, then PI_Report."""
     if not (plan.application_type or "").strip():
         raise RoutingError("ERROR - No Entry in Cell B4.  You Must Correct it Now!")
-    # Route to East TX or West TX PI based on county rainfall
+    return "pi_report"
+
+
+def next_after_pi_report(plan: PlanState) -> str:
+    """go_PI_Report_EastTXWestTX — rainfall in General!H8 picks EastTX or WestTX."""
     region = pi_region(plan)
     if region == "east":
         return "pi_east"
-    return "pi_west"
+    if region == "west":
+        return "pi_west"
+    # County/rainfall unknown: still open an evaluation sheet (East default matches /plan/pi).
+    return "pi_east"
 
 
 def next_step(plan: PlanState, current: str) -> str:
@@ -140,10 +136,12 @@ def next_step(plan: PlanState, current: str) -> str:
         "bio": next_after_bio,
         "afo": next_after_afo,
         "analysis": next_after_analysis,
+        # After posting a field, Excel returns attention to PI_Report.
         "pi_east": lambda _p: "pi_report",
         "pi_west": lambda _p: "pi_report",
-        "pi_report": lambda _p: "crops",
-        "runoff": lambda _p: "pi_east",  # or pi_west depending on where user came from
+        # From PI_Report the Next action opens EastTX or WestTX.
+        "pi_report": next_after_pi_report,
+        "runoff": next_after_pi_report,
         "crops": lambda _p: "rates",
         "rates": lambda _p: "tables",
     }
