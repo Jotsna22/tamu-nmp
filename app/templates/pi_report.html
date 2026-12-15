@@ -41,25 +41,26 @@
   }
 
   .header-row {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 1rem;
-    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
   }
 
   .header-row strong {
     color: #333;
     font-size: 0.95rem;
+    min-width: 7.5rem;
   }
 
   .header-row span {
-    padding: 0.5rem 0;
     font-size: 0.95rem;
     color: #555;
   }
 
   .header-row span.filled {
     border-bottom: 1px solid #999;
+    padding: 0.1rem 0;
   }
 
   .table-wrapper {
