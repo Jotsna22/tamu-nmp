@@ -138,6 +138,13 @@ th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; colo
   padding: 1rem 1.1rem 1.25rem;
   margin: 0 0 1rem;
 }
+.pi-tech-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #445;
+}
+
 .pi-sheet-title h1 {
   margin: 0;
   font-size: 1.15rem;
