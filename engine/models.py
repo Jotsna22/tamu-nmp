@@ -119,8 +119,10 @@ class PlanState:
     pi_lmu: str = ""
     pi_slope: str = ""
     pi_curve_number: str = ""
+    pi_impaired: str = ""  # Y or N — Impaired Watershed
     pi_soil_test_date: str = ""
     pi_soil_test_p: str = ""
+    pi_edit_index: str = ""  # when set, next post replaces this pi_fields index
     pi_inorganic_rate: str = ""
     pi_organic_rate: str = ""
     pi_inorganic_method: str = ""

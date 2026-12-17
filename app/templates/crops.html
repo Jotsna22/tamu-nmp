@@ -172,67 +172,70 @@
         <thead>
           <tr>
             <th colspan="4">Soil Test Analysis</th>
-            <th id="dry-poultry-header" class="hidden">Dry Poultry<br>(Cake/Litter/Both)</th>
+            <th id="dry-poultry-header" class="{% if 'poultry' not in (plan.waste_type or '')|lower %}hidden{% endif %}">Dry Poultry<br>(Cake/Litter/Both)</th>
             <th colspan="3">Field Information</th>
-            <th>Index Runoff<br>Potential<br>VL-L;M;H;VH</th>
-            <th id="effluent-solids-header" class="hidden">E/S<br>(Effluent/Solids)</th>
+            <th>P Index Rating<br>(from PI worksheet)</th>
             <th>Plant<br>Analysis<br>Y / N</th>
-            <th>Waste Type</th>
+            <th>Waste Type<br>(Effluent / Solids)</th>
           </tr>
           <tr>
             <th style="min-width: 60px;">N (ppm)</th>
             <th style="min-width: 60px;">P (ppm)</th>
             <th style="min-width: 60px;">K (ppm)</th>
             <th style="min-width: 80px;">Lime</th>
-            <th id="dry-poultry-col-header" class="hidden" style="min-width: 90px;"></th>
+            <th id="dry-poultry-col-header" class="{% if 'poultry' not in (plan.waste_type or '')|lower %}hidden{% endif %}" style="min-width: 90px;"></th>
             <th style="min-width: 70px;">LMU or<br>Field #</th>
             <th style="min-width: 70px;">Appl<br>Area<br>Acres</th>
-            <th style="min-width: 100px;">Crop/<br>Land-Use</th>
+            <th style="min-width: 120px;">Crop<br><span style="font-weight:400;font-size:0.75rem;">(S table / PI)</span></th>
+            <th style="min-width: 110px;"></th>
             <th style="min-width: 70px;"></th>
-            <th id="effluent-solids-col-header" class="hidden" style="min-width: 70px;"></th>
-            <th style="min-width: 70px;"></th>
-            <th style="min-width: 90px;"></th>
+            <th style="min-width: 100px;"></th>
           </tr>
         </thead>
         <tbody id="data-rows">
           <tr>
-            <td class="yellow-bg"><input type="number" name="soil_n" step="0.1" placeholder=""></td>
-            <td class="yellow-bg"><input type="number" name="soil_p" step="0.1" placeholder=""></td>
-            <td class="yellow-bg"><input type="number" name="soil_k" step="0.1" placeholder=""></td>
-            <td class="yellow-bg"><input type="number" name="lime" step="0.1" placeholder=""></td>
-            <td class="yellow-bg hidden dry-poultry-cell">
+            <td class="yellow-bg"><input type="number" name="soil_n" step="0.1" value="{{ plan.soil_n }}" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="soil_p" step="0.1" value="{{ plan.soil_p }}" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="soil_k" step="0.1" value="{{ plan.soil_k }}" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="lime" step="0.1" value="{{ plan.lime }}" placeholder=""></td>
+            <td class="yellow-bg dry-poultry-cell {% if 'poultry' not in (plan.waste_type or '')|lower %}hidden{% endif %}">
               <select name="dry_poultry_type" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
                 <option value="">--Select--</option>
-                <option value="Cake">Cake</option>
-                <option value="Litter">Litter</option>
-                <option value="Both">Both</option>
+                <option value="Cake" {% if plan.dry_poultry_type == 'Cake' %}selected{% endif %}>Cake</option>
+                <option value="Litter" {% if plan.dry_poultry_type == 'Litter' %}selected{% endif %}>Litter</option>
+                <option value="Both" {% if plan.dry_poultry_type == 'Both' %}selected{% endif %}>Both</option>
               </select>
             </td>
-            <td class="yellow-bg"><input type="text" name="lmu_field" placeholder=""></td>
-            <td class="yellow-bg"><input type="number" name="appl_area_acres" step="0.01" placeholder=""></td>
-            <td class="yellow-bg"><input type="text" name="crop_name" placeholder=""></td>
-            <td class="yellow-bg"><input type="text" name="runoff_potential" placeholder="VL/L/M/H/VH"></td>
-            <td class="yellow-bg hidden effluent-solids-cell">
-              <select name="effluent_solids_type" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
-                <option value="">--Select--</option>
-                <option value="E">E</option>
-                <option value="S">S</option>
+            <td class="yellow-bg"><input type="text" name="lmu_field" id="lmu_field" value="{{ plan.lmu_field or default_lmu }}" placeholder=""></td>
+            <td class="yellow-bg"><input type="number" name="appl_area_acres" step="0.01" value="{{ plan.appl_area_acres }}" placeholder=""></td>
+            <td class="yellow-bg">
+              <select name="crop_name" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">— Select crop —</option>
+                {% for name in crop_names %}
+                  <option value="{{ name }}" {% if (plan.crop_name or default_crop) == name %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+              </select>
+            </td>
+            <td class="yellow-bg">
+              <select name="runoff_potential" id="runoff_potential" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
+                <option value="">— Select —</option>
+                {% for rating in pi_ratings %}
+                  <option value="{{ rating }}" {% if (plan.runoff_potential or default_pi_rating) == rating %}selected{% endif %}>{{ rating }}</option>
+                {% endfor %}
               </select>
             </td>
             <td class="yellow-bg">
               <select id="plant_analysis_select" name="plant_analysis" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
                 <option value="">--Select--</option>
-                <option value="Y">Y</option>
-                <option value="N">N</option>
+                <option value="Y" {% if plan.plant_analysis == 'Y' %}selected{% endif %}>Y</option>
+                <option value="N" {% if plan.plant_analysis == 'N' %}selected{% endif %}>N</option>
               </select>
             </td>
             <td class="yellow-bg">
               <select id="waste_type_select" name="waste_use" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
                 <option value="">--Select--</option>
-                <option value="Dry Poultry">Dry Poultry</option>
-                <option value="Biosolids">Biosolids</option>
-                <option value="Egg Operation">Egg Operation</option>
-                <option value="Other AFO-CAFO">Other AFO-CAFO</option>
+                <option value="Effluent" {% if plan.waste_use == 'Effluent' or plan.effluent_solids_type == 'E' %}selected{% endif %}>Effluent</option>
+                <option value="Solids" {% if plan.waste_use == 'Solids' or plan.effluent_solids_type == 'S' %}selected{% endif %}>Solids</option>
               </select>
             </td>
           </tr>
@@ -295,45 +298,9 @@
 </div>
 
 <script>
-  // Handle conditional columns and plant analysis visibility
-  const wasteTypeSelect = document.getElementById('waste_type_select');
   const plantAnalysisSelect = document.getElementById('plant_analysis_select');
   const plantAnalysisSection = document.getElementById('plant-analysis-section');
-  
-  const dryPoultryHeader = document.getElementById('dry-poultry-header');
-  const dryPoultryColHeader = document.getElementById('dry-poultry-col-header');
-  const effluentSolidsHeader = document.getElementById('effluent-solids-header');
-  const effluentSolidsColHeader = document.getElementById('effluent-solids-col-header');
-
-  function updateConditionalColumns() {
-    const wasteType = wasteTypeSelect.value;
-    const isDryPoultry = wasteType.toLowerCase().includes('poultry');
-    const isOtherAFO = wasteType.toLowerCase().includes('other afo');
-
-    // Show/Hide Dry Poultry column (only for Dry Poultry, not Other AFO-CAFO)
-    const dryPoultryRows = document.querySelectorAll('.dry-poultry-cell');
-    if (isDryPoultry) {
-      dryPoultryHeader.classList.remove('hidden');
-      dryPoultryColHeader.classList.remove('hidden');
-      dryPoultryRows.forEach(cell => cell.classList.remove('hidden'));
-    } else {
-      dryPoultryHeader.classList.add('hidden');
-      dryPoultryColHeader.classList.add('hidden');
-      dryPoultryRows.forEach(cell => cell.classList.add('hidden'));
-    }
-
-    // Show/Hide E/S column (for both Dry Poultry AND Other AFO-CAFO)
-    const effluentSolidsRows = document.querySelectorAll('.effluent-solids-cell');
-    if (isDryPoultry || isOtherAFO) {
-      effluentSolidsHeader.classList.remove('hidden');
-      effluentSolidsColHeader.classList.remove('hidden');
-      effluentSolidsRows.forEach(cell => cell.classList.remove('hidden'));
-    } else {
-      effluentSolidsHeader.classList.add('hidden');
-      effluentSolidsColHeader.classList.add('hidden');
-      effluentSolidsRows.forEach(cell => cell.classList.add('hidden'));
-    }
-  }
+  const piByLmu = {{ (pi_by_lmu if pi_by_lmu is defined else {}) | tojson }};
 
   function updatePlantAnalysisVisibility() {
     const plantAnalysisValue = plantAnalysisSelect.value;
@@ -344,128 +311,36 @@
     }
   }
 
-  wasteTypeSelect.addEventListener('change', updateConditionalColumns);
   plantAnalysisSelect.addEventListener('change', updatePlantAnalysisVisibility);
-
-  // Initialize
-  updateConditionalColumns();
   updatePlantAnalysisVisibility();
 
-  // Add Row Functionality
+  // When LMU matches a posted PI field, auto-fill PI rating (and crop if empty).
+  const lmuInput = document.getElementById('lmu_field');
+  const ratingSelect = document.getElementById('runoff_potential');
+  const cropSelect = document.querySelector('select[name="crop_name"]');
+  if (lmuInput && ratingSelect) {
+    lmuInput.addEventListener('change', function () {
+      const hit = piByLmu[lmuInput.value.trim()];
+      if (!hit) return;
+      if (hit.classification) {
+        ratingSelect.value = hit.classification;
+      }
+      if (hit.crop && cropSelect && !cropSelect.value) {
+        cropSelect.value = hit.crop;
+      }
+    });
+  }
+
   function addDataRow(event) {
     event.preventDefault();
     event.stopPropagation();
-    
-    const dataRows = document.getElementById('data-rows');
-    
-    const newRow = document.createElement('tr');
-    newRow.innerHTML = `
-      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
-      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
-      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
-      <td class="yellow-bg"><input type="number" step="0.1" placeholder=""></td>
-      <td class="yellow-bg hidden dry-poultry-cell">
-        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
-          <option value="">--Select--</option>
-          <option value="Cake">Cake</option>
-          <option value="Litter">Litter</option>
-          <option value="Both">Both</option>
-        </select>
-      </td>
-      <td class="yellow-bg"><input type="text" placeholder=""></td>
-      <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
-      <td class="yellow-bg"><input type="text" placeholder=""></td>
-      <td class="yellow-bg"><input type="text" placeholder=""></td>
-      <td class="yellow-bg hidden effluent-solids-cell">
-        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
-          <option value="">--Select--</option>
-          <option value="E">E</option>
-          <option value="S">S</option>
-        </select>
-      </td>
-      <td class="yellow-bg">
-        <select class="plant-analysis-row-select" style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
-          <option value="">--Select--</option>
-          <option value="Y">Y</option>
-          <option value="N">N</option>
-        </select>
-      </td>
-      <td class="yellow-bg">
-        <select style="width: 100%; padding: 0.4rem; border: none; background: #FFFF99;">
-          <option value="">--Select--</option>
-          <option value="Dry Poultry">Dry Poultry</option>
-          <option value="Biosolids">Biosolids</option>
-          <option value="Egg Operation">Egg Operation</option>
-          <option value="Other AFO-CAFO">Other AFO-CAFO</option>
-        </select>
-      </td>
-    `;
-    
-    dataRows.appendChild(newRow);
-    
-    // Add event listener to plant analysis dropdown in new row
-    const plantAnalysisSelect = newRow.querySelector('.plant-analysis-row-select');
-    plantAnalysisSelect.addEventListener('change', updatePlantAnalysisVisibility);
-    
-    // Apply conditional visibility
-    updateConditionalColumnsForAllRows();
+    alert('Enter one field at a time for now, or return after saving. Multi-field CIS rows will be expanded in a follow-up.');
   }
 
-  // Update all rows when waste type changes
-  function updateConditionalColumnsForAllRows() {
-    const wasteType = wasteTypeSelect.value;
-    const isDryPoultry = wasteType.toLowerCase().includes('poultry');
-    const isOtherAFO = wasteType.toLowerCase().includes('other afo');
-    
-    const dryPoultryRows = document.querySelectorAll('.dry-poultry-cell');
-    const effluentSolidsRows = document.querySelectorAll('.effluent-solids-cell');
-    
-    // Show/Hide Dry Poultry column (only for Dry Poultry)
-    dryPoultryRows.forEach(cell => {
-      if (isDryPoultry) {
-        cell.classList.remove('hidden');
-      } else {
-        cell.classList.add('hidden');
-      }
-    });
-    
-    // Show/Hide E/S column (for both Dry Poultry AND Other AFO-CAFO)
-    effluentSolidsRows.forEach(cell => {
-      if (isDryPoultry || isOtherAFO) {
-        cell.classList.remove('hidden');
-      } else {
-        cell.classList.add('hidden');
-      }
-    });
-    
-    // Also update headers
-    if (isDryPoultry) {
-      dryPoultryHeader.classList.remove('hidden');
-      dryPoultryColHeader.classList.remove('hidden');
-    } else {
-      dryPoultryHeader.classList.add('hidden');
-      dryPoultryColHeader.classList.add('hidden');
-    }
-    
-    if (isDryPoultry || isOtherAFO) {
-      effluentSolidsHeader.classList.remove('hidden');
-      effluentSolidsColHeader.classList.remove('hidden');
-    } else {
-      effluentSolidsHeader.classList.add('hidden');
-      effluentSolidsColHeader.classList.add('hidden');
-    }
-  }
-
-  // Replace the original event listener with the updated function
-  wasteTypeSelect.addEventListener('change', updateConditionalColumnsForAllRows);
-
-  // Add Plant Analysis Row Functionality
   function addPlantAnalysisRow(event) {
     event.preventDefault();
     event.stopPropagation();
-    
     const plantAnalysisRows = document.getElementById('plant-analysis-rows');
-    
     const newRow = document.createElement('tr');
     newRow.innerHTML = `
       <td class="yellow-bg"><input type="number" step="0.01" placeholder=""></td>
@@ -482,7 +357,6 @@
         </select>
       </td>
     `;
-    
     plantAnalysisRows.appendChild(newRow);
   }
 </script>

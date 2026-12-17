@@ -740,7 +740,20 @@ def _pi_current(plan: PlanState) -> dict[str, str]:
     return {key: str(getattr(plan, f"pi_{key}", "") or "") for key in FACTOR_ORDER}
 
 
-def _pi_page_context(region: str, current: dict[str, str], error=None, result=None) -> dict[str, Any]:
+def _crop_names() -> list[str]:
+    return list(load_s_database().crop_names)
+
+
+PI_RATING_OPTIONS = ("Very Low - Low", "Medium", "High", "Very High")
+
+
+def _pi_page_context(
+    region: str,
+    current: dict[str, str],
+    error=None,
+    result=None,
+    edit_index: int | None = None,
+) -> dict[str, Any]:
     east = region == "east"
     return {
         "step": "pi",
@@ -753,10 +766,31 @@ def _pi_page_context(region: str, current: dict[str, str], error=None, result=No
         "column_factors": COLUMN_FACTORS,
         "classification_rows": CLASSIFICATION_ROWS["east" if east else "west"],
         "effluent_note": EFFLUENT_NOTE,
+        "crop_names": _crop_names(),
         "current": current,
         "error": error,
         "result": result,
+        "edit_index": edit_index,
     }
+
+
+def _load_pi_row_into_plan(plan: PlanState, index: int) -> str | None:
+    """Copy a posted PI Report row back into the working worksheet fields."""
+    if index < 0 or index >= len(plan.pi_fields):
+        return None
+    row = plan.pi_fields[index]
+    plan.pi_crop = str(row.get("crop", "") or "")
+    plan.pi_lmu = str(row.get("lmu", "") or "")
+    plan.pi_slope = str(row.get("slope", "") or "")
+    plan.pi_impaired = str(row.get("impaired", "") or "")
+    plan.pi_soil_test_date = str(row.get("soil_test_date", "") or "")
+    plan.pi_edit_index = str(index)
+    for factor in row.get("factors") or []:
+        key = factor.get("key")
+        choice = factor.get("choice", "")
+        if key in FACTOR_ORDER:
+            setattr(plan, f"pi_{key}", str(choice or ""))
+    return str(row.get("region") or "")
 
 
 async def _pi_post(request: Request, region: str):
@@ -765,6 +799,13 @@ async def _pi_post(request: Request, region: str):
     plan.pi_crop = str(form.get("pi_crop", "")).strip()
     plan.pi_lmu = str(form.get("pi_lmu", "")).strip()
     plan.pi_slope = str(form.get("pi_slope", "")).strip()
+    plan.pi_impaired = str(form.get("pi_impaired", "")).strip().upper()
+    plan.pi_soil_test_date = str(form.get("pi_soil_test_date", "")).strip()
+    edit_raw = str(form.get("edit_index", "")).strip()
+    edit_index: int | None = None
+    if edit_raw.isdigit():
+        edit_index = int(edit_raw)
+
     selections = {key: str(form.get(key, "")).strip() for key in FACTOR_ORDER}
     for key, value in selections.items():
         setattr(plan, f"pi_{key}", value)
@@ -776,24 +817,30 @@ async def _pi_post(request: Request, region: str):
             "pi_eval.html",
             plan,
             status_code=400,
-            **_pi_page_context(region, selections, error=str(exc)),
+            **_pi_page_context(region, selections, error=str(exc), edit_index=edit_index),
         )
         return _attach_cookie(response, plan_id)
 
-    plan.pi_fields.append(
-        {
-            "crop": plan.pi_crop,
-            "lmu": plan.pi_lmu,
-            "slope": plan.pi_slope,
-            "total": result.total,
-            "classification": result.classification,
-            "region": result.region,
-            "factors": [
-                {"key": f.key, "label": f.label, "choice": f.choice, "points": f.points}
-                for f in result.factors
-            ],
-        }
-    )
+    record = {
+        "crop": plan.pi_crop,
+        "lmu": plan.pi_lmu,
+        "slope": plan.pi_slope,
+        "impaired": plan.pi_impaired,
+        "soil_test_date": plan.pi_soil_test_date,
+        "curve_number": plan.curve_number or plan.pi_curve_number or "",
+        "total": result.total,
+        "classification": result.classification,
+        "region": result.region,
+        "factors": [
+            {"key": f.key, "label": f.label, "choice": f.choice, "points": f.points}
+            for f in result.factors
+        ],
+    }
+    if edit_index is not None and 0 <= edit_index < len(plan.pi_fields):
+        plan.pi_fields[edit_index] = record
+    else:
+        plan.pi_fields.append(record)
+    plan.pi_edit_index = ""
     # Excel Post_EastTX / Post_WestTX writes into PI_Report; return there next.
     return _attach_cookie(
         RedirectResponse("/plan/pi-report?posted=1", status_code=303),
@@ -801,16 +848,29 @@ async def _pi_post(request: Request, region: str):
     )
 
 
-@app.get("/plan/pi-west")
-async def pi_west_get(request: Request):
+def _pi_eval_get(request: Request, region: str):
     plan_id, plan = _get_plan(request)
+    edit_index: int | None = None
+    edit_raw = request.query_params.get("edit")
+    if edit_raw is not None and str(edit_raw).isdigit():
+        idx = int(edit_raw)
+        loaded_region = _load_pi_row_into_plan(plan, idx)
+        if loaded_region is not None:
+            edit_index = idx
+            if loaded_region in {"east", "west"}:
+                region = loaded_region
     response = render(
         request,
         "pi_eval.html",
         plan,
-        **_pi_page_context("west", _pi_current(plan)),
+        **_pi_page_context(region, _pi_current(plan), edit_index=edit_index),
     )
     return _attach_cookie(response, plan_id)
+
+
+@app.get("/plan/pi-west")
+async def pi_west_get(request: Request):
+    return _pi_eval_get(request, "west")
 
 
 @app.post("/plan/pi-west")
@@ -820,20 +880,20 @@ async def pi_west_post(request: Request):
 
 @app.get("/plan/pi-east")
 async def pi_east_get(request: Request):
-    plan_id, plan = _get_plan(request)
-    response = render(
-        request,
-        "pi_eval.html",
-        plan,
-        **_pi_page_context("east", _pi_current(plan)),
-    )
-    return _attach_cookie(response, plan_id)
+    return _pi_eval_get(request, "east")
 
 
 @app.post("/plan/pi-east")
 async def pi_east_post(request: Request):
     return await _pi_post(request, "east")
 
+
+@app.post("/plan/pi-report/delete/{index}")
+async def pi_report_delete(request: Request, index: int):
+    plan_id, plan = _get_plan(request)
+    if 0 <= index < len(plan.pi_fields):
+        plan.pi_fields.pop(index)
+    return _attach_cookie(RedirectResponse("/plan/pi-report", status_code=303), plan_id)
 
 @app.get("/plan/runoff")
 async def runoff_get(request: Request):
@@ -898,12 +958,27 @@ async def runoff_post(request: Request):
 @app.get("/plan/crops")
 async def crops_get(request: Request):
     plan_id, plan = _get_plan(request)
+    pi_by_lmu = {
+        str(row.get("lmu", "")).strip(): {
+            "crop": row.get("crop", ""),
+            "classification": row.get("classification", ""),
+        }
+        for row in plan.pi_fields
+        if str(row.get("lmu", "")).strip()
+    }
+    first = plan.pi_fields[0] if plan.pi_fields else {}
     response = render(
         request,
         "crops.html",
         plan,
         step="crops",
         error=None,
+        crop_names=_crop_names(),
+        pi_ratings=PI_RATING_OPTIONS,
+        pi_by_lmu=pi_by_lmu,
+        default_lmu=str(first.get("lmu", "") or ""),
+        default_crop=str(first.get("crop", "") or ""),
+        default_pi_rating=str(first.get("classification", "") or ""),
     )
     return _attach_cookie(response, plan_id)
 
@@ -912,7 +987,7 @@ async def crops_get(request: Request):
 async def crops_post(request: Request):
     plan_id, plan = _get_plan(request)
     form = await request.form()
-    
+
     # Store crop information
     plan.soil_n = str(form.get("soil_n", "")).strip()
     plan.soil_p = str(form.get("soil_p", "")).strip()
@@ -930,32 +1005,23 @@ async def crops_post(request: Request):
     plan.yield_unit = str(form.get("yield_unit", "")).strip()
     plan.runoff_potential = str(form.get("runoff_potential", "")).strip()
     plan.dry_poultry_type = str(form.get("dry_poultry_type", "")).strip()
-    plan.effluent_solids_type = str(form.get("effluent_solids_type", "")).strip()
-    
-    # Route based on waste type and E/S selection
-    waste_type = plan.waste_use or ""
-    effluent_solids = plan.effluent_solids_type or ""
-    
-    # Biosolids always goes to AdjSolids
-    if waste_type == "Biosolids":
-        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
-    
-    # Egg Operation always goes to AdjSolids
-    if waste_type == "Egg Operation":
-        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
-    
-    # Dry Poultry or Other AFO-CAFO: check E/S selection if present
-    if waste_type in ["Dry Poultry", "Other AFO-CAFO"]:
-        # If E (Effluent) is selected, go to AWC first
-        if effluent_solids == "E":
-            return _attach_cookie(RedirectResponse("/plan/awc", status_code=303), plan_id)
-        # If S (Solids) is selected or no selection, go to AdjSolids
-        else:
-            return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
-    
-    # Default: go to AdjSolids
-    return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    # Keep effluent_solids_type in sync with Waste Type (Effluent/Solids)
+    if plan.waste_use == "Effluent":
+        plan.effluent_solids_type = "E"
+    elif plan.waste_use == "Solids":
+        plan.effluent_solids_type = "S"
 
+    # Plan type comes from General; Waste Type here is Effluent vs Solids only.
+    plan_type = (plan.waste_type or "").lower()
+    material = (plan.waste_use or "").lower()
+
+    if "biosolid" in plan_type:
+        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    if "egg" in plan_type:
+        return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
+    if material == "effluent":
+        return _attach_cookie(RedirectResponse("/plan/awc", status_code=303), plan_id)
+    return _attach_cookie(RedirectResponse("/plan/adj-solids", status_code=303), plan_id)
 
 @app.get("/plan/awc")
 async def awc_get(request: Request):

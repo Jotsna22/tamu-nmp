@@ -236,18 +236,25 @@
             <th style="min-width: 110px;">Total Index<br/>Points</th>
             <th style="min-width: 120px;">P Runoff<br/>Potential</th>
             <th style="min-width: 100px;">Soil Test<br/>Date</th>
+            <th style="min-width: 90px;" class="no-print">Edit</th>
           </tr>
         </thead>
         <tbody>
           {% for row in plan.pi_fields %}
+            {% set row_region = row.region or pi_region_name %}
+            {% set edit_path = "/plan/pi-east?edit=" ~ loop.index0 if row_region == "east" else "/plan/pi-west?edit=" ~ loop.index0 %}
             <tr>
               <td class="text-left">{{ row.lmu or "—" }}</td>
               <td class="text-left">{{ row.crop or "—" }}</td>
               <td>{{ row.slope or "—" }}</td>
               
               <td>
-                {% set runoff_curve = row.factors|selectattr('key', 'equalto', 'runoff')|first %}
-                {{ runoff_curve.points if runoff_curve else "—" }}
+                {% if row.curve_number %}
+                  {{ row.curve_number }}
+                {% else %}
+                  {% set runoff_curve = row.factors|selectattr('key', 'equalto', 'runoff')|first %}
+                  {{ runoff_curve.points if runoff_curve else "—" }}
+                {% endif %}
               </td>
               
               <td>
@@ -282,7 +289,7 @@
               
               <td>
                 {% set runoff_class = row.factors|selectattr('key', 'equalto', 'runoff')|first %}
-                {{ runoff_class.points if runoff_class else "—" }}
+                {{ runoff_class.choice if runoff_class and runoff_class.choice else (runoff_class.points if runoff_class else "—") }}
               </td>
               
               <td>
@@ -290,9 +297,15 @@
                 {{ soil_erosion.points if soil_erosion else "—" }}
               </td>
               
-              <td class="cell-runoff" style="background-color: #FFFF99; font-weight: 600;">{{ row.total or "—" }}</td>
+              <td class="cell-runoff" style="background-color: #FFFF99; font-weight: 600;">{% if row.total is defined and row.total is not none %}{{ row.total }}{% else %}—{% endif %}</td>
               <td class="cell-runoff">{{ row.classification or "—" }}</td>
-              <td class="cell-empty">—</td>
+              <td>{% if row.soil_test_date %}{{ row.soil_test_date }}{% else %}—{% endif %}</td>
+              <td class="no-print">
+                <a class="btn ghost" href="{{ edit_path }}" style="padding:0.25rem 0.5rem;font-size:0.8rem;">Edit</a>
+                <form method="post" action="/plan/pi-report/delete/{{ loop.index0 }}" style="display:inline;" onsubmit="return confirm('Remove this posted field from the PI Report?');">
+                  <button type="submit" class="btn ghost" style="padding:0.25rem 0.5rem;font-size:0.8rem;">Delete</button>
+                </form>
+              </td>
             </tr>
           {% endfor %}
         </tbody>

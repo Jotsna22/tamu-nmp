@@ -168,7 +168,8 @@ th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; colo
   white-space: nowrap;
 }
 .pi-meta-grid td { width: 22%; background: #fff; }
-.pi-meta-grid input {
+.pi-meta-grid input,
+.pi-meta-grid select {
   width: 100%;
   border: none;
   border-bottom: 1px solid #bbb;
