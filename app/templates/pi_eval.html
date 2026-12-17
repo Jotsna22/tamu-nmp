@@ -1,11 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{{ region_label }} Phosphorus Index{% endblock %}
+{% block title %}Texas Phosphorus Index{% endblock %}
 {% block bodyclass %}pi-page{% endblock %}
 {% block content %}
 <form method="post" class="pi-form" id="pi-form">
   <div class="pi-sheet">
     <div class="pi-sheet-title">
-      <h1>PHOSPHORUS INDEX WORKSHEET for {{ region_label }}</h1>
+      <h1>PHOSPHORUS INDEX WORKSHEET FOR TEXAS</h1>
+      <p class="pi-tech-note">{{ tech_note }}</p>
     </div>
 
     {% if error %}<div class="error">{{ error }}</div>{% endif %}
@@ -128,7 +129,7 @@
       </div>
     {% endif %}
 
-    <h2 class="pi-class-title">Phosphorus Index Classification – {{ region_label }}</h2>
+    <h2 class="pi-class-title">Phosphorus Index Classification – Texas</h2>
     <table class="pi-class-table" aria-label="Phosphorus Index Classification">
       <thead>
         <tr>
@@ -145,6 +146,26 @@
             <td>{{ row.potential }}</td>
             <td>{{ row.non_impaired }}</td>
             <td>{{ row.impaired }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 class="pi-class-title">Appendix 5 — Organic Amendment Application Rates</h2>
+    <table class="pi-class-table" aria-label="Appendix 5 application rates by P Index rating">
+      <thead>
+        <tr>
+          <th>P Index Rating</th>
+          <th>Maximum Annual P Application Rate</th>
+          <th>Maximum Biennial Application Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in appendix5_rows %}
+          <tr>
+            <td>{{ row.rating }}</td>
+            <td>{{ row.annual }}</td>
+            <td>{{ row.biennial }}</td>
           </tr>
         {% endfor %}
       </tbody>

@@ -42,10 +42,12 @@ from engine.lookups import (
 from engine.manure import build_manure_view, gallons_from_acre_feet, moisture_from_dry_matter
 from engine.models import PlanState
 from engine.phosphorus_index import (
+    APPENDIX5_RATE_ROWS,
     CLASSIFICATION_ROWS,
     COLUMN_FACTORS,
     EFFLUENT_NOTE,
     FACTOR_ORDER,
+    RUNOFF_CODE_TO_OPTION,
     factors_for_region,
     score_phosphorus_index,
 )
@@ -710,13 +712,7 @@ async def pi_report_get(request: Request):
         step="pi",
         pi_region_name=region,
         pi_eval_path=_pi_eval_path(plan),
-        pi_eval_label=(
-            "East Texas PI"
-            if region == "east"
-            else "West Texas PI"
-            if region == "west"
-            else "P Index Evaluation"
-        ),
+        pi_eval_label="Texas P Index (Tech Note 15)",
         posted=request.query_params.get("posted") == "1",
     )
     return _attach_cookie(response, plan_id)
@@ -753,18 +749,29 @@ def _pi_page_context(
     error=None,
     result=None,
     edit_index: int | None = None,
+    plan: PlanState | None = None,
 ) -> dict[str, Any]:
+    """Build PI worksheet context. Tech Note 15 Nov 2026 is statewide Texas."""
     east = region == "east"
+    # Prefill runoff from Table 2 calculator codes when the PI cell is empty.
+    current = dict(current)
+    if plan is not None and not (current.get("runoff") or "").strip():
+        code = (plan.runoff_class or "").strip().upper()
+        mapped = RUNOFF_CODE_TO_OPTION.get(code)
+        if mapped:
+            current["runoff"] = mapped
     return {
         "step": "pi",
         "region": region,
-        "region_label": "East Texas" if east else "West Texas",
-        "rainfall_hint": ">25.0 inches" if east else "<25.0 inches",
+        "region_label": "Texas",
+        "tech_note": "Agronomy Tech Note 15 (Revised November 2026)",
+        "rainfall_hint": ">25.0 inches" if east else "<25.0 inches" if region == "west" else "",
         "from_key": "pi_east" if east else "pi_west",
         "factors": factors_for_region(region),
         "factor_order": FACTOR_ORDER,
         "column_factors": COLUMN_FACTORS,
-        "classification_rows": CLASSIFICATION_ROWS["east" if east else "west"],
+        "classification_rows": CLASSIFICATION_ROWS,
+        "appendix5_rows": APPENDIX5_RATE_ROWS,
         "effluent_note": EFFLUENT_NOTE,
         "crop_names": _crop_names(),
         "current": current,
@@ -817,7 +824,9 @@ async def _pi_post(request: Request, region: str):
             "pi_eval.html",
             plan,
             status_code=400,
-            **_pi_page_context(region, selections, error=str(exc), edit_index=edit_index),
+            **_pi_page_context(
+                region, selections, error=str(exc), edit_index=edit_index, plan=plan
+            ),
         )
         return _attach_cookie(response, plan_id)
 
@@ -863,7 +872,9 @@ def _pi_eval_get(request: Request, region: str):
         request,
         "pi_eval.html",
         plan,
-        **_pi_page_context(region, _pi_current(plan), edit_index=edit_index),
+        **_pi_page_context(
+            region, _pi_current(plan), edit_index=edit_index, plan=plan
+        ),
     )
     return _attach_cookie(response, plan_id)
 
